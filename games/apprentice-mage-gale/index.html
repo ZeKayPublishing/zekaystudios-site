@@ -4,170 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apprentice Mage Gale | ZeKay Studios</title>
-<meta name="description" content="Apprentice Mage Gale is an Autobattler RPG where your entire party depends on you. Master 20+ spells, build your mage through 300+ skill nodes, and fight across eight lands. Coming to Steam December 4, 2026.">
+<meta name="description" content="Apprentice Mage Gale is an Autobattler RPG where your entire party depends on you. You are their only damage dealer: master 16 spells, build your mage through 100+ skill nodes, and fight across eight lands on the road to the Demon Lord. Out December 4, 2026 on Steam. Free demo out now.">
 <meta property="og:title" content="Apprentice Mage Gale">
-<meta property="og:description" content="An Autobattler RPG where your entire party depends on you. Coming to Steam December 4, 2026.">
+<meta property="og:description" content="An Autobattler RPG where your entire party depends on you. Out December 4, 2026 on Steam. Free demo out now.">
 <meta property="og:image" content="https://zekaystudios.com/assets/amg/art/AMG_Main_Capsule_1232x706.png">
 <meta property="og:url" content="https://zekaystudios.com/games/apprentice-mage-gale/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120D22">
 <link rel="icon" href="../../assets/amg/art/AMG_Icon_184x184.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Pixelify+Sans:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Pixelify+Sans:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
-<style>
-/* =====================================================================
-   Apprentice Mage Gale only. Colors come straight from the game's logo:
-   plum outline #261A28, lavender #B68CFF, yellow #FFE445, cloud #F8F0FF.
-   ===================================================================== */
-:root{
-  --abyss:#120D22;
-  --plum:#261A28;
-  --gold:#FFE445; --gold-2:#E8C02A; --gold-3:#7A5B0C;
-  --violet:#B68CFF; --violet-2:#8F62F2; --violet-3:#261A28; --lav:#DEC4FF;
-  --azure:#4F7ACA; --meadow:#4E7724;
-  --text:#F8F0FF; --dim:#B4AACB;
-  --line:rgba(182,140,255,.22);
-  --disp:"Pixelify Sans","Nunito Sans",system-ui,sans-serif;
-}
-.pixel{image-rendering:pixelated;image-rendering:crisp-edges}
-
-/* backdrop */
-#veil::before{background:radial-gradient(circle,rgba(79,122,202,.22),transparent 68%)}
-#veil::after{background:radial-gradient(circle,rgba(182,140,255,.18),transparent 68%)}
-#motes{opacity:.85}
-#bar{background:linear-gradient(90deg,var(--violet-2),var(--gold),#FFF8CC);box-shadow:0 0 14px rgba(255,228,69,.55)}
-.rail .stone{background:
-    repeating-linear-gradient(0deg,rgba(182,140,255,.12) 0 2px,transparent 2px 46px),
-    linear-gradient(180deg,rgba(38,26,40,.6),rgba(18,13,34,.2));
-  border-color:rgba(182,140,255,.18)}
-.rail .vine{background:linear-gradient(180deg,transparent,rgba(182,140,255,.3) 8%,rgba(182,140,255,.3) 92%,transparent)}
-.rail .fill{background:linear-gradient(180deg,var(--violet-2),var(--gold));box-shadow:0 0 12px rgba(255,228,69,.45)}
-.node{border-color:rgba(182,140,255,.45)}
-.node::after{border-color:rgba(182,140,255,.25)}
-.node.lit{background:var(--gold);border-color:var(--gold);box-shadow:0 0 18px rgba(255,228,69,.7)}
-
-/* type: pixel headings with the logo's plum drop */
-h2{font-weight:600;font-size:clamp(32px,4.8vw,52px);letter-spacing:.01em;text-shadow:0 4px 0 var(--plum)}
-h3{font-family:var(--disp);font-weight:600}
-.eyebrow::before{width:11px;height:11px;background:var(--gold);
-  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.center{text-align:center}
-.center .eyebrow{justify-content:center}
-.center p{margin-left:auto;margin-right:auto}
-
-/* buttons: lavender with the plum outline, like the GALE letters */
-.btn{font-weight:600;font-size:20px;color:var(--plum);border:2px solid var(--plum);
-  background:linear-gradient(180deg,var(--lav),var(--violet) 52%,#9C74F5);
-  box-shadow:0 5px 0 var(--plum),0 12px 30px rgba(6,4,20,.5)}
-.btn:hover{box-shadow:0 8px 0 var(--plum),0 18px 38px rgba(6,4,20,.6)}
-.btn:active{box-shadow:0 2px 0 var(--plum)}
-.btn.ghost{background:rgba(38,26,40,.78);color:var(--lav);border-color:var(--violet);
-  box-shadow:0 5px 0 rgba(10,6,20,.7),0 10px 26px rgba(6,4,20,.4)}
-.btn.ghost:hover{background:rgba(58,38,70,.9)}
-.btn.gold{background:linear-gradient(180deg,#FFF3A0,var(--gold) 52%,#F2C931)}
-.pulse{animation:up .9s .52s var(--ease) both,glowv 2.8s 1.6s ease-in-out infinite}
-@keyframes glowv{0%,100%{box-shadow:0 5px 0 var(--plum),0 12px 30px rgba(6,4,20,.5)}
-  50%{box-shadow:0 5px 0 var(--plum),0 12px 46px rgba(255,228,69,.45)}}
-
-/* frames */
-.media{background:linear-gradient(140deg,var(--lav),var(--violet) 35%,var(--azure) 70%,var(--gold))}
-.media .inner{background:#0B0816}
-.corner{border-color:var(--gold)}
-.crenel{height:22px;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='22' viewBox='0 0 88 22'%3E%3Cpath fill='%23B68CFF' fill-opacity='0.6' d='M22 2Q22 11 31 11Q22 11 22 20Q22 11 13 11Q22 11 22 2Z'/%3E%3Cpath fill='%23FFE445' fill-opacity='0.7' d='M66 6Q66 11 71 11Q66 11 66 16Q66 11 61 11Q66 11 66 6Z'/%3E%3C/svg%3E") center/88px 22px repeat-x}
-
-/* ---------- hero: the Library Hero with the logo over the sky ---------- */
-.hero.amg{display:flex;flex-direction:column;justify-content:space-between;align-items:center;
-  place-items:normal;padding:96px 20px 64px;gap:20px}
-.hero.amg .hero-art{background-color:#215416;background-size:max(100%,2400px) auto;background-position:55% 0}
-.hero.amg .hero-fade{background:
-  linear-gradient(to bottom,rgba(18,13,34,.55) 0,transparent 16%,transparent 66%,rgba(18,13,34,.55) 84%,var(--abyss) 100%)}
-.hero.amg .hero-in{max-width:none}
-.hero.amg .logo{width:min(620px,88vw);margin:0 auto 8px;filter:drop-shadow(0 10px 22px rgba(18,13,34,.55))}
-.nw{white-space:nowrap}
-.hero.amg .tag{font-family:var(--disp);font-weight:600;font-size:clamp(20px,2.6vw,28px);max-width:none;margin:0 auto 26px;
-  color:#fff;text-shadow:0 3px 0 var(--plum),0 0 24px rgba(18,13,34,.8)}
-.hero-low{position:relative;z-index:2;width:100%;text-align:center}
-.hero-low .meta{max-width:none;margin-left:auto;margin-right:auto}
-.hero.amg .meta{margin-top:24px}
-
-/* ---------- the party, standing on the Meadow ---------- */
-.stage{margin:44px auto 0;max-width:1000px;border-radius:12px;padding:3px;
-  background:linear-gradient(140deg,var(--lav),var(--violet) 40%,var(--azure) 70%,var(--gold));
-  box-shadow:0 30px 70px rgba(4,2,16,.6)}
-.stage-in{position:relative;border-radius:9px;overflow:hidden;height:clamp(300px,36vw,420px);
-  background:#2947B4 url("../../assets/amg/art/AMG_Page_Background_1438x810.png") center bottom/cover no-repeat;
-  display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,5vw,64px);
-  padding:0 16px 11%;--k:8}
-.mem{position:relative;display:flex;flex-direction:column;align-items:center;
-  animation:hop 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -0.85s)}
-.mem img{width:calc(var(--w) * var(--k) * 1px);height:auto;display:block}
-.mem::after{content:"";width:80%;height:8px;margin-top:-5px;border-radius:50%;background:rgba(20,40,10,.35)}
-@keyframes hop{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.name{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.name b{display:inline-block;font-family:var(--disp);font-weight:600;font-size:clamp(13px,1.5vw,17px);line-height:1;
-  padding:6px 11px;border-radius:99px;color:var(--plum);background:#F8F0FF;border:2px solid var(--plum);box-shadow:0 3px 0 var(--plum)}
-.name i{display:block;margin-top:7px;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:#fff;text-shadow:0 1px 0 var(--plum),0 0 8px rgba(18,13,34,.9)}
-.mem.you .name b{background:var(--gold)}
-
-/* ---------- GIFs ---------- */
-.duo{display:grid;gap:3px;aspect-ratio:auto!important;background:var(--plum)!important}
-.duo figure{margin:0;position:relative}
-.duo img{aspect-ratio:640/172;height:auto!important}
-.duo figcaption{position:absolute;left:10px;bottom:8px;font-family:var(--disp);font-weight:600;font-size:14px;
-  color:#fff;padding:3px 9px;border-radius:4px;background:rgba(38,26,40,.82)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
-.pair figure{margin:0}
-.pair figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim)}
-
-/* ---------- eight lands ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:99px;
-  font-family:var(--disp);font-weight:600;font-size:15px;color:#fff;background:rgba(38,26,40,.85);
-  border:2px solid var(--plum);box-shadow:0 3px 0 var(--plum)}
-.chip i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--plum);background:var(--gold);
-  border-radius:99px;padding:2px 6px}
-
-/* ---------- closing ---------- */
-.closing{max-width:760px;margin:0 auto;text-align:center}
-.closing p{font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.8vw,30px);line-height:1.4;max-width:none;
-  color:#fff;text-shadow:0 3px 0 var(--plum)}
-.closing p.small{font-size:clamp(17px,2vw,21px);color:var(--lav)}
-.closing .media{margin-top:34px}
-.closing .media .inner{aspect-ratio:1280/344}
-
-/* ---------- press assets ---------- */
-.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:30px}
-.asset{margin:0;border:1px solid var(--line);border-radius:8px;padding:10px 10px 12px;
-  background:linear-gradient(180deg,rgba(46,30,72,.6),rgba(20,14,40,.5));transition:transform .3s var(--ease),border-color .3s}
-.asset:hover{transform:translateY(-4px);border-color:rgba(182,140,255,.55)}
-.asset.wide{grid-column:1/-1}
-.asset .thumb{height:170px;border-radius:5px;display:grid;place-items:center;overflow:hidden;background:#0B0816}
-.asset.wide .thumb{height:auto;aspect-ratio:3840/1240}
-.asset .thumb.checker{background:repeating-conic-gradient(#2A2040 0 25%,#1D1630 0 50%) 0 0/22px 22px}
-.asset .thumb img{max-width:100%;max-height:100%;object-fit:contain}
-.asset.wide .thumb img{width:100%;height:100%;object-fit:cover}
-.asset figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;
-  margin-top:10px;padding:0 4px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.asset figcaption b{display:block;color:var(--text);font-family:var(--body);font-size:14px;font-weight:700;margin-bottom:2px}
-.asset figcaption a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,228,69,.35);white-space:nowrap}
-
-@media (max-width:640px){
-  .hero.amg{padding:84px 16px 46px}
-  .hero.amg .hero-art{background-size:auto 46%;background-position:54% 12%}
-  .stage-in{--k:4.5;gap:12px;padding-bottom:12%}
-  .name i{font-size:9px;letter-spacing:.1em}
-  .pair{grid-template-columns:1fr}
-  .chip{font-size:13px}
-  .assets{grid-template-columns:repeat(2,1fr);gap:12px}
-  .asset .thumb{height:120px}
-}
-@media (max-width:420px){.stage-in{--k:3.6}.hero.amg .tag{font-size:17px}}
-</style>
+<link rel="stylesheet" href="../../assets/amg/amg.css">
 </head>
-<body data-motes="stars">
+<body class="amg" data-motes="stars">
 
 <div id="veil"></div>
 <canvas id="sky"></canvas>
@@ -188,8 +40,8 @@ h3{font-family:var(--disp);font-weight:600}
         <a href="../../games/apprentice-mage-gale/" aria-current="page"><img src="../../assets/thumbs/amg.jpg" alt=""><span>Apprentice Mage Gale<small>Coming December 4</small></span></a>
       </div>
     </details>
-    <a href="#press">Press</a>
-    <a class="wide-only" href="mailto:zain@zekaystudios.com">Contact</a>
+    <a class="wide-only" href="press/">Press kit</a>
+    <a class="nav-key" href="press/#key">Get a key</a>
   </div>
 </nav>
 
@@ -198,164 +50,379 @@ h3{font-family:var(--disp);font-weight:600}
   <div class="hero-art" id="art" style="background-image:url('../../assets/amg/art/AMG_Library_Hero_3840x1240.png')"></div>
   <div class="hero-fade"></div>
   <div class="hero-in">
+    <img class="title-glow" src="../../assets/amg/ui/title-glow.png" alt="">
+    <img class="wisp" src="../../assets/amg/ui/title-wisp-a.png" alt="" style="left:6%;top:18%">
+    <img class="wisp b" src="../../assets/amg/ui/title-wisp-b.png" alt="" style="left:58%;top:62%">
     <img class="logo" id="logo" src="../../assets/amg/art/AMG_Library_Logo_1280x405.png" alt="Apprentice Mage Gale">
   </div>
   <div class="hero-low">
     <p class="tag">Your entire party depends on you.</p>
     <div class="cta">
-      <a class="btn gold pulse" href="https://store.steampowered.com/app/5153730/">Wishlist on Steam</a>
-      <a class="btn ghost" href="#assets">Press kit</a>
+      <a class="gbtn lg glow-pulse" href="https://store.steampowered.com/app/5153730/">Wishlist on Steam</a>
+      <a class="gbtn lg purple" href="https://store.steampowered.com/app/5221600/">Play the free demo</a>
     </div>
+    <a class="creator-link" href="press/#key"><i>&#10022;</i> Content creator or press? Get a free Steam key</a>
     <p class="meta">Autobattler <i>&times;</i> RPG <i>&middot;</i> <span class="nw">Out <b>December 4, 2026</b></span></p>
-  </div>
-</header>
+    <p class="countdown" id="countdown" aria-live="polite"></p>
+  </div></header>
 <div class="crenel"></div>
 
 <!-- THE PARTY -->
-<section>
+<section id="party">
   <div class="wrap">
     <div class="rise center">
-      <p class="eyebrow">The party</p>
-      <h2>The Party's Only Source of Damage</h2>
-      <p class="lead">Play as Gale, the Apprentice Mage, traveling with a party of adventurers on a journey to defeat the Demon King. Unlike the heroes beside you, Gale is the party's ONLY source of damage.</p>
+      <p class="eyebrow">Build your team</p>
+      <h2>Gale Is the Only Source of Damage</h2>
+      <p class="lead">Play as Gale, the Apprentice Mage, traveling with a party of adventurers on a journey to defeat the Demon Lord. Unlike the heroes beside you, Gale is the party's <b class="hot">only</b> source of damage. When it comes time to bring down the enemy, they are counting on <i>you</i>.</p>
     </div>
-    <div class="stage rise d1">
-      <div class="stage-in">
-        <div class="mem you" style="--i:0;--w:17"><span class="name"><b>Gale</b><i>The Mage</i></span><img class="pixel" src="../../assets/amg/sprites/gale.png" alt="Gale"></div>
-        <div class="mem" style="--i:1;--w:16"><span class="name"><b>Priest</b><i>The Healer</i></span><img class="pixel" src="../../assets/amg/sprites/priest.png" alt="Priest"></div>
-        <div class="mem" style="--i:2;--w:23"><span class="name"><b>Slime</b><i>The Hero</i></span><img class="pixel" src="../../assets/amg/sprites/slime_x2.png" alt="Slime"></div>
-        <div class="mem" style="--i:3;--w:19"><span class="name"><b>Knight</b><i>The Tank</i></span><img class="pixel" src="../../assets/amg/sprites/knight.png" alt="Knight"></div>
+    <div class="arena rise d1">
+      <div class="pnl">
+        <div class="arena-in">
+          <span class="arena-hint">Click a hero to see what they do</span>
+          <div class="fighters">
+            <div class="side">
+              <button class="fighter" type="button" data-who="gale" style="--c:var(--c-gale)" aria-label="Gale casts a spell"><span class="act">Casts</span><span class="nm">Gale</span><i class="spr" data-u="gale"></i></button>
+              <button class="fighter" type="button" data-who="priest" style="--c:var(--c-priest)" aria-label="The Priest heals"><span class="act">Heals</span><span class="nm">Priest</span><i class="spr" data-u="priest"></i></button>
+              <button class="fighter" type="button" data-who="slime" style="--c:var(--c-slime)" aria-label="The Slime buffs Gale"><span class="act">Buffs</span><span class="nm">Slime</span><i class="spr" data-u="slime"></i></button>
+              <button class="fighter" type="button" data-who="knight" style="--c:var(--c-knight)" aria-label="The Knight shields"><span class="act">Shields</span><span class="nm">Knight</span><i class="spr" data-u="knight"></i></button>
+            </div>
+            <button class="fighter foe" type="button" aria-label="An orc: only Gale can hurt it"><span class="hp"><i></i></span><i class="spr" data-u="orc"></i></button>
+          </div>
+          <div class="pops"></div>
+        </div>
       </div>
     </div>
-    <div class="rise center" style="margin-top:34px">
-      <p>Your companions are few yet formidable: Slime the Hero, Priest the Healer, and Knight the Tank. While they can fight, defend, and support you, when it comes time to bring down the enemy, they are counting on you.</p>
+    <div class="roster">
+      <article class="member gale gcard rise">
+        <div class="who"><div class="face"><i class="spr" data-u="gale" data-k="2"></i></div><div><h3>Gale</h3><span class="role">The Mage</span></div></div>
+        <p>The party's only source of damage. Gale casts every spell you bring into the fight.</p>
+        <div class="subs"><span><b>Pyromancer</b>Burn that lasts and bites harder.</span><span><b>Frostbinder</b>Deep Freeze and Chill that last longer.</span></div>
+      </article>
+      <article class="member priest gcard rise d1">
+        <div class="who"><div class="face"><i class="spr" data-u="priest" data-k="2"></i></div><div><h3>Priest</h3><span class="role">The Healer</span></div></div>
+        <p>Keeps the party standing with heals and prayers, so Gale can keep casting.</p>
+        <div class="subs"><span><b>Saint</b>Divine Mend, Blessed Renewal and Grace.</span><span><b>Lightbringer</b>Smiting Mend, Radiance and Judgment.</span></div>
+      </article>
+      <article class="member knight gcard rise d2">
+        <div class="who"><div class="face"><i class="spr" data-u="knight" data-k="2"></i></div><div><h3>Knight</h3><span class="role">The Tank</span></div></div>
+        <p>Holds the line: takes the blows, Shields allies and steps in front of a strike with Intercept.</p>
+        <div class="subs"><span><b>Stalwart</b>A bigger body and the enemies' attention.</span><span><b>Defender</b>An Intercept that Shields the ally it saved.</span></div>
+      </article>
+      <article class="member slime gcard rise d3">
+        <div class="who"><div class="face"><i class="spr" data-u="slime" data-k="2"></i></div><div><h3>Slime</h3><span class="role">The Hero</span></div></div>
+        <p>Hands out Buffs like Quickness, and keeps Gale's Mana flowing.</p>
+        <div class="subs"><span><b>Honeypot</b>More Mana for Gale while Calm.</span><span><b>Sweetshop</b>The right Buff, stronger.</span></div>
+      </article>
     </div>
     <div class="stats rise d1">
-      <div class="stat"><span class="n" data-to="20" data-suffix="+">0</span><span class="l">Spells</span></div>
-      <div class="stat"><span class="n" data-to="300" data-suffix="+">0</span><span class="l">Skill nodes</span></div>
-      <div class="stat"><span class="n" data-to="20" data-suffix="+">0</span><span class="l">Dungeons</span></div>
+      <div class="stat"><span class="n" data-to="16">0</span><span class="l">Spells</span></div>
+      <div class="stat"><span class="n" data-to="100" data-suffix="+">0</span><span class="l">Skill nodes</span></div>
+      <div class="stat"><span class="n" data-to="17">0</span><span class="l">Encounters</span></div>
       <div class="stat"><span class="n" data-to="8">0</span><span class="l">Lands</span></div>
     </div>
   </div>
 </section>
 
-<!-- BUILD YOUR TEAM -->
-<section>
+<!-- CHOOSE YOUR SUBCLASS -->
+<section id="tree" class="sky-sec">
+  <canvas aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="feature">
       <div class="copy rise">
-        <p class="eyebrow">Companions</p>
-        <h2>Build Your Team</h2>
-        <p>Each of your companions has their own class, roles, and subclasses. Upgrade their skills, enhance their talents, customize their role, and find your own strategy with them.</p>
+        <p class="eyebrow ic"><img src="../../assets/amg/ui/tab-tree.png" alt="">Choose your subclass</p>
+        <h2>Build Your Own Path</h2>
+        <p>Explore a massive skill tree with 100+ nodes. Strengthen Gale, enhance your party, choose subclasses, and shape your build around the spells and strategies you discover.</p>
+        <p>Every member of the party has a tree of their own, and a choice between two subclasses.</p>
+        <div class="tags">
+          <span class="chiplet c-gale"><img src="../../assets/amg/ui/skill-point.png" alt="">Gale</span>
+          <span class="chiplet c-priest"><img src="../../assets/amg/ui/skill-point.png" alt="">Priest</span>
+          <span class="chiplet c-knight"><img src="../../assets/amg/ui/skill-point.png" alt="">Knight</span>
+          <span class="chiplet c-slime"><img src="../../assets/amg/ui/skill-point.png" alt="">Slime</span>
+        </div>
       </div>
-      <div class="media rise d1 tilt">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="inner"><img src="../../assets/amg/gifs/06_the_party.gif" alt="The Knight shields, the Slime buffs and the Priest heals" loading="lazy" decoding="async"></div>
-      </div>
+      <figure class="rise d1" style="margin:0">
+        <div class="scr"><img data-gif="../../assets/amg/gifs/20_skill_tree_montage.gif" alt="The Skill Tree: a capstone lit, subclasses revealed and chosen, the whole sky" decoding="async"></div>
+        <figcaption class="cap"><b>The Skill Tree.</b> Subclasses revealed, one chosen, the whole sky lit.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- BECOME A POWERFUL MAGE -->
-<section>
+<!-- PLAN YOUR LOADOUT: the spellbook -->
+<section id="spells">
   <div class="wrap">
-    <div class="feature flip">
-      <div class="copy rise">
-        <p class="eyebrow">Spells</p>
-        <h2>Become a Powerful Mage</h2>
-        <p>Master over 20 unique spells, each with its own strengths and uses. Set foes burning with Fireball, then Combust them. Freeze them solid with Deep Freeze, then Shatter the ice.</p>
-        <p>Choose carefully which spells to bring and discover combinations that can turn an ordinary apprentice into a formidable mage.</p>
-      </div>
-      <div class="media rise d1 tilt">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="inner duo">
-          <figure><img src="../../assets/amg/gifs/01_fire_spells_banner.gif" alt="Fireball, then Combust" loading="lazy" decoding="async"><figcaption>Fireball, then Combust</figcaption></figure>
-          <figure><img src="../../assets/amg/gifs/02_frost_spells_banner.gif" alt="Deep Freeze, then Shatter" loading="lazy" decoding="async"><figcaption>Deep Freeze, then Shatter</figcaption></figure>
+    <div class="rise center">
+      <p class="eyebrow ic" style="justify-content:center"><img src="../../assets/amg/ui/tab-loadout.png" alt="">Plan your loadout</p>
+      <h2>Become a Powerful Mage</h2>
+      <p class="lead">Master 16 unique spells, each with its own strengths and uses. Set foes burning with Fireball, then Combust them. Freeze them solid with Deep Freeze, then Shatter the ice.</p>
+    </div>
+    <div class="grimoire rise d1">
+      <div class="pnl">
+        <div class="book-l">
+          <div class="schools" role="group" aria-label="Show spells">
+            <button type="button" data-f="all" aria-pressed="true">All 16</button>
+            <button type="button" data-f="fire" aria-pressed="false">Fire</button>
+            <button type="button" data-f="frost" aria-pressed="false">Frost</button>
+            <button type="button" data-f="both" aria-pressed="false">Fire + Frost</button>
+          </div>
+          <div class="spell-grid" role="tablist" aria-label="Gale's spells"></div>
+          <div class="cycle" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="book-r" aria-live="polite">
+          <div class="spell-head"></div>
+          <p class="spell-say"></p>
+          <div class="scr"><img data-gif="../../assets/amg/gifs/01_fire_spells.gif" alt="The spell in the game" decoding="async"></div>
         </div>
       </div>
     </div>
+    <div class="combos">
+      <div class="combo gcard rise"><div class="ico"><img src="../../assets/amg/spells/fireball.png" alt="Fireball"><i>&rsaquo;</i><img src="../../assets/amg/spells/combust.png" alt="Combust"></div>
+        <p><b>Burn, then blow it up</b>Fireball sets them burning. Combust detonates every stack at once.</p></div>
+      <div class="combo gcard rise d1"><div class="ico"><img src="../../assets/amg/spells/deep-freeze.png" alt="Deep Freeze"><i>&rsaquo;</i><img src="../../assets/amg/spells/shatter.png" alt="Shatter"></div>
+        <p><b>Freeze, then break the ice</b>Deep Freeze holds them still. Shatter breaks it for damage and Mana.</p></div>
+      <div class="combo gcard rise d2"><div class="ico"><img src="../../assets/amg/spells/frozen-orb.png" alt="Frozen Orb"><i>&rsaquo;</i><img src="../../assets/amg/spells/thermal-shock.png" alt="Thermal Shock"></div>
+        <p><b>Fire meets frost</b>Thermal Shock ends a frozen enemy's Freeze and sets off its Burn.</p></div>
+    </div>
+    <div class="feature flip" style="margin-top:80px">
+      <div class="copy rise">
+        <p class="eyebrow">The Loadout</p>
+        <h2 style="font-size:clamp(28px,3.6vw,42px)">Choose What You Bring</h2>
+        <p>Choose carefully which spells to bring and discover combinations that can turn an ordinary apprentice into a formidable mage. The Skill Tree opens more slots as Gale grows.</p>
+      </div>
+      <figure class="rise d1" style="margin:0">
+        <div class="scr"><img data-gif="../../assets/amg/gifs/19_loadout_montage.gif" alt="The Loadout: cards dealt in, a spell looked at, two dragged into slots" decoding="async"></div>
+      </figure>
+    </div>
   </div>
 </section>
 
-<!-- STOP THEIR GREATEST BLOWS -->
-<section>
+<!-- STOP THEIR GREATEST BLOWS: playable -->
+<section id="bosses">
   <div class="wrap">
     <div class="rise center">
-      <p class="eyebrow">Bosses</p>
+      <p class="eyebrow ic" style="justify-content:center"><img src="../../assets/amg/ui/mark-boss.png" alt="">Bosses</p>
       <h2>Stop Their Greatest Blows</h2>
+      <p class="lead">Every boss winds up a heavy attack. Freeze it while it winds up and the blow is cancelled. Try it.</p>
     </div>
-    <div class="pair">
-      <figure class="rise">
-        <div class="media tilt"><span class="corner tl"></span><span class="corner br"></span>
-          <div class="inner"><img src="../../assets/amg/gifs/03_freeze_the_blow.gif" alt="The Orc Warlord winds up Cleave and Deep Freeze stops it" loading="lazy" decoding="async"></div></div>
-        <figcaption>The Orc Warlord winds up Cleave. Deep Freeze stops it.</figcaption>
-      </figure>
-      <figure class="rise d1">
-        <div class="media tilt"><span class="corner tl"></span><span class="corner br"></span>
-          <div class="inner"><img src="../../assets/amg/gifs/04_shatter_the_guardian.gif" alt="The Frost Guardian frozen mid-blow, then shattered" loading="lazy" decoding="async"></div></div>
-        <figcaption>The Frost Guardian, frozen mid-blow, then shattered.</figcaption>
-      </figure>
+    <div class="duel">
+      <div class="rise">
+        <div class="pnl">
+          <div class="field" role="img" aria-label="Stop the blow: press Deep Freeze while the boss winds up">
+            <div class="stars"></div>
+            <div class="hud">
+              <div class="hpx" aria-label="The party's health"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sc">Stopped <b>0</b> &middot; Best <span class="best">0</span></div>
+            </div>
+            <div class="gale-at"><i class="spr" data-u="gale"></i></div>
+            <div class="boss-at"><i class="spr" data-u="orc-warlord" data-k="4"></i></div>
+            <div class="callout"><span class="w">CLEAVING!</span><span class="bar"><i></i></span><span class="who">The Orc Warlord winds up</span></div>
+            <div class="verdict" aria-live="assertive"></div>
+            <div class="flash"></div>
+          </div>
+          <div class="controls">
+            <p class="msg" aria-live="polite"></p>
+            <button class="gbtn purple freeze-btn" type="button"><img src="../../assets/amg/spells/deep-freeze.png" alt="">Deep Freeze<span class="cd"></span></button>
+          </div>
+        </div>
+      </div>
+      <aside class="duel-side rise d1">
+        <div class="scr"><img data-gif="../../assets/amg/gifs/15_stop_the_blow.gif" alt="Four bosses winding up their greatest blows, each frozen" decoding="async"></div>
+        <p class="cap"><b>In the game:</b> four bosses, four blows stopped.</p>
+        <ul class="how">
+          <li><img src="../../assets/amg/spells/deep-freeze.png" alt="">Deep Freeze cancels a wind-up, and the attack has to start over from the beginning.</li>
+          <li><img src="../../assets/amg/ui/mark-boss.png" alt="" style="width:28px;height:28px">Bosses are Resolute: freeze one and it will not be stopped the same way twice running.</li>
+          <li><img src="../../assets/amg/spells/absolute-zero.png" alt="">Absolute Zero freezes a whole wave at once. A boss only chills.</li>
+        </ul>
+        <div class="duel-cta">
+          <p class="cap" style="font-size:17px;color:#fff">The real fights are harder. Ready?</p>
+          <a class="gbtn" href="https://store.steampowered.com/app/5221600/">Play the free demo</a>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- BUILD YOUR OWN PATH -->
-<section>
+<!-- STUDY YOUR ENEMIES -->
+<section id="ledger">
   <div class="wrap">
     <div class="feature">
       <div class="copy rise">
-        <p class="eyebrow">Skill tree</p>
-        <h2>Build Your Own Path</h2>
-        <p>Explore a massive skill tree with 300+ nodes. Strengthen Gale, enhance your party, choose subclasses, and shape your build around the spells and strategies you discover.</p>
+        <p class="eyebrow ic"><img src="../../assets/amg/ui/ledger.png" alt="">Study your enemies</p>
+        <h2>Fill the Ledger</h2>
+        <p>Fill the Ledger to study your enemies' strengths, weaknesses, and abilities. Plan your strategy, exploit their weaknesses, and turn the tide of battle!</p>
+        <p class="dim">Every enemy and spell has its own page, drawn in the look of the land you met it in.</p>
       </div>
-      <div class="media rise d1 tilt">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="inner"><img src="../../assets/amg/gifs/05_skill_tree_subclass.gif" alt="A milestone bought and subclasses revealed on the skill tree" loading="lazy" decoding="async"></div>
+      <figure class="rise d1" style="margin:0">
+        <div class="scr"><img data-gif="../../assets/amg/gifs/21_ledger_montage.gif" alt="The Ledger: each page arriving in its own land's look" decoding="async"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY: the eight lands -->
+<section id="lands" class="journey" style="padding:0">
+  <div class="journey-pin">
+    <div class="wrap journey-head center rise">
+      <p class="eyebrow ic" style="justify-content:center"><img src="../../assets/amg/ui/tab-encounters.png" alt="">Journey beyond the familiar</p>
+      <h2>Eight Lands to Cross</h2>
+      <p class="lead">Fight your way through 17 encounters across eight lands. Each has its own monsters and its own boss, from the Orc Warlord to the Legendary Light Valkyrie.</p>
+    </div>
+    <div class="road-track">
+      <article class="land" style="--bg:linear-gradient(180deg,#6cb7e8,#a8dcb0 75%);--ground:#4e7724"><div class="land-in"></div>
+        <span class="num">01</span><div class="ln"><h3>The Meadow</h3><p>Orcs on the road through the grass, and wolves in it.</p></div>
+        <div class="boss" data-b="orc"><i class="spr" data-u="orc" data-k="5"></i></div><div class="bossname"><span class="tagx">First steps</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#14281c,#2c4a2a 75%);--ground:#2b2016"><div class="land-in"></div>
+        <span class="num">02</span><div class="ln"><h3>The Thornwood</h3><p>The orcs' road runs into the old wood, where the Warlord waits.</p></div>
+        <div class="boss" data-b="orc-warlord"><i class="spr" data-u="orc-warlord" data-k="5"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">The Orc Warlord</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#f0c48a,#c98c52 75%);--ground:#9a6436"><div class="land-in"></div>
+        <span class="num">03</span><div class="ln"><h3>The Bone Dunes</h3><p>A buried legion wakes in the sand, and a wyrm swims beneath it.</p></div>
+        <div class="boss" data-b="venom-wyrm"><i class="spr" data-u="venom-wyrm" data-k="2"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">The Venom Wyrm</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#5a8ac8,#a8dcf2 75%);--ground:#6f97b8"><div class="land-in"></div>
+        <span class="num">04</span><div class="ln"><h3>The Frozen Pass</h3><p>Soldiers stand frozen in the pass, bound to the Guardian's will.</p></div>
+        <div class="boss" data-b="frost-guardian"><i class="spr" data-u="frost-guardian" data-k="2"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">The Frost Guardian</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#0e0a20,#231a44 75%);--ground:#140e26"><div class="land-in"></div>
+        <span class="num">05</span><div class="ln"><h3>The Deep</h3><p>Under the mountains live things that never saw the light.</p></div>
+        <div class="boss" data-b="fallen-knight"><i class="spr" data-u="fallen-knight" data-k="4"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">The Fallen Knight</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#2a0c0a,#8c2a14 75%);--ground:#240c08"><div class="land-in"></div>
+        <span class="num">06</span><div class="ln"><h3>The Ashen Peaks</h3><p>Fire runs down the mountain, and the demon at its heart wakes.</p></div>
+        <div class="boss" data-b="demon-slime"><i class="spr" data-u="demon-slime" data-k="2"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">The Demon Slime</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#0c1626,#243248 75%);--ground:#121824"><div class="land-in"></div>
+        <span class="num">07</span><div class="ln"><h3>The Hollow City</h3><p>The city fell silent. Its dark knights still guard it, and its experiments got out.</p></div>
+        <div class="boss" data-b="hulkz"><i class="spr" data-u="hulkz" data-k="3"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">HulkZ</span></div></article>
+      <article class="land" style="--bg:linear-gradient(180deg,#1c0c3c,#5a2e92 75%);--ground:#1c1036"><div class="land-in"></div>
+        <span class="num">08</span><div class="ln"><h3>The Starfall</h3><p>Beyond the sky, the light that guards the stars.</p></div>
+        <div class="boss" data-b="light-valkyrie"><i class="spr" data-u="light-valkyrie" data-k="3"></i></div><div class="bossname"><span class="tagx">Boss</span><span class="bn">The Light Valkyrie</span></div></article>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to travel &rsaquo;</p>
+    <div class="road" aria-hidden="true"></div>
+    <div class="walker-gale" aria-hidden="true"><i class="spr" data-u="gale" data-k="4"></i></div>
+  </div>
+</section>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <div class="shots" style="margin-top:0">
+      <figure class="shot rise"><div class="scr"><img data-gif="../../assets/amg/gifs/22_map_montage.gif" alt="The campaign map: a glide to a new land's boss every half second" decoding="async"></div>
+        <figcaption class="cap"><b>The campaign map.</b> A glide to every land's boss.</figcaption></figure>
+      <figure class="shot rise d1"><div class="scr"><img data-gif="../../assets/amg/gifs/08_a_land_appears.gif" alt="A new land rising onto the campaign map" decoding="async"></div>
+        <figcaption class="cap"><b>A land appears.</b> Each new land rises onto the map as you reach it.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="crenel"></div>
+
+<!-- TRAILER -->
+<section id="trailer" class="trailer">
+  <div class="wrap">
+    <div class="rise center">
+      <p class="eyebrow" style="justify-content:center">Official trailer</p>
+      <h2 style="margin-bottom:28px">The Long Road</h2>
+    </div>
+    <div class="pnl rise d1" style="max-width:960px;margin:0 auto">
+      <video controls playsinline preload="none" poster="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" src="../../assets/amg/trailer.mp4"></video>
+    </div>
+  </div>
+</section>
+
+<!-- CLIPS -->
+<section id="clips">
+  <div class="wrap">
+    <div class="rise">
+      <p class="eyebrow">Gameplay clips</p>
+      <h2 style="margin-bottom:8px">Watch It Move</h2>
+      <p class="dim">22 clips straight from the game. Free to use in your videos and articles: <a href="press/#clips">download them all</a>.</p>
+    </div>
+    <div class="reel">
+      <div class="reel-screen rise">
+        <div class="scr"><img alt="" decoding="async"></div>
+        <div class="reel-nav">
+          <p class="t"></p>
+          <div class="ar">
+            <button class="gbtn sm purple prev" type="button" aria-label="Previous clip">&lsaquo;</button>
+            <button class="gbtn sm purple next" type="button" aria-label="Next clip">&rsaquo;</button>
+          </div>
+          <a class="dlc" href="#" download>Download this GIF</a>
+        </div>
+      </div>
+      <div class="gcard reel-list rise d1">
+        <div class="reel-filter" role="group" aria-label="Show clips">
+          <button type="button" data-g="all" aria-pressed="true">All</button>
+          <button type="button" data-g="battle" aria-pressed="false">Battle</button>
+          <button type="button" data-g="spell" aria-pressed="false">Spells</button>
+          <button type="button" data-g="boss" aria-pressed="false">Bosses</button>
+          <button type="button" data-g="screen" aria-pressed="false">Screens</button>
+          <button type="button" data-g="map" aria-pressed="false">Map</button>
+        </div>
+        <ol></ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- JOURNEY BEYOND THE FAMILIAR -->
-<section>
+<!-- STILLS -->
+<section id="stills">
   <div class="wrap">
-    <div class="feature flip">
-      <div class="copy rise">
-        <p class="eyebrow">Eight lands</p>
-        <h2>Journey Beyond the Familiar</h2>
-        <p>Fight your way through 20+ dungeons across eight lands: the Meadow, the Thornwood, the Bone Dunes, the Frozen Pass, the Deep, the Ashen Peaks, the Hollow City, and the Starfall.</p>
-        <p>Each land has its own monsters and its own boss, from the Orc Warlord to the Light Valkyrie, and the Ledger records every enemy you meet.</p>
-      </div>
-      <div class="media rise d1 tilt">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="inner"><img src="../../assets/amg/gifs/07_eight_lands.gif" alt="All eight lands, one after another" loading="lazy" decoding="async"></div>
-      </div>
+    <div class="rise">
+      <p class="eyebrow">Screenshots</p>
+      <h2 style="margin-bottom:8px">Stills</h2>
+      <p class="dim">All eight lands, their bosses, the Skill Tree, the Loadout and the Ledger. Click any shot to see it full size.</p>
     </div>
-    <div class="pair">
-      <figure class="rise">
-        <div class="media tilt"><span class="corner tl"></span><span class="corner br"></span>
-          <div class="inner"><img src="../../assets/amg/gifs/09_campaign_map.gif" alt="The whole campaign map, then a glide to the Venom Wyrm's encounter" loading="lazy" decoding="async"></div></div>
-        <figcaption>The campaign map</figcaption>
-      </figure>
-      <figure class="rise d1">
-        <div class="media tilt"><span class="corner tl"></span><span class="corner br"></span>
-          <div class="inner"><img src="../../assets/amg/gifs/08_a_land_appears.gif" alt="The Bone Dunes forming on the campaign map" loading="lazy" decoding="async"></div></div>
-        <figcaption>A new land appears</figcaption>
-      </figure>
+    <div class="gallery four rise d1">
+      <a class="big" href="../../assets/amg/shots/08_starfall_light_valkyrie.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/08_starfall_light_valkyrie.jpg" alt="The Starfall: the Light Valkyrie" loading="lazy"></a>
+      <a href="../../assets/amg/shots/10_the_meadow.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/10_the_meadow.jpg" alt="The Meadow" loading="lazy"></a>
+      <a href="../../assets/amg/shots/02_thornwood_warband.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/02_thornwood_warband.jpg" alt="The Thornwood: the Warband" loading="lazy"></a>
+      <a href="../../assets/amg/shots/11_orc_warlord_blizzard.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/11_orc_warlord_blizzard.jpg" alt="The Orc Warlord under a Blizzard" loading="lazy"></a>
+      <a href="../../assets/amg/shots/03_bone_dunes_venom_wyrm.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/03_bone_dunes_venom_wyrm.jpg" alt="The Bone Dunes: the Venom Wyrm" loading="lazy"></a>
+      <a href="../../assets/amg/shots/04_frozen_pass_frost_guardian.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/04_frozen_pass_frost_guardian.jpg" alt="The Frozen Pass: the Frost Guardian" loading="lazy"></a>
+      <a href="../../assets/amg/shots/05_the_deep_fallen_knight.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/05_the_deep_fallen_knight.jpg" alt="The Deep: the Fallen Knight" loading="lazy"></a>
+      <a href="../../assets/amg/shots/06_ashen_peaks_demon_slime.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/06_ashen_peaks_demon_slime.jpg" alt="The Ashen Peaks: the Demon Slime" loading="lazy"></a>
+      <a class="big" href="../../assets/amg/shots/19_skill_tree_whole.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/19_skill_tree_whole.jpg" alt="The whole Skill Tree" loading="lazy"></a>
+      <a href="../../assets/amg/shots/07_hollow_city_hulkz.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/07_hollow_city_hulkz.jpg" alt="The Hollow City: HulkZ" loading="lazy"></a>
+      <a href="../../assets/amg/shots/01_world_map_frozen_pass.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/01_world_map_frozen_pass.jpg" alt="The campaign map at the Frozen Pass" loading="lazy"></a>
+      <a href="../../assets/amg/shots/22_world_map_thornwood.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/22_world_map_thornwood.jpg" alt="The campaign map at the Thornwood" loading="lazy"></a>
+      <a href="../../assets/amg/shots/18_loadout.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/18_loadout.jpg" alt="The Loadout" loading="lazy"></a>
+      <a href="../../assets/amg/shots/09_skill_tree_subclass_chosen.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/09_skill_tree_subclass_chosen.jpg" alt="The Skill Tree: a subclass chosen" loading="lazy"></a>
+      <a href="../../assets/amg/shots/20_skill_tree_capstone.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/20_skill_tree_capstone.jpg" alt="The Skill Tree: a capstone lit" loading="lazy"></a>
+      <a class="big" href="../../assets/amg/shots/12_ledger_enemies.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/12_ledger_enemies.jpg" alt="The Ledger: every enemy met" loading="lazy"></a>
+      <a href="../../assets/amg/shots/13_ledger_frost_guardian.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/13_ledger_frost_guardian.jpg" alt="The Ledger: the Frost Guardian" loading="lazy"></a>
+      <a href="../../assets/amg/shots/14_ledger_light_valkyrie.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/14_ledger_light_valkyrie.jpg" alt="The Ledger: the Light Valkyrie" loading="lazy"></a>
+      <a href="../../assets/amg/shots/24_ledger_orc_warlord.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/24_ledger_orc_warlord.jpg" alt="The Ledger: the Orc Warlord" loading="lazy"></a>
+      <a href="../../assets/amg/shots/25_ledger_venom_wyrm.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/25_ledger_venom_wyrm.jpg" alt="The Ledger: the Venom Wyrm" loading="lazy"></a>
+      <a href="../../assets/amg/shots/15_ledger_werewolf.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/15_ledger_werewolf.jpg" alt="The Ledger: the Werewolf" loading="lazy"></a>
+      <a href="../../assets/amg/shots/16_ledger_meteor_spell.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/16_ledger_meteor_spell.jpg" alt="The Ledger: Meteor" loading="lazy"></a>
+      <a href="../../assets/amg/shots/26_ledger_blizzard_spell.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/26_ledger_blizzard_spell.jpg" alt="The Ledger: Blizzard" loading="lazy"></a>
+      <a href="../../assets/amg/shots/17_ledger_freeze_status.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/17_ledger_freeze_status.jpg" alt="The Ledger: the Freeze status" loading="lazy"></a>
+      <a href="../../assets/amg/shots/23_victory.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/23_victory.jpg" alt="Victory results after a boss" loading="lazy"></a>
+      <a href="../../assets/amg/shots/21_title.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/21_title.jpg" alt="The title screen" loading="lazy"></a>
     </div>
-    <div class="chips rise">
-      <span class="chip"><i>01</i>The Meadow</span>
-      <span class="chip"><i>02</i>The Thornwood</span>
-      <span class="chip"><i>03</i>The Bone Dunes</span>
-      <span class="chip"><i>04</i>The Frozen Pass</span>
-      <span class="chip"><i>05</i>The Deep</span>
-      <span class="chip"><i>06</i>The Ashen Peaks</span>
-      <span class="chip"><i>07</i>The Hollow City</span>
-      <span class="chip"><i>08</i>The Starfall</span>
+    <div class="gbtns" style="margin-top:28px">
+      <a class="gbtn purple sm" href="../../assets/amg/dl/AMG_Screenshots.zip" download>Download all 26 (PNG, 9.3 MB)</a>
+    </div>
+  </div>
+</section>
+
+<div class="crenel"></div>
+
+<!-- PRESS AND CREATORS -->
+<section id="press" class="creators">
+  <div class="wrap">
+    <div class="pnl rise">
+      <p class="eyebrow">Press and creators</p>
+      <h2>Making Something With Gale?</h2>
+      <p class="lead" style="max-width:62ch">Streamers, YouTubers, writers and press: get a free Steam key and everything you need to cover Apprentice Mage Gale.</p>
+      <div class="grid3">
+        <div class="perk gcard"><img src="../../assets/amg/ui/gem.png" alt=""><h3>A free Steam key</h3><p>Ask with one short form. Every request is read by the developer.</p></div>
+        <div class="perk gcard"><img src="../../assets/amg/ui/ledger.png" alt=""><h3>The full press kit</h3><p>Fact sheet, descriptions, logos, capsules, 26 screenshots, the trailer and 22 gameplay GIFs.</p></div>
+        <div class="perk gcard"><img src="../../assets/amg/ui/skill-point.png" alt=""><h3>Footage on request</h3><p>Need raw 1080p gameplay or one particular moment? Just ask.</p></div>
+      </div>
+      <div class="with">
+        <div class="gbtns">
+          <a class="gbtn lg glow-pulse" href="press/#key">Get a Steam key</a>
+          <a class="gbtn lg purple" href="press/">Open the press kit</a>
+        </div>
+        <i class="spr" data-u="gale" aria-hidden="true"></i>
+      </div>
     </div>
   </div>
 </section>
@@ -365,152 +432,27 @@ h3{font-family:var(--disp);font-weight:600}
   <div class="wrap closing rise">
     <p>The journey may be long.</p>
     <p class="small">But perhaps, someday, you'll look back and realize just how far this little apprentice has come.</p>
-    <div class="media">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
-      <div class="inner"><img src="../../assets/amg/gifs/10_light_valkyrie_falls_banner.gif" alt="The Light Valkyrie falls" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<div class="crenel"></div>
-
-<!-- TRAILER -->
-<section>
-  <div class="wrap">
-    <div class="rise center">
-      <p class="eyebrow">Trailer</p>
-      <h2 style="margin-bottom:28px">The Long Road</h2>
-    </div>
-    <div class="media rise d1" style="max-width:940px;margin:0 auto">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
-      <div class="inner">
-        <video controls playsinline preload="none" poster="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" src="../../assets/amg/trailer.mp4"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SCREENSHOTS -->
-<section id="stills">
-  <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Screenshots</p>
-      <h2 style="margin-bottom:8px">Stills</h2>
-      <p class="dim">All eight lands and their bosses. Click any shot to see it full size.</p>
-    </div>
-    <div class="gallery four rise d1">
-      <a class="big" href="../../assets/amg/shots/01_meadow_deep_freeze_stops_a_pounce.png" data-lightbox="amg"><img src="../../assets/amg/shots/01_meadow_deep_freeze_stops_a_pounce.png" alt="The Meadow: Deep Freeze stops a pounce" loading="lazy"></a>
-      <a href="../../assets/amg/shots/02_thornwood_werewolf_leaps.png" data-lightbox="amg"><img src="../../assets/amg/shots/02_thornwood_werewolf_leaps.png" alt="The Thornwood: a Werewolf leaps" loading="lazy"></a>
-      <a href="../../assets/amg/shots/03_thornwood_three_heavy_attacks.png" data-lightbox="amg"><img src="../../assets/amg/shots/03_thornwood_three_heavy_attacks.png" alt="The Thornwood: three heavy attacks at once" loading="lazy"></a>
-      <a href="../../assets/amg/shots/04_bone_dunes_venom_wyrm_erupts.png" data-lightbox="amg"><img src="../../assets/amg/shots/04_bone_dunes_venom_wyrm_erupts.png" alt="The Bone Dunes: the Venom Wyrm erupts" loading="lazy"></a>
-      <a href="../../assets/amg/shots/05_bone_dunes_venom_wyrm_exposed.png" data-lightbox="amg"><img src="../../assets/amg/shots/05_bone_dunes_venom_wyrm_exposed.png" alt="The Bone Dunes: the Venom Wyrm exposed" loading="lazy"></a>
-      <a href="../../assets/amg/shots/06_frozen_pass_fireball_on_an_impale.png" data-lightbox="amg"><img src="../../assets/amg/shots/06_frozen_pass_fireball_on_an_impale.png" alt="The Frozen Pass: Fireball on an impale" loading="lazy"></a>
-      <a href="../../assets/amg/shots/07_frozen_pass_combust.png" data-lightbox="amg"><img src="../../assets/amg/shots/07_frozen_pass_combust.png" alt="The Frozen Pass: Combust" loading="lazy"></a>
-      <a href="../../assets/amg/shots/08_frost_guardian_glacial_slam.png" data-lightbox="amg"><img src="../../assets/amg/shots/08_frost_guardian_glacial_slam.png" alt="The Frost Guardian's Glacial Slam" loading="lazy"></a>
-      <a href="../../assets/amg/shots/09_frost_guardian_deep_freeze.png" data-lightbox="amg"><img src="../../assets/amg/shots/09_frost_guardian_deep_freeze.png" alt="The Frost Guardian, frozen by Deep Freeze" loading="lazy"></a>
-      <a href="../../assets/amg/shots/10_the_deep_fallen_knight_dark_beam.png" data-lightbox="amg"><img src="../../assets/amg/shots/10_the_deep_fallen_knight_dark_beam.png" alt="The Deep: the Fallen Knight's Dark Beam" loading="lazy"></a>
-      <a href="../../assets/amg/shots/11_ashen_peaks_flame_golem_smash.png" data-lightbox="amg"><img src="../../assets/amg/shots/11_ashen_peaks_flame_golem_smash.png" alt="The Ashen Peaks: a Flame Golem smash" loading="lazy"></a>
-      <a href="../../assets/amg/shots/12_ashen_peaks_lava_fields.png" data-lightbox="amg"><img src="../../assets/amg/shots/12_ashen_peaks_lava_fields.png" alt="The Ashen Peaks: the lava fields" loading="lazy"></a>
-      <a href="../../assets/amg/shots/13_hollow_city_three_heavy_attacks.png" data-lightbox="amg"><img src="../../assets/amg/shots/13_hollow_city_three_heavy_attacks.png" alt="The Hollow City: three heavy attacks at once" loading="lazy"></a>
-      <a href="../../assets/amg/shots/14_hollow_city_hulkz_enraged.png" data-lightbox="amg"><img src="../../assets/amg/shots/14_hollow_city_hulkz_enraged.png" alt="The Hollow City: HulkZ enraged" loading="lazy"></a>
-      <a href="../../assets/amg/shots/15_starfall_deep_freeze.png" data-lightbox="amg"><img src="../../assets/amg/shots/15_starfall_deep_freeze.png" alt="The Starfall: Deep Freeze" loading="lazy"></a>
-      <a href="../../assets/amg/shots/16_starfall_shatter.png" data-lightbox="amg"><img src="../../assets/amg/shots/16_starfall_shatter.png" alt="The Starfall: Shatter" loading="lazy"></a>
-      <a class="big" href="../../assets/amg/shots/17_starfall_light_valkyrie_spearing.png" data-lightbox="amg"><img src="../../assets/amg/shots/17_starfall_light_valkyrie_spearing.png" alt="The Starfall: the Light Valkyrie spearing" loading="lazy"></a>
-      <a href="../../assets/amg/shots/18_starfall_light_valkyrie_slash.png" data-lightbox="amg"><img src="../../assets/amg/shots/18_starfall_light_valkyrie_slash.png" alt="The Starfall: the Light Valkyrie's slash" loading="lazy"></a>
-      <a href="../../assets/amg/shots/19_starfall_radiant_spear_wipe.png" data-lightbox="amg"><img src="../../assets/amg/shots/19_starfall_radiant_spear_wipe.png" alt="The Starfall: Radiant Spear" loading="lazy"></a>
-      <a href="../../assets/amg/shots/20_victory_results.png" data-lightbox="amg"><img src="../../assets/amg/shots/20_victory_results.png" alt="Victory results" loading="lazy"></a>
-      <a href="../../assets/amg/shots/21_skill_tree_subclasses_revealed.png" data-lightbox="amg"><img src="../../assets/amg/shots/21_skill_tree_subclasses_revealed.png" alt="The skill tree: subclasses revealed" loading="lazy"></a>
-      <a href="../../assets/amg/shots/22_map_slime_talks.png" data-lightbox="amg"><img src="../../assets/amg/shots/22_map_slime_talks.png" alt="The campaign map: the Slime talks" loading="lazy"></a>
-    </div>
-    <div class="btns" style="margin-top:28px">
-      <a class="btn ghost" href="../../assets/amg/amg_screenshots.zip" download>Download all 22 (PNG zip, 3.3 MB)</a>
-    </div>
-  </div>
-</section>
-
-<!-- ART AND PRESS ASSETS -->
-<section id="assets">
-  <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Press assets</p>
-      <h2 style="margin-bottom:8px">Art and logos</h2>
-      <p class="dim">Steam's exact sizes, lossless. Free to use in coverage.</p>
-    </div>
-    <div class="assets">
-      <figure class="asset wide rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Library_Hero_3840x1240.png" alt="Hero art" loading="lazy"></div>
-        <figcaption><span><b>Hero art</b>3840 &times; 1240</span><a href="../../assets/amg/art/AMG_Library_Hero_3840x1240.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" alt="Main capsule" loading="lazy"></div>
-        <figcaption><span><b>Main capsule</b>1232 &times; 706</span><a href="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb checker"><img class="pixel" src="../../assets/amg/art/AMG_Library_Logo_1280x405.png" alt="Logo, transparent" loading="lazy"></div>
-        <figcaption><span><b>Logo, transparent</b>1280 &times; 405</span><a href="../../assets/amg/art/AMG_Library_Logo_1280x405.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Header_Capsule_920x430.png" alt="Header capsule" loading="lazy"></div>
-        <figcaption><span><b>Header capsule</b>920 &times; 430</span><a href="../../assets/amg/art/AMG_Header_Capsule_920x430.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Vertical_Capsule_748x896.png" alt="Vertical capsule" loading="lazy"></div>
-        <figcaption><span><b>Vertical capsule</b>748 &times; 896</span><a href="../../assets/amg/art/AMG_Vertical_Capsule_748x896.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Library_Capsule_600x900.png" alt="Library capsule" loading="lazy"></div>
-        <figcaption><span><b>Library capsule</b>600 &times; 900</span><a href="../../assets/amg/art/AMG_Library_Capsule_600x900.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Page_Background_1438x810.png" alt="Page background" loading="lazy"></div>
-        <figcaption><span><b>Page background</b>1438 &times; 810</span><a href="../../assets/amg/art/AMG_Page_Background_1438x810.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Small_Capsule_462x174.png" alt="Small capsule" loading="lazy"></div>
-        <figcaption><span><b>Small capsule</b>462 &times; 174</span><a href="../../assets/amg/art/AMG_Small_Capsule_462x174.png" download>Download</a></figcaption>
-      </figure>
-      <figure class="asset  rise">
-        <div class="thumb"><img class="pixel" src="../../assets/amg/art/AMG_Icon_512x512.png" alt="Icon" loading="lazy"></div>
-        <figcaption><span><b>Icon</b>512 &times; 512</span><a href="../../assets/amg/art/AMG_Icon_512x512.png" download>Download</a></figcaption>
-      </figure>
-    </div>
-    <div class="btns" style="margin-top:28px">
-      <a class="btn ghost" href="../../assets/amg/amg_art.zip" download>Download all art (PNG zip)</a>
-    </div>
-  </div>
-</section>
-
-<div class="crenel"></div>
-
-<!-- PRESS -->
-<section id="press">
-  <div class="wrap rise">
-    <p class="eyebrow">Press and creators</p>
-    <h2>Request a review key</h2>
-    <ul class="facts" style="margin-top:26px">
-      <li><span class="k">Title</span><span>Apprentice Mage Gale</span></li>
-      <li><span class="k">Developer</span><span>ZeKay Studios</span></li>
-      <li><span class="k">Genre</span><span>Autobattler RPG</span></li>
-      <li><span class="k">Platform</span><span>PC via Steam</span></li>
-      <li><span class="k">Release</span><span>December 4, 2026</span></li>
-      <li><span class="k">Languages</span><span>English, German, Simplified Chinese</span></li>
-      <li><span class="k">Contact</span><span><a href="mailto:zain@zekaystudios.com">zain@zekaystudios.com</a></span></li>
-    </ul>
-    <div class="btns">
-      <a class="btn" href="mailto:zain@zekaystudios.com?subject=Review%20key%20request%20-%20Apprentice%20Mage%20Gale">Request a key</a>
-      <a class="btn ghost" href="https://store.steampowered.com/app/5153730/">Steam page</a>
+    <div class="scr banner"><img data-gif="../../assets/amg/gifs/10_light_valkyrie_falls_banner.gif" alt="The Light Valkyrie falls" decoding="async"></div>
+    <div class="gbtns">
+      <a class="gbtn lg glow-pulse" href="https://store.steampowered.com/app/5153730/">Wishlist on Steam</a>
+      <a class="gbtn lg purple" href="https://store.steampowered.com/app/5221600/">Play the free demo</a>
+      <a class="gbtn purple" href="https://discord.gg/rjqkjXMZt9">Join the Discord</a>
     </div>
   </div>
 </section>
 
 <div class="crenel"></div>
 <footer>
-  <p><a href="../../">ZeKay Studios</a> <i>&middot;</i> <a href="../../games/for-our-king/">For Our King</a> <i>&middot;</i> <a href="../../games/apprentice-mage-gale/">Apprentice Mage Gale</a></p>
+  <p><a href="../../">ZeKay Studios</a> <i>&middot;</i> <a href="../../games/for-our-king/">For Our King</a> <i>&middot;</i> <a href="../../games/apprentice-mage-gale/">Apprentice Mage Gale</a> <i>&middot;</i> <a href="press/">Press kit</a></p>
   <p>&copy; 2026 ZeKay Studios <i>&middot;</i> <a href="mailto:zain@zekaystudios.com">zain@zekaystudios.com</a></p>
 </footer>
 
+<div class="ticket" role="complementary" aria-label="For creators">
+  <a class="tk" href="press/#key"><i class="spr tk-sprite" data-u="gale" data-k="3"></i><span><b>Creator or press?</b><small>Get a free Steam key</small></span></a>
+  <button class="x" type="button" aria-label="Hide this">&times;</button>
+</div>
+
 <script src="../../assets/site.js"></script>
+<script src="../../assets/amg/amg.js"></script>
 </body>
 </html>
