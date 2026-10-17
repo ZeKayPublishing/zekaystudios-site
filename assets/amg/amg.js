@@ -105,7 +105,7 @@ function act(s, anim, o){
 
 /* an effect strip (assets/amg/fx) played at a point: once and removed, or looped until stop() (o.loop).
    The game's own: Gale's bolts, its hits, and the status effects it shows on a unit. */
-var FX = {'freeze':{w:64,h:64,n:40}, 'status-heal':{w:64,h:64,n:6}, 'status-shield':{w:64,h:64,n:3}, 'status-quick':{w:64,h:64,n:11}};
+var FX = {'status-heal':{w:64,h:64,n:6}, 'status-shield':{w:64,h:64,n:3}, 'status-quick':{w:64,h:64,n:11}};
 function fxAt(layer, name, x, y, k, fps, o){
   o = o || {};
   var f = FX[name], el = document.createElement('i'), frame = 0, W = f.w * k, H = f.h * k;
@@ -198,7 +198,7 @@ addEventListener('resize', function(){ scenes.forEach(function(s){ s.fit(); }); 
 /* ================================================================ the spells' own effects (assets/amg/vfx), and a sprite that flies */
 var VFX = {'absolute-zero-burst':[64, 9], 'blizzard-spikes':[64, 11], 'combust-impact':[48, 10], 'deep-freeze-freeze':[64, 40], 'ember-volley-impact':[64, 8],
   'fireball-impact':[32, 8], 'fireball-projectile':[64, 6], 'flame-vortex-vortex':[64, 5], 'frost-shard-shard':[64, 10], 'frostfire-bolt-impact':[64, 7],
-  'frostfire-bolt-projectile':[32, 12], 'frozen-orb-orb':[64, 11], 'ice-lance-impact':[48, 8], 'ice-lance-projectile':[64, 8], 'kindle-flare':[64, 10],
+  'frostfire-bolt-projectile':[32, 12], 'frozen-orb-orb':[64, 10], 'ice-lance-impact':[48, 8], 'ice-lance-projectile':[64, 8], 'kindle-flare':[64, 10],
   'meteor-impact':[64, 13], 'searing-brand-brand':[64, 12], 'searing-brand-ignite':[64, 10], 'shatter-impact':[40, 5], 'thermal-shock-impact':[64, 12],
   'thermal-shock-projectile':[64, 6]};
 function vfxAt(layer, name, x, y, k, fps, o){
@@ -380,7 +380,7 @@ var SPELLS = [
     'frost-shard':{proj:'frost-shard-shard', hit:'shatter-impact', hk:2, dmg:[10, 14], st:'chill'},
     'blizzard':{hit:'blizzard-spikes', hk:2, loops:2, both:1, dmg:[6, 9], st:'chill'},
     'ice-lance':{proj:'ice-lance-projectile', hit:'ice-lance-impact', hk:3, dmg:[30, 36]},
-    'frozen-orb':{hit:'frozen-orb-orb', hk:2, loops:2, above:1, dmg:[8, 12], st:'chill'},
+    'frozen-orb':{hit:'frozen-orb-orb', hk:2, loops:2, dmg:[8, 12], st:'chill'},
     'absolute-zero':{hit:'absolute-zero-burst', hk:3, both:1, dmg:[10, 14], freeze:1, big:1},
     'thermal-shock':{proj:'thermal-shock-projectile', hit:'thermal-shock-impact', hk:3, dmg:[90, 110], big:1},
     'frostfire-bolt':{proj:'frostfire-bolt-projectile', hit:'frostfire-bolt-impact', hk:3, dmg:[24, 30], st:'burn'}
@@ -411,17 +411,19 @@ var SPELLS = [
   Stage.prototype.cast = function(id, sch){
     this.setSchool(sch);
     var self = this, c = CAST[id], n = ++this.n, g = this.gale;
+    var hk = Math.max(1, Math.round(c.hk * this.k() / 3));   // the effects grow and shrink with the stage
     act(g, 'cast', {fps:14});
     var targets = c.both ? this.foes : [this.foes[0]];
-    function body(s){ return bodyOf(s.el, self.el); }
+    // aim at the chest, a little below the middle of the body's box (a raised lance or head would pull it up)
+    function body(s){ var b = bodyOf(s.el, self.el); b.y = b.top + b.h * .6; return b; }
     function hit(){
       if (n !== self.n) return;
       targets.forEach(function(t, i){
         setTimeout(function(){
           if (n !== self.n) return;
-          var b = body(t), x = b.x, y = c.above ? b.top : b.y;
-          vfxAt(self.fx, c.hit, x, y, c.hk, c.fps || 16, {loops:c.loops});
-          if (c.then) setTimeout(function(){ vfxAt(self.fx, c.then, x, b.y, c.hk, 16); }, 380);
+          var b = body(t), x = b.x, y = b.y;
+          vfxAt(self.fx, c.hit, x, y, hk, c.fps || 16, {loops:c.loops});
+          if (c.then) setTimeout(function(){ vfxAt(self.fx, c.then, x, b.y, hk, 16); }, 380);
           var d = Math.round(rnd(c.dmg[0], c.dmg[1]));
           pop(self.fx, x, b.top - 4, String(d), /frost|shard|lance|freeze|blizzard|orb|zero|shatter/.test(id) ? 'var(--frost)' : 'var(--fire-2)', !!c.big, rnd(-12, 12));
           if (c.freeze){
@@ -464,7 +466,7 @@ var SPELLS = [
   btns.forEach(function(b, i){
     b.addEventListener('click', function(){ pick(i, true); });
     b.addEventListener('keydown', function(e){
-      var d = {ArrowRight:1, ArrowLeft:-1, ArrowDown:4, ArrowUp:-4}[e.key];
+      var d = {ArrowRight:1, ArrowLeft:-1, ArrowDown:8, ArrowUp:-8}[e.key];   // two rows of eight
       if (!d) return; e.preventDefault();
       var j = clamp(i + d, 0, btns.length - 1); btns[j].focus(); pick(j, true);
     });
@@ -498,132 +500,6 @@ var SPELLS = [
     } else if (bar && now <= paused) bar.style.width = '0%';
     requestAnimationFrame(loop);
   })(performance.now());
-})();
-
-/* ================================================================ stop the blow: a boss winds up, Deep Freeze stops it */
-(function(){
-  var duel = $('.duel');
-  if (!duel) return;
-  var field = $('.field', duel), bossAt = $('.boss-at', duel), bossEl = $('.boss-at .spr', duel), galeEl = $('.gale-at .spr', duel);
-  var call = $('.callout', duel), callW = $('.callout .w', duel), callWho = $('.callout .who', duel), fill = $('.callout .bar i', duel);
-  var verdict = $('.verdict', duel), flash = $('.flash', duel), msg = $('.controls .msg', duel), btn = $('.freeze-btn', duel), cd = $('.freeze-btn .cd', duel);
-  var pips = $$('.hud .hpx i', duel), scoreEl = $('.hud .sc b', duel), bestEl = $('.hud .best', duel), cta = $('.duel-cta');
-  // each boss in its own land, on the game's battle background for it
-  var BOSSES = [
-    {u:'orc-warlord', name:'The Orc Warlord', call:'CLEAVING!', contact:5, land:'forest'},
-    {u:'frost-guardian', name:'The Frost Guardian', call:'SLAMMING!', contact:9, land:'winter'},
-    {u:'fallen-knight', name:'The Fallen Knight', call:'CHANNELING!', contact:7, land:'cavern'}
-  ];
-  var bi = 0, boss, gale = galeEl._spr, bs = bossEl._spr, scene = new Scene(field, 'forest');
-  scenes.push(scene);
-  var state = 'idle', tState = 0, windT = 1.7, demo = true, score = 0, best = +(store('amg-duel-best') || 0), life = pips.length, cool = 0, wait = 1.2;
-  var running = !reduce; // with reduced motion, nothing moves until the visitor presses Deep Freeze
-  if (bestEl) bestEl.textContent = best;
-  function onGround(){
-    var gy = scene.ground(), gm = META.gale;
-    $('.gale-at', duel).style.bottom = (gy - (gm.h - gm.b[3]) * gale.k) + 'px';
-    bossAt.style.bottom = (gy - (bs.m.h - bs.m.b[3]) * bs.k) + 'px';
-  }
-  function setBoss(i){
-    boss = BOSSES[i]; bossEl.dataset.u = boss.u;
-    bs.u = boss.u; bs.m = META[boss.u];
-    var H = field.clientHeight || 340;
-    bs.k = clamp(Math.round((H - scene.ground()) * .66 / (bs.m.b[3] - bs.m.b[1])), 1, 6); bossEl.dataset.k = bs.k;
-    bs.play('idle', {fps:8});
-    scene.set(boss.land); onGround();
-    callWho.textContent = boss.name + ' winds up';
-  }
-  addEventListener('resize', function(){ scene.fit(); setTimeout(onGround, 0); });
-  function say(t){ if (msg) msg.innerHTML = t; }
-  function shout(t, cls){ verdict.className = 'verdict'; verdict.textContent = t; void verdict.offsetWidth; verdict.className = 'verdict on ' + cls; }
-  function flashIt(c){ flash.className = 'flash'; void flash.offsetWidth; flash.className = 'flash ' + c; }
-  function startWind(){ state = 'wind'; tState = 0; call.classList.add('on'); callW.textContent = boss.call; bs.play('heavy', {fps:1, loop:false}); bs.at(0); }
-  function freeze(src){
-    var user = src === 'user';
-    if (user) running = true;
-    // The first press takes over from Gale's demonstration, whatever it was doing.
-    if (user && demo){ demo = false; cool = 0; reset(true); say('Your turn. Freeze each blow while it <b class="hot">winds up</b>.'); return; }
-    if (user && cool > 0) return;
-    if (state === 'over'){ reset(true); say('Back on your feet. Freeze each blow while it <b class="hot">winds up</b>.'); return; }
-    if (user) cool = 1.1;
-    act(gale, 'cast', {fps:14});
-    if (state !== 'wind'){
-      shout('TOO EARLY', 'meh');
-      if (!demo) say('Nothing to stop yet. Wait for the <b class="hot">wind-up</b>.');
-      return;
-    }
-    state = 'frozen'; tState = 0;
-    call.classList.remove('on');
-    bossAt.classList.add('frozen');
-    var c = centerOf(bossEl, field);
-    fxAt(field, 'freeze', c.x, c.y, Math.max(2, Math.round(c.h / 64 * .9)), 26);
-    flashIt('ice'); shout('STOPPED!', 'good');
-    if (!demo){
-      score++; scoreEl.textContent = score;
-      if (score > best){ best = score; store('amg-duel-best', best); if (bestEl) bestEl.textContent = best; }
-      windT = Math.max(.72, windT - .09);
-      say(score === 1 ? 'Stopped. In the game a boss is <b class="hot">Resolute</b>: it will not be frozen twice running.' :
-          score === 3 ? 'Three blows stopped. You would make a fine apprentice.' :
-          'Stopped. Next: ' + BOSSES[(bi + 1) % BOSSES.length].name + '.');
-      if (score >= 3 && cta) cta.classList.add('on');
-    }
-  }
-  function strike(){
-    state = 'strike'; tState = 0; call.classList.remove('on');
-    bs.play('heavy', {fps:16, loop:false, from:boss.contact, done:function(){ bs.play('idle', {fps:8}); }});
-    field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake');
-    flashIt('red'); shout('CRUSHED!', 'bad');
-    var c = centerOf(galeEl, field);
-    pop(field, c.x, c.top - 4, '-' + Math.round(rnd(44, 58)), 'var(--warn)', true, -14);
-    if (demo) return;
-    life--;
-    pips.forEach(function(p, i){ p.classList.toggle('lost', i >= life); });
-    if (life <= 0){
-      state = 'over';
-      setTimeout(function(){ shout('THE PARTY FALLS', 'bad'); }, 650);
-      say('The party falls. <b class="hot">Stopped ' + score + '</b>. Press Deep Freeze to try again.');
-    } else say('Too late. Press Deep Freeze <b class="hot">while the bar fills</b>.');
-  }
-  function reset(full){
-    score = 0; scoreEl.textContent = 0; life = pips.length; windT = 1.7; state = 'idle'; tState = 0; wait = .8;
-    pips.forEach(function(p){ p.classList.remove('lost'); });
-    bossAt.classList.remove('frozen'); call.classList.remove('on');
-    bi = 0; setBoss(0);
-  }
-  setBoss(0);
-  say((reduce ? 'Press <b class="hot">Deep Freeze</b> to begin' : 'Watch Gale stop the blow, then press <b class="hot">Deep Freeze</b> to take over') +
-    (fine ? ' (or press <b class="hot">F</b>).' : '.'));
-  btn.addEventListener('click', function(){ freeze('user'); });
-  addEventListener('keydown', function(e){
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; // Ctrl+F stays the browser's find
-    if ((e.key === 'f' || e.key === 'F') && vis && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')){ e.preventDefault(); freeze('user'); }
-  });
-  field.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') freeze('user'); });
-  var vis = false;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }, {threshold:.35}).observe(field);
-  var lastT = performance.now();
-  (function loop(now){
-    var dt = Math.min(.1, (now - lastT) / 1000); lastT = now;
-    if (vis && !document.hidden && running){
-      tState += dt; cool = Math.max(0, cool - dt);
-      if (cd) cd.style.setProperty('--cd', (cool / 1.1 * 100) + '%');
-      if (state === 'idle' && tState > wait){ startWind(); }
-      else if (state === 'wind'){
-        var p = tState / windT;
-        fill.style.width = clamp(p * 100, 0, 100) + '%';
-        bs.at(Math.floor(clamp(p, 0, .999) * (boss.contact - 1)));   // the wind-up only, never the swing
-        if (demo && p > .55) freeze('demo');
-        else if (p >= 1) strike();
-      } else if (state === 'frozen' && tState > 1.35){
-        bossAt.classList.remove('frozen');
-        bi = (bi + 1) % BOSSES.length; setBoss(bi);
-        state = 'idle'; tState = 0; wait = rnd(.8, 1.6);
-      } else if (state === 'strike' && tState > 1.2){
-        state = 'idle'; tState = 0; wait = rnd(.9, 1.5);
-      }
-    }
-    requestAnimationFrame(loop);
-  })(lastT);
 })();
 
 /* ================================================================ the road through the eight lands */
@@ -663,7 +539,8 @@ var SPELLS = [
     ground();
     if (!on){ j.style.removeProperty('--len'); parallax(); return; }
     var travel = track.scrollWidth - innerWidth + 60;
-    j.style.setProperty('--len', (travel + innerHeight * 1.15) + 'px');
+    // half a pixel of scrolling for each pixel of road, so the lands take less of the page
+    j.style.setProperty('--len', (travel * .5 + innerHeight) + 'px');
     move();
   }
   function parallax(){
@@ -881,6 +758,20 @@ var CLIPS = [
     requestAnimationFrame(draw);
   })(0);
 })();
+
+/* ================================================================ the stills: the first rows, and the rest on a button */
+$$('.more-btn').forEach(function(b){
+  var g = document.getElementById(b.getAttribute('aria-controls'));
+  if (!g) return;
+  b.hidden = false; g.classList.add('folded');
+  b.addEventListener('click', function(){
+    var all = g.classList.contains('folded');
+    g.classList.toggle('folded', !all);
+    b.setAttribute('aria-expanded', all ? 'true' : 'false');
+    b.textContent = all ? 'Show fewer' : 'See all 26';
+    if (!all) g.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'start'});
+  });
+});
 
 /* ================================================================ press page: copy buttons, clip previews */
 $$('[data-copy]').forEach(function(b){

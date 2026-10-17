@@ -167,10 +167,12 @@
           </div>
           <div class="spell-grid" role="tablist" aria-label="Gale's spells"></div>
           <div class="cycle" aria-hidden="true"><i></i></div>
+          <div class="spell-info" aria-live="polite">
+            <div class="spell-head"></div>
+            <p class="spell-say"></p>
+          </div>
         </div>
-        <div class="book-r" aria-live="polite">
-          <div class="spell-head"></div>
-          <p class="spell-say"></p>
+        <div class="book-r">
           <div class="scr"><div class="stage" role="img" aria-label="Gale casts the spell, with its own effects from the game"></div></div>
         </div>
       </div>
@@ -183,7 +185,7 @@
       <div class="combo gcard rise d2"><div class="ico"><img src="../../assets/amg/spells/frozen-orb.png" alt="Frozen Orb"><i>&rsaquo;</i><img src="../../assets/amg/spells/thermal-shock.png" alt="Thermal Shock"></div>
         <p><b>Fire meets frost</b>Thermal Shock ends a frozen enemy's Freeze and sets off its Burn.</p></div>
     </div>
-    <div class="feature flip" style="margin-top:80px">
+    <div class="feature flip" style="margin-top:36px">
       <div class="copy rise">
         <p class="eyebrow">The Loadout</p>
         <h2 style="font-size:clamp(28px,3.6vw,42px)">Choose What You Bring</h2>
@@ -192,52 +194,6 @@
       <figure class="rise d1" style="margin:0">
         <div class="scr"><img data-gif="../../assets/amg/gifs/19_loadout_montage.gif" alt="The Loadout: cards dealt in, a spell looked at, two dragged into slots" decoding="async"></div>
       </figure>
-    </div>
-  </div>
-</section>
-
-<!-- STOP THEIR GREATEST BLOWS: playable -->
-<section id="bosses">
-  <div class="wrap">
-    <div class="rise center">
-      <p class="eyebrow ic" style="justify-content:center"><img src="../../assets/amg/ui/mark-boss.png" alt="">Bosses</p>
-      <h2>Stop Their Greatest Blows</h2>
-      <p class="lead">Every boss winds up a heavy attack. Freeze it while it winds up and the blow is cancelled. Try it.</p>
-    </div>
-    <div class="duel">
-      <div class="rise">
-        <div class="pnl">
-          <div class="field" role="img" aria-label="Stop the blow: press Deep Freeze while the boss winds up">
-            <div class="stars"></div>
-            <div class="hud">
-              <div class="hpx" aria-label="The party's health"><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="sc">Stopped <b>0</b> &middot; Best <span class="best">0</span></div>
-            </div>
-            <div class="gale-at"><i class="spr" data-u="gale"></i></div>
-            <div class="boss-at"><i class="spr" data-u="orc-warlord" data-k="4"></i></div>
-            <div class="callout"><span class="w">CLEAVING!</span><span class="bar"><i></i></span><span class="who">The Orc Warlord winds up</span></div>
-            <div class="verdict" aria-live="assertive"></div>
-            <div class="flash"></div>
-          </div>
-          <div class="controls">
-            <p class="msg" aria-live="polite"></p>
-            <button class="gbtn purple freeze-btn" type="button"><img src="../../assets/amg/spells/deep-freeze.png" alt="">Deep Freeze<span class="cd"></span></button>
-          </div>
-        </div>
-      </div>
-      <aside class="duel-side rise d1">
-        <div class="scr"><img data-gif="../../assets/amg/gifs/15_stop_the_blow.gif" alt="Four bosses winding up their greatest blows, each frozen" decoding="async"></div>
-        <p class="cap"><b>In the game:</b> four bosses, four blows stopped.</p>
-        <ul class="how">
-          <li><img src="../../assets/amg/spells/deep-freeze.png" alt="">Deep Freeze cancels a wind-up, and the attack has to start over from the beginning.</li>
-          <li><img src="../../assets/amg/ui/mark-boss.png" alt="" style="width:28px;height:28px">Bosses are Resolute: freeze one and it will not be stopped the same way twice running.</li>
-          <li><img src="../../assets/amg/spells/absolute-zero.png" alt="">Absolute Zero freezes a whole wave at once. A boss only chills.</li>
-        </ul>
-        <div class="duel-cta">
-          <p class="cap" style="font-size:17px;color:#fff">The real fights are harder. Ready?</p>
-          <a class="gbtn" href="https://store.steampowered.com/app/5221600/">Play the free demo</a>
-        </div>
-      </aside>
     </div>
   </div>
 </section>
@@ -299,7 +255,7 @@
   </div>
 </section>
 
-<section style="padding-top:70px">
+<section style="padding-top:10px">
   <div class="wrap">
     <div class="shots" style="margin-top:0">
       <figure class="shot rise"><div class="scr"><img data-gif="../../assets/amg/gifs/22_map_montage.gif" alt="The campaign map: a glide to a new land's boss every half second" decoding="async"></div>
@@ -317,9 +273,9 @@
   <div class="wrap">
     <div class="rise center">
       <p class="eyebrow" style="justify-content:center">Official trailer</p>
-      <h2 style="margin-bottom:28px">The Long Road</h2>
+      <h2 style="margin-bottom:18px">The Long Road</h2>
     </div>
-    <div class="pnl rise d1" style="max-width:960px;margin:0 auto">
+    <div class="pnl rise d1" style="max-width:780px;margin:0 auto">
       <video controls playsinline preload="none" poster="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" src="../../assets/amg/trailer.mp4"></video>
     </div>
   </div>
@@ -368,35 +324,36 @@
       <h2 style="margin-bottom:8px">Stills</h2>
       <p class="dim">All eight lands, their bosses, the Skill Tree, the Loadout and the Ledger. Click any shot to see it full size.</p>
     </div>
-    <div class="gallery four rise d1">
+    <div class="gallery four rise d1" id="shots">
       <a class="big" href="../../assets/amg/shots/08_starfall_light_valkyrie.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/08_starfall_light_valkyrie.jpg" alt="The Starfall: the Light Valkyrie" loading="lazy"></a>
       <a href="../../assets/amg/shots/10_the_meadow.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/10_the_meadow.jpg" alt="The Meadow" loading="lazy"></a>
       <a href="../../assets/amg/shots/02_thornwood_warband.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/02_thornwood_warband.jpg" alt="The Thornwood: the Warband" loading="lazy"></a>
       <a href="../../assets/amg/shots/11_orc_warlord_blizzard.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/11_orc_warlord_blizzard.jpg" alt="The Orc Warlord under a Blizzard" loading="lazy"></a>
       <a href="../../assets/amg/shots/03_bone_dunes_venom_wyrm.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/03_bone_dunes_venom_wyrm.jpg" alt="The Bone Dunes: the Venom Wyrm" loading="lazy"></a>
-      <a href="../../assets/amg/shots/04_frozen_pass_frost_guardian.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/04_frozen_pass_frost_guardian.jpg" alt="The Frozen Pass: the Frost Guardian" loading="lazy"></a>
-      <a href="../../assets/amg/shots/05_the_deep_fallen_knight.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/05_the_deep_fallen_knight.jpg" alt="The Deep: the Fallen Knight" loading="lazy"></a>
-      <a href="../../assets/amg/shots/06_ashen_peaks_demon_slime.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/06_ashen_peaks_demon_slime.jpg" alt="The Ashen Peaks: the Demon Slime" loading="lazy"></a>
-      <a class="big" href="../../assets/amg/shots/19_skill_tree_whole.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/19_skill_tree_whole.jpg" alt="The whole Skill Tree" loading="lazy"></a>
-      <a href="../../assets/amg/shots/07_hollow_city_hulkz.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/07_hollow_city_hulkz.jpg" alt="The Hollow City: HulkZ" loading="lazy"></a>
-      <a href="../../assets/amg/shots/01_world_map_frozen_pass.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/01_world_map_frozen_pass.jpg" alt="The campaign map at the Frozen Pass" loading="lazy"></a>
-      <a href="../../assets/amg/shots/22_world_map_thornwood.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/22_world_map_thornwood.jpg" alt="The campaign map at the Thornwood" loading="lazy"></a>
-      <a href="../../assets/amg/shots/18_loadout.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/18_loadout.jpg" alt="The Loadout" loading="lazy"></a>
-      <a href="../../assets/amg/shots/09_skill_tree_subclass_chosen.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/09_skill_tree_subclass_chosen.jpg" alt="The Skill Tree: a subclass chosen" loading="lazy"></a>
-      <a href="../../assets/amg/shots/20_skill_tree_capstone.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/20_skill_tree_capstone.jpg" alt="The Skill Tree: a capstone lit" loading="lazy"></a>
-      <a class="big" href="../../assets/amg/shots/12_ledger_enemies.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/12_ledger_enemies.jpg" alt="The Ledger: every enemy met" loading="lazy"></a>
-      <a href="../../assets/amg/shots/13_ledger_frost_guardian.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/13_ledger_frost_guardian.jpg" alt="The Ledger: the Frost Guardian" loading="lazy"></a>
-      <a href="../../assets/amg/shots/14_ledger_light_valkyrie.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/14_ledger_light_valkyrie.jpg" alt="The Ledger: the Light Valkyrie" loading="lazy"></a>
-      <a href="../../assets/amg/shots/24_ledger_orc_warlord.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/24_ledger_orc_warlord.jpg" alt="The Ledger: the Orc Warlord" loading="lazy"></a>
-      <a href="../../assets/amg/shots/25_ledger_venom_wyrm.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/25_ledger_venom_wyrm.jpg" alt="The Ledger: the Venom Wyrm" loading="lazy"></a>
-      <a href="../../assets/amg/shots/15_ledger_werewolf.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/15_ledger_werewolf.jpg" alt="The Ledger: the Werewolf" loading="lazy"></a>
-      <a href="../../assets/amg/shots/16_ledger_meteor_spell.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/16_ledger_meteor_spell.jpg" alt="The Ledger: Meteor" loading="lazy"></a>
-      <a href="../../assets/amg/shots/26_ledger_blizzard_spell.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/26_ledger_blizzard_spell.jpg" alt="The Ledger: Blizzard" loading="lazy"></a>
-      <a href="../../assets/amg/shots/17_ledger_freeze_status.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/17_ledger_freeze_status.jpg" alt="The Ledger: the Freeze status" loading="lazy"></a>
-      <a href="../../assets/amg/shots/23_victory.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/23_victory.jpg" alt="Victory results after a boss" loading="lazy"></a>
-      <a href="../../assets/amg/shots/21_title.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/21_title.jpg" alt="The title screen" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/04_frozen_pass_frost_guardian.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/04_frozen_pass_frost_guardian.jpg" alt="The Frozen Pass: the Frost Guardian" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/05_the_deep_fallen_knight.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/05_the_deep_fallen_knight.jpg" alt="The Deep: the Fallen Knight" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/06_ashen_peaks_demon_slime.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/06_ashen_peaks_demon_slime.jpg" alt="The Ashen Peaks: the Demon Slime" loading="lazy"></a>
+      <a class="big more-shot" href="../../assets/amg/shots/19_skill_tree_whole.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/19_skill_tree_whole.jpg" alt="The whole Skill Tree" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/07_hollow_city_hulkz.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/07_hollow_city_hulkz.jpg" alt="The Hollow City: HulkZ" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/01_world_map_frozen_pass.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/01_world_map_frozen_pass.jpg" alt="The campaign map at the Frozen Pass" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/22_world_map_thornwood.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/22_world_map_thornwood.jpg" alt="The campaign map at the Thornwood" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/18_loadout.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/18_loadout.jpg" alt="The Loadout" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/09_skill_tree_subclass_chosen.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/09_skill_tree_subclass_chosen.jpg" alt="The Skill Tree: a subclass chosen" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/20_skill_tree_capstone.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/20_skill_tree_capstone.jpg" alt="The Skill Tree: a capstone lit" loading="lazy"></a>
+      <a class="big more-shot" href="../../assets/amg/shots/12_ledger_enemies.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/12_ledger_enemies.jpg" alt="The Ledger: every enemy met" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/13_ledger_frost_guardian.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/13_ledger_frost_guardian.jpg" alt="The Ledger: the Frost Guardian" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/14_ledger_light_valkyrie.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/14_ledger_light_valkyrie.jpg" alt="The Ledger: the Light Valkyrie" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/24_ledger_orc_warlord.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/24_ledger_orc_warlord.jpg" alt="The Ledger: the Orc Warlord" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/25_ledger_venom_wyrm.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/25_ledger_venom_wyrm.jpg" alt="The Ledger: the Venom Wyrm" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/15_ledger_werewolf.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/15_ledger_werewolf.jpg" alt="The Ledger: the Werewolf" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/16_ledger_meteor_spell.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/16_ledger_meteor_spell.jpg" alt="The Ledger: Meteor" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/26_ledger_blizzard_spell.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/26_ledger_blizzard_spell.jpg" alt="The Ledger: Blizzard" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/17_ledger_freeze_status.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/17_ledger_freeze_status.jpg" alt="The Ledger: the Freeze status" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/23_victory.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/23_victory.jpg" alt="Victory results after a boss" loading="lazy"></a>
+      <a class="more-shot" href="../../assets/amg/shots/21_title.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/21_title.jpg" alt="The title screen" loading="lazy"></a>
     </div>
     <div class="gbtns" style="margin-top:28px">
+      <button class="gbtn sm more-btn" type="button" aria-controls="shots" aria-expanded="false" hidden>See all 26</button>
       <a class="gbtn purple sm" href="../../assets/amg/dl/AMG_Screenshots.zip" download>Download all 26 (PNG, 9.3 MB)</a>
     </div>
   </div>
