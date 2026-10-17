@@ -603,6 +603,17 @@ html.dlg-open{overflow:hidden}
   font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 .amg .asset figcaption b{display:block;color:var(--text);font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:2px}
 .amg .asset figcaption a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,228,69,.35);white-space:nowrap}
+/* the key tab at the bottom of the screen (assets/keyform.js) as the game's gold button, its foot tucked under the edge,
+   and the row of single art downloads in the game's frames */
+.amg .keytab{position:fixed;right:clamp(12px,2.4vw,40px);bottom:-7px;border-radius:0;box-shadow:none;font-size:19px;padding:8px 18px calc(15px + env(safe-area-inset-bottom));
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .12s var(--ease)}
+.amg .keytab:not(.up){transform:translateY(120%)}
+.amg .keytab img{width:36px;height:16px}
+.amg .art-head .eyebrow{font-size:15px}
+.amg .art .th{border-radius:0;background:#0B0816;border-color:var(--line)}
+.amg .art .th.checker{background:repeating-conic-gradient(#2A2040 0 25%,#1D1630 0 50%) 0 0/18px 18px}
+.amg .art .th img{image-rendering:pixelated}
+.amg .art b{font-family:var(--disp);font-weight:600;font-size:14.5px}
 .toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
 .toc a{font-family:var(--disp);font-size:15px;color:var(--lav);text-decoration:none;padding:5px 12px;border-radius:99px;border:1px solid rgba(182,140,255,.35);
   background:rgba(18,13,34,.5);transition:color .2s,border-color .2s}
@@ -647,6 +658,7 @@ html.dlg-open{overflow:hidden}
   .amg .facts .k{flex-basis:96px}
   .amg .facts li{gap:14px}
   .gbtn{font-size:19px;padding:8px 20px 10px}
+  .amg .keytab{right:10px;font-size:16px;padding:6px 14px calc(13px + env(safe-area-inset-bottom))}
   .gbtn.lg{font-size:21px;padding:10px 24px 12px}
   .reel-list{flex-direction:column;align-items:stretch;gap:8px}
   .end-party{--k:2;gap:8px}
