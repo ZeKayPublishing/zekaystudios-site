@@ -290,6 +290,7 @@ body.amg{background:var(--abyss)}
 .closing .gbtn:not(.lg){font-size:18px;padding:9px 20px 11px}
 .amg .gallery{margin-top:20px}
 .gallery.folded .more-shot{display:none}
+.gallery.folded a.big~a.big{grid-column:span 1;grid-row:span 1}   /* folded, only the first still is large: two even rows */
 
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;margin-bottom:18px}
 .sec-head h2{margin:0}
@@ -305,9 +306,18 @@ body.amg{background:var(--abyss)}
 /* ================================================================ the room used (owner, 2026-10-16: "use all the space available rather
    than pushing things away"): a wider page on wide screens, and sections side by side */
 @media (min-width:1280px){
-  .amg .wrap{max-width:1640px}
+  /* the page runs edge to edge, with a small margin that grows with the screen */
+  .amg .wrap{max-width:none;padding:0 clamp(26px,3.2vw,120px)}
   .amg .gallery.four{grid-template-columns:repeat(6,1fr)}
+  /* the arena keeps the shape of a battle screen as its column widens; amg.js sizes the party to it */
+  #party .arena-in{height:auto;aspect-ratio:16 / 6.2;min-height:260px}
+  .journey.pinned .land{flex-basis:clamp(430px,22vw,620px)}
+  .spell-grid button img{width:62%;height:auto;max-width:56px}
 }
+@media (min-width:2200px){
+  .amg .gallery.four{grid-template-columns:repeat(8,1fr)}
+}
+.amg .rail{display:none !important}   /* the edge rails would crowd a page that runs to the edges */
 .split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 34px;align-items:start}
 .split-a>.rise:first-child h2,.split-b>h2{margin-bottom:8px}
 .split .lead{font-size:16.5px}
@@ -399,7 +409,7 @@ body.amg{background:var(--abyss)}
   .journey.pinned{height:var(--len,400vh)}
   .journey.pinned .journey-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding-top:74px}
   /* the road gets its own lane under the cards, and the cards take what height the screen has left */
-  .journey.pinned .road-track{will-change:transform;padding-left:max(26px,calc((100vw - 1640px) / 2 + 26px));padding-bottom:104px}
+  .journey.pinned .road-track{will-change:transform;padding-left:clamp(26px,3.2vw,120px);padding-bottom:104px}
   .journey.pinned .land{min-height:clamp(320px,calc(100vh - 330px),720px)}
   .journey.pinned .road-party{display:flex}
   .journey.pinned .journey-head{position:relative;margin-bottom:22px;width:100%}

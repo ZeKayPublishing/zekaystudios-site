@@ -288,6 +288,14 @@ $$('img[data-gif]').forEach(function(img){ if (gio) gio.observe(img); else loadG
   function spr(who){ return $('.spr', F[who])._spr; }
   function nudge(who){ F[who].classList.add('on'); setTimeout(function(){ F[who].classList.remove('on'); }, 900); }
   var foeSpr = $('.spr', foe)._spr, down = false;
+  // on wide screens the arena keeps a battle screen's shape, and the party grows with it
+  function refit(sprs){ sprs.forEach(function(e){ var s = e._spr; if (s){ var k = s.readK(); if (k !== s.k){ s.k = k; s.size(); s.draw(); } } }); }
+  function fitParty(){
+    var k = innerWidth >= 1280 ? clamp(Math.round(arena.clientHeight / 78), 4, 8) : 0;
+    [$('.side', arena), foe].forEach(function(el){ if (k) el.style.setProperty('--k', k); else el.style.removeProperty('--k'); });
+    refit($$('.spr', arena));
+  }
+  fitParty(); addEventListener('resize', function(){ setTimeout(fitParty, 0); }); addEventListener('load', fitParty);
   function hurtFoe(dmg, frost, crit){
     if (down) return;
     var c = bodyOf(foeSpr.el, arena);
@@ -411,7 +419,7 @@ var SPELLS = [
     this.fx = document.createElement('div'); this.fx.className = 'stage-fx'; el.appendChild(this.fx);
     this.school = null; this.n = 0;
   }
-  Stage.prototype.k = function(){ return this.el.clientHeight > 230 ? 3 : 2; };
+  Stage.prototype.k = function(){ return clamp(Math.round(this.el.clientHeight / 85), 2, 6); };   // the stage's units grow with it
   Stage.prototype.unit = function(u, x){
     var w = document.createElement('div'); w.className = 'su'; w.style.left = x + '%';
     w.innerHTML = '<i class="spr" data-u="' + u + '" data-k="' + this.k() + '"></i>';
@@ -787,7 +795,7 @@ $$('.more-btn').forEach(function(b){
   if (!g) return;
   var items = $$('a', g), open = false;
   function fold(){
-    g.classList.remove('folded');
+    g.classList.add('folded');   // measured in its folded shape (only the first still large), with nothing hidden yet
     items.forEach(function(a){ a.classList.remove('more-shot'); });
     var tops = [];
     items.forEach(function(a){ if (tops.indexOf(a.offsetTop) < 0) tops.push(a.offsetTop); });
@@ -813,7 +821,11 @@ $$('.more-btn').forEach(function(b){
     var sc = new Scene(end, end.dataset.bg || 'space', {min:2, drift:9}); scenes.push(sc);
     var party = $('.end-party', end), loops = ['cast', 'heal', 'attack', 'block'];
     $$('.spr', party).forEach(function(el, i){ el.dataset.loop = loops[i]; });
-    function ground(){ party.style.bottom = (sc.ground() - 3) + 'px'; }
+    function ground(){
+      party.style.bottom = (sc.ground() - 3) + 'px';
+      if (innerWidth > 640) party.style.setProperty('--k', clamp(Math.round(end.clientHeight / 95), 2, 6)); else party.style.removeProperty('--k');
+      $$('.spr', party).forEach(function(e){ var s = e._spr; if (s){ var k = s.readK(); if (k !== s.k){ s.k = k; s.size(); s.draw(); } } });
+    }
     ground(); addEventListener('resize', function(){ setTimeout(ground, 0); });
   }
   var actors = $$('.spr[data-loop]');
