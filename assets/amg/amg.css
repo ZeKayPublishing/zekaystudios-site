@@ -251,7 +251,7 @@ body.amg{background:var(--abyss)}
 
 /* ================================================================ the page kept short
    (owner, 2026-10-16: less vertical scrolling): tighter sections, smaller headings and gaps */
-.amg section{padding:60px 0}
+.amg section{padding:46px 0}
 .amg h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:12px}
 .amg .lead{font-size:17px;line-height:1.6}
 .amg .feature{gap:40px}
@@ -302,6 +302,56 @@ body.amg{background:var(--abyss)}
 .duo .eyebrow img{width:20px;height:20px}
 .duo h3{font-size:20px;line-height:1.1;margin:0 0 6px;color:#fff}
 .duo p{margin:0;font-size:14px;line-height:1.5;color:#E4DAF5}
+/* ================================================================ the room used (owner, 2026-10-16: "use all the space available rather
+   than pushing things away"): a wider page on wide screens, and sections side by side */
+@media (min-width:1280px){
+  .amg .wrap{max-width:1640px}
+  .amg .gallery.four{grid-template-columns:repeat(6,1fr)}
+}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 34px;align-items:start}
+.split-a>.rise:first-child h2,.split-b>h2{margin-bottom:8px}
+.split .lead{font-size:16.5px}
+#party .arena{max-width:none;margin:16px 0 0}
+#party .split-b>p{margin:0 0 10px;font-size:15.5px;line-height:1.55;color:#E4DAF5}
+#party .split-b .tags{margin:0 0 14px}
+#party .split-b h2{font-size:clamp(26px,2.8vw,40px)}
+.spells-split{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px 20px}
+.spells-split .grimoire{margin-top:0}
+.spells-split .pair{grid-template-columns:minmax(0,1fr);margin-top:0;gap:14px}
+.spells-split+.combos{margin-top:16px}
+.finale .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.finale .split-a{margin:0}
+.finale .grid3{margin:14px 0 18px}
+.finale .closing{max-width:none;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:0}
+.finale .closing p{font-size:clamp(20px,2.2vw,28px);margin:0 0 6px}
+.finale .closing p.small{font-size:clamp(15px,1.4vw,18px);margin-bottom:14px}
+.end-scene{position:relative;aspect-ratio:16/7;overflow:hidden;margin:0 0 14px;box-shadow:0 18px 40px rgba(4,2,16,.5)}
+.end-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent 60%,rgba(10,7,20,.25))}
+.end-party{position:absolute;left:9%;bottom:20px;z-index:2;display:flex;align-items:flex-end;gap:16px;--k:3}
+.end-party .spr[data-u="slime"]{margin-right:calc(-23px * var(--k))}
+/* a few of the party in the headings, acting now and then */
+.cameo{display:flex;align-items:flex-end;gap:10px;flex:0 0 auto;align-self:flex-end;margin-bottom:-6px}
+.cameo .spr[data-u="slime"]{margin-right:-69px}
+.sec-head{flex-wrap:nowrap}
+.sec-head>div:first-child{flex:0 0 auto}
+.sec-head>p{flex:1 1 auto;max-width:60ch}
+/* a little more motion where a hand goes */
+.amg .eyebrow img{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.duo,.perk,.combo{transition:transform .25s var(--ease),filter .25s}
+.duo:hover,.perk:hover,.combo:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 18px rgba(4,2,16,.5))}
+.amg .gallery a img{transition:transform .35s var(--ease)}
+.amg .gallery a:hover img{transform:scale(1.06)}
+@media (min-width:1101px) and (max-width:1599px){
+  #party .side,#party .foe{--k:4}   /* the arena shares its row with the Skill Tree: one step smaller */
+  #party .side{gap:clamp(6px,1.4vw,22px)}
+}
+@media (max-width:1100px){
+  .split,.spells-split,.finale .split{grid-template-columns:minmax(0,1fr)}
+  .sec-head{flex-wrap:wrap}
+  .cameo{display:none}
+}
+
 /* ================================================================ THE ROAD: eight lands */
 .journey{position:relative}
 .journey-pin{position:relative}
@@ -347,12 +397,12 @@ body.amg{background:var(--abyss)}
 .journey-foot{margin-top:26px}
 @media (min-width:901px){
   .journey.pinned{height:var(--len,400vh)}
-  .journey.pinned .journey-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .journey.pinned .journey-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding-top:74px}
   /* the road gets its own lane under the cards, and the cards take what height the screen has left */
-  .journey.pinned .road-track{will-change:transform;padding-left:max(26px,calc((100vw - 1120px) / 2 + 26px));padding-bottom:104px}
-  .journey.pinned .land{min-height:clamp(340px,calc(100vh - 340px),540px)}
+  .journey.pinned .road-track{will-change:transform;padding-left:max(26px,calc((100vw - 1640px) / 2 + 26px));padding-bottom:104px}
+  .journey.pinned .land{min-height:clamp(320px,calc(100vh - 330px),720px)}
   .journey.pinned .road-party{display:flex}
-  .journey.pinned .journey-head{position:relative;margin-bottom:22px}
+  .journey.pinned .journey-head{position:relative;margin-bottom:22px;width:100%}
 }
 @media (min-width:901px) and (max-height:820px){
   .journey.pinned .journey-head .lead{display:none}
@@ -589,6 +639,10 @@ html.dlg-open{overflow:hidden}
   .gbtn{font-size:19px;padding:8px 20px 10px}
   .gbtn.lg{font-size:21px;padding:10px 24px 12px}
   .reel-list{flex-direction:column;align-items:stretch;gap:8px}
+  .end-party{--k:2;gap:8px}
+  .perk{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start}
+  .perk img{grid-row:span 2;margin:2px 0 0}
+  .perk h3{font-size:18px;margin:0 0 2px}
   .reel-filter{overflow-x:auto;scrollbar-width:none}
   .reel-filter button{flex:0 0 auto}
   .pair,.duo{grid-template-columns:minmax(0,1fr)}

@@ -154,11 +154,16 @@ var BG = {meadow:6, forest:5, desert:5, winter:6, cavern:5, volcanic:5, city:5, 
 var SKY = {meadow:'#2947b4', forest:'#1a2b24', desert:'#1966c5', winter:'#828fa3', cavern:'#9f7263', volcanic:'#641912', city:'#181e36', space:'#12091c'};
 var DEPTH = {meadow:[0, .08, .18, .34, .6, 1], forest:[0, .15, .35, .6, 1], desert:[0, .12, .3, .55, 1], winter:[0, .12, .26, .44, .66, 1],
   cavern:[0, .15, .35, .6, 1], volcanic:[0, .15, .35, .6, 1], city:[0, .15, .35, .6, 1], space:[0, .06, .12, .3, .55, 1]};
+var sceneIO = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.target._scene) e.target._scene.vis = e.isIntersecting; });
+}, {rootMargin:'80px'}) : null;
 function Scene(host, land, o){
   o = o || {};
   this.host = host; this.el = document.createElement('div'); this.el.className = 'bgx'; this.el.setAttribute('aria-hidden', 'true');
-  this.layers = []; this.x = 0; this.min = o.min || 2; this.fixed = o.k || 0;
+  this.layers = []; this.x = 0; this.min = o.min || 2; this.fixed = o.k || 0; this.per = o.per || 0;
+  this.drift = o.drift == null ? 7 : o.drift; this.t = 0; this.vis = !sceneIO;   // the far layers drift slowly, as the sky does
   host.insertBefore(this.el, host.firstChild);
+  host._scene = this; if (sceneIO) sceneIO.observe(host);
   this.set(land);
 }
 Scene.prototype.set = function(land){
@@ -183,17 +188,32 @@ Scene.prototype.set = function(land){
 };
 Scene.prototype.fit = function(){
   var h = this.host.clientHeight || 300;
-  this.k = this.fixed || Math.max(this.min, Math.ceil(h / 108));
+  // a fixed scale; or one step per o.per pixels of height (the sky's own colour continues above); or enough to fill
+  this.k = this.fixed || (this.per ? clamp(Math.floor(h / this.per), this.min, 8) : Math.max(this.min, Math.ceil(h / 108)));
   this.el.style.setProperty('--bk', this.k);
   this.shift(this.x);
 };
 Scene.prototype.ground = function(){ return 25 * this.k; };
-Scene.prototype.shift = function(x){
-  this.x = x;
-  for (var i = 0; i < this.layers.length; i++) this.layers[i].style.backgroundPositionX = 'calc(50% + ' + Math.round(-x * this.layers[i]._d) + 'px)';
+Scene.prototype.shift = function(x){ this.x = x; this.paint(); };
+Scene.prototype.paint = function(){
+  var drift = this.t * this.drift;
+  for (var i = 0; i < this.layers.length; i++){
+    var l = this.layers[i], d = l._d;
+    // the ground and what stands near it never drift: units stand on them
+    var px = Math.round(-this.x * d - (d < .6 ? drift * d * 3 : 0));   // nearer layers slide faster, as the land goes by
+    if (l._px !== px){ l._px = px; l.style.backgroundPositionX = 'calc(50% + ' + px + 'px)'; }
+  }
 };
 var scenes = [];
 addEventListener('resize', function(){ scenes.forEach(function(s){ s.fit(); }); });
+(function(){
+  var last = performance.now();
+  (function drift(now){
+    var dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (!reduce && !document.hidden) for (var i = 0; i < scenes.length; i++){ var s = scenes[i]; if (s.drift && s.vis){ s.t += dt; s.paint(); } }
+    requestAnimationFrame(drift);
+  })(last);
+})();
 
 /* ================================================================ the spells' own effects (assets/amg/vfx), and a sprite that flies */
 var VFX = {'absolute-zero-burst':[64, 9], 'blizzard-spikes':[64, 11], 'combust-impact':[48, 10], 'deep-freeze-freeze':[64, 40], 'ember-volley-impact':[64, 8],
@@ -514,7 +534,7 @@ var SPELLS = [
      (narrow screens), and the blow the boss winds up. As the party walks the road below, each boss it reaches winds up
      its greatest blow and Gale stops it with Deep Freeze, then Shatters the ice; in the Meadow she burns an orc. */
   var lands = $$('.land', j).map(function(card){
-    var inn = $('.land-in', card), sc = new Scene(inn, card.dataset.bg, {k:3});
+    var inn = $('.land-in', card), sc = new Scene(inn, card.dataset.bg, {min:3, per:130});
     scenes.push(sc);
     var fx = document.createElement('div'); fx.className = 'land-fx'; card.appendChild(fx);
     var g = document.createElement('div'); g.className = 'boss mini-gale'; g.innerHTML = '<i class="spr" data-u="gale" data-k="3"></i>';
@@ -525,7 +545,8 @@ var SPELLS = [
   function ground(){
     lands.forEach(function(L){
       // the boss as large as its card allows under the title, never larger than the page asks for
-      var m = META[L.s.u], want = +(L.el.dataset.k0 || (L.el.dataset.k0 = L.el.dataset.k)), body = m.b[3] - m.b[1];
+      // the page asks for a size at the scene's 3x; a taller card draws its scene larger, and its boss with it
+      var m = META[L.s.u], want = Math.round(+(L.el.dataset.k0 || (L.el.dataset.k0 = L.el.dataset.k)) * L.sc.k / 3), body = m.b[3] - m.b[1];
       var k = clamp(Math.floor((L.card.clientHeight - L.sc.ground() - 120) / body), 1, want);
       if (k !== L.s.k){ L.el.dataset.k = k; L.s.k = k; L.s.size(); L.s.draw(); }
       stand(L.el, L.s.k, L.sc.ground()); stand(L.gale.el, L.gale.k, L.sc.ground());
@@ -760,19 +781,57 @@ var CLIPS = [
   })(0);
 })();
 
-/* ================================================================ the stills: the first rows, and the rest on a button */
+/* ================================================================ the stills: two full rows, whatever the width, and the rest on a button */
 $$('.more-btn').forEach(function(b){
   var g = document.getElementById(b.getAttribute('aria-controls'));
   if (!g) return;
-  b.hidden = false; g.classList.add('folded');
+  var items = $$('a', g), open = false;
+  function fold(){
+    g.classList.remove('folded');
+    items.forEach(function(a){ a.classList.remove('more-shot'); });
+    var tops = [];
+    items.forEach(function(a){ if (tops.indexOf(a.offsetTop) < 0) tops.push(a.offsetTop); });
+    tops.sort(function(x, y){ return x - y; });
+    if (tops.length > 2) items.forEach(function(a){ if (a.offsetTop >= tops[2]) a.classList.add('more-shot'); });
+    g.classList.toggle('folded', !open);
+  }
+  b.hidden = false; fold();
+  var rt = 0; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fold, 150); });
   b.addEventListener('click', function(){
-    var all = g.classList.contains('folded');
-    g.classList.toggle('folded', !all);
-    b.setAttribute('aria-expanded', all ? 'true' : 'false');
-    b.textContent = all ? 'Show fewer' : 'See all 26';
-    if (!all) g.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'start'});
+    open = !open; g.classList.toggle('folded', !open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? 'Show fewer' : 'See all 26';
+    if (!open) g.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'start'});
   });
 });
+
+/* ================================================================ small lives: sprites that act every few seconds (data-loop), and the
+   road's end, where the party stands under the Starfall's sky */
+(function(){
+  var end = $('.end-scene');
+  if (end){
+    var sc = new Scene(end, end.dataset.bg || 'space', {min:2, drift:9}); scenes.push(sc);
+    var party = $('.end-party', end), loops = ['cast', 'heal', 'attack', 'block'];
+    $$('.spr', party).forEach(function(el, i){ el.dataset.loop = loops[i]; });
+    function ground(){ party.style.bottom = (sc.ground() - 3) + 'px'; }
+    ground(); addEventListener('resize', function(){ setTimeout(ground, 0); });
+  }
+  var actors = $$('.spr[data-loop]');
+  actors.forEach(function(el, i){ el._next = performance.now() + 1200 + i * 700 + rnd(0, 1500); });
+  var vis = new Map();
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ vis.set(e.target, e.isIntersecting); }); });
+    actors.forEach(function(el){ io.observe(el); });
+  }
+  if (!reduce) setInterval(function(){
+    var now = performance.now();
+    actors.forEach(function(el){
+      if (now < el._next || !el._spr || vis.get(el) === false || document.hidden) return;
+      el._next = now + rnd(2600, 4600);
+      if (el._spr.m.a[el.dataset.loop]) act(el._spr, el.dataset.loop, {fps:11});
+    });
+  }, 250);
+})();
 
 /* ================================================================ press page: copy buttons, clip previews */
 $$('[data-copy]').forEach(function(b){

@@ -67,55 +67,47 @@
   </div></header>
 <div class="crenel"></div>
 
-<!-- THE PARTY -->
-<section id="party">
-  <div class="wrap">
-    <div class="rise center">
-      <p class="eyebrow">Build your team</p>
-      <h2>Gale Is the Only Source of Damage</h2>
-      <p class="lead">Play as Gale, the Apprentice Mage, traveling with a party of adventurers on a journey to defeat the Demon Lord. Unlike the heroes beside you, Gale is the party's <b class="hot">only</b> source of damage. When it comes time to bring down the enemy, they are counting on <i>you</i>.</p>
-    </div>
-    <div class="arena rise d1">
-      <div class="pnl">
-        <div class="arena-in">
-          <span class="arena-hint">Click a hero to see what they do</span>
-          <div class="fighters">
-            <div class="side">
-              <button class="fighter" type="button" data-who="gale" style="--c:var(--c-gale)" aria-label="Gale casts a spell"><span class="act">Casts</span><span class="nm">Gale</span><i class="spr" data-u="gale"></i></button>
-              <button class="fighter" type="button" data-who="priest" style="--c:var(--c-priest)" aria-label="The Priest heals"><span class="act">Heals</span><span class="nm">Priest</span><i class="spr" data-u="priest"></i></button>
-              <button class="fighter" type="button" data-who="slime" style="--c:var(--c-slime)" aria-label="The Slime buffs Gale"><span class="act">Buffs</span><span class="nm">Slime</span><i class="spr" data-u="slime"></i></button>
-              <button class="fighter" type="button" data-who="knight" style="--c:var(--c-knight)" aria-label="The Knight shields"><span class="act">Shields</span><span class="nm">Knight</span><i class="spr" data-u="knight"></i></button>
-            </div>
-            <button class="fighter foe" type="button" aria-label="An orc: only Gale can hurt it"><span class="hp"><i></i></span><i class="spr" data-u="orc"></i></button>
-          </div>
-          <div class="pops"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CHOOSE YOUR SUBCLASS -->
-<section id="tree" class="sky-sec">
+<!-- THE PARTY, AND THE SKILL TREE BESIDE IT -->
+<section id="party" class="sky-sec">
   <canvas aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="feature">
-      <div class="copy rise">
+    <div class="split">
+      <div class="split-a">
+        <div class="rise">
+          <p class="eyebrow">Build your team</p>
+          <h2>Gale Is the Only Source of Damage</h2>
+          <p class="lead">Play as Gale, the Apprentice Mage, on a journey to defeat the Demon Lord. Unlike the heroes beside you, Gale is the party's <b class="hot">only</b> source of damage: when it comes time to bring down the enemy, they are counting on <i>you</i>.</p>
+        </div>
+        <div class="arena rise d1">
+          <div class="pnl">
+            <div class="arena-in">
+              <span class="arena-hint">Click a hero to see what they do</span>
+              <div class="fighters">
+                <div class="side">
+                  <button class="fighter" type="button" data-who="gale" style="--c:var(--c-gale)" aria-label="Gale casts a spell"><span class="act">Casts</span><span class="nm">Gale</span><i class="spr" data-u="gale"></i></button>
+                  <button class="fighter" type="button" data-who="priest" style="--c:var(--c-priest)" aria-label="The Priest heals"><span class="act">Heals</span><span class="nm">Priest</span><i class="spr" data-u="priest"></i></button>
+                  <button class="fighter" type="button" data-who="slime" style="--c:var(--c-slime)" aria-label="The Slime buffs Gale"><span class="act">Buffs</span><span class="nm">Slime</span><i class="spr" data-u="slime"></i></button>
+                  <button class="fighter" type="button" data-who="knight" style="--c:var(--c-knight)" aria-label="The Knight shields"><span class="act">Shields</span><span class="nm">Knight</span><i class="spr" data-u="knight"></i></button>
+                </div>
+                <button class="fighter foe" type="button" aria-label="An orc: only Gale can hurt it"><span class="hp"><i></i></span><i class="spr" data-u="orc"></i></button>
+              </div>
+              <div class="pops"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="split-b rise d1" id="tree">
         <p class="eyebrow ic"><img src="../../assets/amg/ui/tab-tree.png" alt="">Choose your subclass</p>
         <h2>Build Your Own Path</h2>
-        <p>Explore a massive skill tree with 100+ nodes. Strengthen Gale, enhance your party, choose subclasses, and shape your build around the spells and strategies you discover.</p>
-        <p>Every member of the party has a tree of their own, and a choice between two subclasses.</p>
+        <p>A massive skill tree with 100+ nodes. Every member of the party has a tree of their own and a choice between two subclasses: shape your build around the spells and strategies you discover.</p>
         <div class="tags">
           <span class="chiplet c-gale"><img src="../../assets/amg/ui/skill-point.png" alt="">Gale</span>
           <span class="chiplet c-priest"><img src="../../assets/amg/ui/skill-point.png" alt="">Priest</span>
           <span class="chiplet c-knight"><img src="../../assets/amg/ui/skill-point.png" alt="">Knight</span>
           <span class="chiplet c-slime"><img src="../../assets/amg/ui/skill-point.png" alt="">Slime</span>
         </div>
-      </div>
-      <figure class="rise d1" style="margin:0">
         <div class="scr"><img data-gif="../../assets/amg/gifs/20_skill_tree_montage.gif" alt="The Skill Tree: a capstone lit, subclasses revealed and chosen, the whole sky" decoding="async"></div>
-        <figcaption class="cap"><b>The Skill Tree.</b> Subclasses revealed, one chosen, the whole sky lit.</figcaption>
-      </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -125,26 +117,51 @@
   <div class="wrap">
     <div class="sec-head rise">
       <div><p class="eyebrow ic"><img src="../../assets/amg/ui/tab-loadout.png" alt="">Plan your loadout</p><h2>Become a Powerful Mage</h2></div>
+      <span class="cameo" aria-hidden="true"><i class="spr" data-u="gale" data-k="3" data-loop="cast"></i></span>
       <p>Master 16 unique spells, each with its own strengths and uses. Set foes burning with Fireball, then Combust them. Freeze them solid with Deep Freeze, then Shatter the ice.</p>
     </div>
-    <div class="grimoire rise d1">
-      <div class="pnl">
-        <div class="book-l">
-          <div class="schools" role="group" aria-label="Show spells">
-            <button type="button" data-f="all" aria-pressed="true">All 16</button>
-            <button type="button" data-f="fire" aria-pressed="false">Fire</button>
-            <button type="button" data-f="frost" aria-pressed="false">Frost</button>
-            <button type="button" data-f="both" aria-pressed="false">Fire + Frost</button>
-          </div>
-          <div class="spell-grid" role="tablist" aria-label="Gale's spells"></div>
-          <div class="cycle" aria-hidden="true"><i></i></div>
-          <div class="spell-info" aria-live="polite">
-            <div class="spell-head"></div>
-            <p class="spell-say"></p>
+    <div class="split spells-split">
+      <div class="split-a">
+        <div class="grimoire rise d1">
+          <div class="pnl">
+            <div class="book-l">
+              <div class="schools" role="group" aria-label="Show spells">
+                <button type="button" data-f="all" aria-pressed="true">All 16</button>
+                <button type="button" data-f="fire" aria-pressed="false">Fire</button>
+                <button type="button" data-f="frost" aria-pressed="false">Frost</button>
+                <button type="button" data-f="both" aria-pressed="false">Fire + Frost</button>
+              </div>
+              <div class="spell-grid" role="tablist" aria-label="Gale's spells"></div>
+              <div class="cycle" aria-hidden="true"><i></i></div>
+              <div class="spell-info" aria-live="polite">
+                <div class="spell-head"></div>
+                <p class="spell-say"></p>
+              </div>
+            </div>
+            <div class="book-r">
+              <div class="scr"><div class="stage" role="img" aria-label="Gale casts the spell, with its own effects from the game"></div></div>
+            </div>
           </div>
         </div>
-        <div class="book-r">
-          <div class="scr"><div class="stage" role="img" aria-label="Gale casts the spell, with its own effects from the game"></div></div>
+      </div>
+      <div class="split-b">
+        <div class="pair">
+          <article class="duo gcard rise">
+            <div class="scr"><img data-gif="../../assets/amg/gifs/19_loadout_montage.gif" alt="The Loadout: cards dealt in, a spell looked at, two dragged into slots" decoding="async"></div>
+            <div class="txt">
+              <p class="eyebrow ic"><img src="../../assets/amg/ui/tab-loadout.png" alt="">The Loadout</p>
+              <h3>Choose What You Bring</h3>
+              <p>Pick which spells Gale brings and find the combinations that turn an apprentice into a mage. The Skill Tree opens more slots as Gale grows.</p>
+            </div>
+          </article>
+          <article class="duo gcard rise d1" id="ledger">
+            <div class="scr"><img data-gif="../../assets/amg/gifs/21_ledger_montage.gif" alt="The Ledger: each page arriving in its own land's look" decoding="async"></div>
+            <div class="txt">
+              <p class="eyebrow ic"><img src="../../assets/amg/ui/ledger.png" alt="">Study your enemies</p>
+              <h3>Fill the Ledger</h3>
+              <p>Every enemy's strengths, weaknesses and abilities, each page drawn in the look of the land you met it in.</p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -156,33 +173,15 @@
       <div class="combo gcard rise d2"><div class="ico"><img src="../../assets/amg/spells/frozen-orb.png" alt="Frozen Orb"><i>&rsaquo;</i><img src="../../assets/amg/spells/thermal-shock.png" alt="Thermal Shock"></div>
         <p><b>Fire meets frost</b>Thermal Shock ends a frozen enemy's Freeze and sets off its Burn.</p></div>
     </div>
-    <div class="pair">
-      <article class="duo gcard rise">
-        <div class="scr"><img data-gif="../../assets/amg/gifs/19_loadout_montage.gif" alt="The Loadout: cards dealt in, a spell looked at, two dragged into slots" decoding="async"></div>
-        <div class="txt">
-          <p class="eyebrow ic"><img src="../../assets/amg/ui/tab-loadout.png" alt="">The Loadout</p>
-          <h3>Choose What You Bring</h3>
-          <p>Pick which spells Gale brings and find the combinations that turn an apprentice into a mage. The Skill Tree opens more slots as Gale grows.</p>
-        </div>
-      </article>
-      <article class="duo gcard rise d1" id="ledger">
-        <div class="scr"><img data-gif="../../assets/amg/gifs/21_ledger_montage.gif" alt="The Ledger: each page arriving in its own land's look" decoding="async"></div>
-        <div class="txt">
-          <p class="eyebrow ic"><img src="../../assets/amg/ui/ledger.png" alt="">Study your enemies</p>
-          <h3>Fill the Ledger</h3>
-          <p>Every enemy's strengths, weaknesses and abilities, each page drawn in the look of the land you met it in.</p>
-        </div>
-      </article>
-    </div>
   </div>
 </section>
+
 <!-- JOURNEY: the eight lands -->
 <section id="lands" class="journey" style="padding:0">
   <div class="journey-pin">
-    <div class="wrap journey-head center rise">
-      <p class="eyebrow ic" style="justify-content:center"><img src="../../assets/amg/ui/tab-encounters.png" alt="">Journey beyond the familiar</p>
-      <h2>Eight Lands to Cross</h2>
-      <p class="lead">Fight your way through 17 encounters across eight lands. Each has its own monsters and its own boss, from the Orc Warlord to the Legendary Light Valkyrie.</p>
+    <div class="wrap journey-head sec-head rise">
+      <div><p class="eyebrow ic"><img src="../../assets/amg/ui/tab-encounters.png" alt="">Journey beyond the familiar</p><h2>Eight Lands to Cross</h2></div>
+      <p>Fight your way through 17 encounters across eight lands. Each has its own monsters and its own boss, from the Orc Warlord to the Legendary Light Valkyrie.</p>
     </div>
     <div class="road-track">
       <article class="land" data-bg="meadow" style="--bg:linear-gradient(180deg,#6cb7e8,#a8dcb0 75%);--ground:#4e7724"><div class="land-in"></div>
@@ -216,17 +215,6 @@
   </div>
 </section>
 
-<section style="padding-top:10px">
-  <div class="wrap">
-    <div class="shots" style="margin-top:0">
-      <figure class="shot rise"><div class="scr"><img data-gif="../../assets/amg/gifs/22_map_montage.gif" alt="The campaign map: a glide to a new land's boss every half second" decoding="async"></div>
-        <figcaption class="cap"><b>The campaign map.</b> A glide to every land's boss.</figcaption></figure>
-      <figure class="shot rise d1"><div class="scr"><img data-gif="../../assets/amg/gifs/08_a_land_appears.gif" alt="A new land rising onto the campaign map" decoding="async"></div>
-        <figcaption class="cap"><b>A land appears.</b> Each new land rises onto the map as you reach it.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <div class="crenel"></div>
 
 <!-- TRAILER AND CLIPS -->
@@ -234,6 +222,7 @@
   <div class="wrap">
     <div class="sec-head rise">
       <div><p class="eyebrow">Trailer and gameplay clips</p><h2>Watch It Move</h2></div>
+      <span class="cameo" aria-hidden="true"><i class="spr" data-u="knight" data-k="3" data-loop="block"></i></span>
       <p>The trailer and 22 clips straight from the game, free to use in your videos and articles: <a href="press/#clips">download them all</a>.</p>
     </div>
     <div class="reel">
@@ -271,6 +260,7 @@
   <div class="wrap">
     <div class="sec-head rise">
       <div><p class="eyebrow">Screenshots</p><h2>Stills</h2></div>
+      <span class="cameo" aria-hidden="true"><i class="spr" data-u="priest" data-k="3" data-loop="heal"></i><i class="spr" data-u="slime" data-k="3" data-loop="attack"></i></span>
       <p>All eight lands, their bosses, the Skill Tree, the Loadout and the Ledger. Click any shot to see it full size.</p>
     </div>
     <div class="gallery four rise d1" id="shots">
@@ -310,43 +300,39 @@
 
 <div class="crenel"></div>
 
-<!-- PRESS AND CREATORS -->
-<section id="press" class="creators">
+<!-- PRESS AND CREATORS, AND THE ROAD AHEAD -->
+<section id="press" class="creators finale">
   <div class="wrap">
-    <div class="pnl rise">
-      <p class="eyebrow">Press and creators</p>
-      <h2>Making Something With Gale?</h2>
-      <p class="lead" style="max-width:62ch">Streamers, YouTubers, writers and press: get a free Steam key and everything you need to cover Apprentice Mage Gale.</p>
-      <div class="grid3">
-        <div class="perk gcard"><img src="../../assets/amg/ui/gem.png" alt=""><h3>A free Steam key</h3><p>Ask with one short form. Every request is read by the developer.</p></div>
-        <div class="perk gcard"><img src="../../assets/amg/ui/ledger.png" alt=""><h3>The full press kit</h3><p>Fact sheet, descriptions, logos, capsules, 26 screenshots, the trailer and 22 gameplay GIFs.</p></div>
-        <div class="perk gcard"><img src="../../assets/amg/ui/skill-point.png" alt=""><h3>Footage on request</h3><p>Need raw 1080p gameplay or one particular moment? Just ask.</p></div>
-      </div>
-      <div class="with">
+    <div class="split">
+      <div class="split-a pnl rise">
+        <p class="eyebrow">Press and creators</p>
+        <h2>Making Something With Gale?</h2>
+        <p class="lead">Streamers, YouTubers, writers and press: get a free Steam key and everything you need to cover Apprentice Mage Gale.</p>
+        <div class="grid3">
+          <div class="perk gcard"><img src="../../assets/amg/ui/gem.png" alt=""><h3>A free Steam key</h3><p>Ask with one short form. Every request is read by the developer.</p></div>
+          <div class="perk gcard"><img src="../../assets/amg/ui/ledger.png" alt=""><h3>The full press kit</h3><p>Fact sheet, descriptions, logos, capsules, 26 screenshots, the trailer and 22 gameplay GIFs.</p></div>
+          <div class="perk gcard"><img src="../../assets/amg/ui/skill-point.png" alt=""><h3>Footage on request</h3><p>Need raw 1080p gameplay or one particular moment? Just ask.</p></div>
+        </div>
         <div class="gbtns">
           <a class="gbtn lg glow-pulse" href="press/#key">Get a Steam key</a>
           <a class="gbtn lg purple" href="press/">Open the press kit</a>
         </div>
-        <i class="spr" data-u="gale" aria-hidden="true"></i>
+      </div>
+      <div class="split-b closing rise d1">
+        <div class="end-scene scr" data-bg="space" aria-hidden="true">
+          <div class="end-party"><i class="spr" data-u="gale"></i><i class="spr" data-u="priest"></i><i class="spr" data-u="slime"></i><i class="spr" data-u="knight"></i></div>
+        </div>
+        <p>The journey may be long.</p>
+        <p class="small">But perhaps, someday, you'll look back and realize just how far this little apprentice has come.</p>
+        <div class="gbtns">
+          <a class="gbtn lg glow-pulse" href="https://store.steampowered.com/app/5153730/">Wishlist on Steam</a>
+          <a class="gbtn lg purple" href="https://store.steampowered.com/app/5221600/">Play the free demo</a>
+          <a class="gbtn purple" href="https://discord.gg/rjqkjXMZt9">Join the Discord</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- CLOSING -->
-<section>
-  <div class="wrap closing rise">
-    <p>The journey may be long.</p>
-    <p class="small">But perhaps, someday, you'll look back and realize just how far this little apprentice has come.</p>
-    <div class="scr banner"><img data-gif="../../assets/amg/gifs/10_light_valkyrie_falls_banner.gif" alt="The Light Valkyrie falls" decoding="async"></div>
-    <div class="gbtns">
-      <a class="gbtn lg glow-pulse" href="https://store.steampowered.com/app/5153730/">Wishlist on Steam</a>
-      <a class="gbtn lg purple" href="https://store.steampowered.com/app/5221600/">Play the free demo</a>
-      <a class="gbtn purple" href="https://discord.gg/rjqkjXMZt9">Join the Discord</a>
-    </div>
-  </div>
-</section>
-
 <div class="crenel"></div>
 <footer>
   <p><a href="../../">ZeKay Studios</a> <i>&middot;</i> <a href="../../games/for-our-king/">For Our King</a> <i>&middot;</i> <a href="../../games/apprentice-mage-gale/">Apprentice Mage Gale</a> <i>&middot;</i> <a href="press/">Press kit</a></p>
