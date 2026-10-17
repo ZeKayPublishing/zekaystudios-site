@@ -1,6 +1,7 @@
 /* Apprentice Mage Gale: the Steam key request (2026-10-16). One form: on the press page, and in a window over the game
-   page, so a creator never has to leave it. Requests are sent with Web3Forms (web3forms.com), which emails each one to
-   the developer. Its access key is public by design: it only lets this form send to the inbox it was made for.
+   page, so a creator never has to leave it. The site is only files, so it cannot send mail itself: each request goes
+   through FormSubmit (formsubmit.co), a free relay with no account, which emails it to the developer. The first request
+   ever sent makes FormSubmit email the developer an Activate link, clicked once; until then a visitor is offered email.
    Loaded after amg.js. */
 (function(){
 'use strict';
@@ -8,8 +9,8 @@ var A = window.AMG;
 if (!A) return;
 var $ = A.$, $$ = A.$$, BASE = A.BASE;
 
-var WEB3FORMS_KEY = '';                 // the owner's Web3Forms access key; until it is set, the form offers email instead
 var TO = 'zain@zekaystudios.com';
+var RELAY = 'https://formsubmit.co/ajax/' + TO;
 var DRAFT = 'amg-key-draft';
 var mount = $('.keyform-mount'), onPress = !!mount;
 var KIT = BASE + 'dl/AMG_Press_Kit.zip', CLIPS = onPress ? '#clips' : 'press/#clips';
@@ -42,7 +43,7 @@ function formHTML(p){
       '<label class="trap" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>' +
     '</div>' +
     '<div class="form-foot">' +
-      '<p>Your request goes by email to the developer (sent through Web3Forms), and your details are used only to answer you.</p>' +
+      '<p>Your request goes by email to the developer (sent through FormSubmit), and your details are used only to answer you.</p>' +
       '<button class="gbtn lg glow-pulse send" type="submit"><img src="' + BASE + 'ui/key.png" alt="">Send my request</button>' +
     '</div>' +
     '<p class="kf-status" role="status" aria-live="polite"></p>' +
@@ -117,22 +118,26 @@ function send(host, form){
   if (!validate(form)) return;
   var d = data(form), status = $('.kf-status', form), btn = $('.send', form);
   if (d.bot) return;
-  if (!WEB3FORMS_KEY){ done(host, d, 'email'); return; }
   form.dataset.busy = '1'; btn.disabled = true; host.classList.add('sending');
   btn.innerHTML = '<i class="spr" data-u="gale" data-k="1" data-a="cast"></i>Sending...';
   A.spriteIn(btn);
   status.textContent = 'Sending your request...';
   var ctl = 'AbortController' in window ? new AbortController() : null, timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
-  fetch('https://api.web3forms.com/submit', {
+  fetch(RELAY, {
     method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, signal:ctl ? ctl.signal : undefined,
     body:JSON.stringify({
-      access_key:WEB3FORMS_KEY, subject:subject(d), from_name:'Apprentice Mage Gale press kit', replyto:d.email, botcheck:false,
+      _subject:subject(d), _template:'table', _captcha:'false', _replyto:d.email,
       name:d.name, email:d.email, 'Channel or outlet':d.outlet, 'Link':d.link, 'Platform':d.platform, 'Audience':d.audience || 'Not given',
       'Coverage language':d.lang || 'Not given', 'Planning':d.plan.join(', ') || 'Not sure yet', 'Also wants':d.extra.join(', ') || 'None',
       'Message':d.note || '(none)', 'Sent from':location.href.split('#')[0]
     })
-  }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok && j.success, msg:j.message}; }); })
-    .then(function(res){ clearTimeout(timer); done(host, d, res.ok ? 'sent' : 'failed', res.msg); })
+  }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok && (j.success === true || j.success === 'true'), msg:j.message}; }); })
+    .then(function(res){
+      clearTimeout(timer);
+      // before the developer has activated the relay, the request cannot arrive: offer email rather than an error
+      if (!res.ok && /activat/i.test(res.msg || '')) done(host, d, 'email');
+      else done(host, d, res.ok ? 'sent' : 'failed', res.msg);
+    })
     .catch(function(){ clearTimeout(timer); done(host, d, 'failed'); });
 }
 
@@ -149,8 +154,6 @@ function done(host, d, how, msg){
       '<div class="gbtns"><a class="gbtn sm" href="' + KIT + '" download>The press kit (ZIP)</a><a class="gbtn sm purple" href="' + CLIPS + '">22 gameplay clips</a>' +
       '<a class="gbtn sm purple" href="https://store.steampowered.com/app/5221600/">Play the free demo</a></div></div>';
     cheer(host);
-    var r = host.getBoundingClientRect();
-    if (window.AMGLive) window.AMGLive.gain(300, r.left + r.width / 2, r.top + 60);
   } else {
     host.innerHTML = '<div class="kf-done mail">' + party +
       (how === 'email' ? '<p class="eyebrow">One step left</p><h3>Send It by Email</h3><p>Your request is written out below. Press the button to open it in your email app, or copy it to <b>' + TO + '</b>.</p>'

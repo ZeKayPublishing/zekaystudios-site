@@ -19,19 +19,19 @@ function sess(k, v){ try { if (v === undefined) return sessionStorage.getItem(k)
 var META = {
   'gale':{w:22,h:23,b:[1,2,18,22],a:{idle:6,walk:8,cast:6,hurt:4}}, 'priest':{w:19,h:22,b:[1,0,17,21],a:{idle:6,walk:8,heal:6,hurt:4}},
   'knight':{w:28,h:20,b:[2,1,28,20],a:{idle:6,walk:8,block:4,hurt:4}}, 'slime':{w:49,h:17,b:[1,0,26,17],a:{idle:6,walk:6,attack:6,hurt:4}},
-  // two foes of each land, as the game's encounters field them
-  'orc':{w:38,h:33,b:[8,8,30,24],c:3,a:{idle:6,heavy:6,hurt:4,death:4}}, 'werewolf':{w:55,h:37,b:[18,12,45,29],c:6,a:{idle:6,heavy:13,hurt:4,death:4}},
-  'orc-rider':{w:85,h:41,b:[25,11,57,40],c:5,a:{idle:6,heavy:11,hurt:4,death:4}}, 'werebear':{w:39,h:29,b:[19,3,38,21],c:6,a:{idle:6,heavy:13,hurt:4,death:4}},
-  'skeleton':{w:40,h:19,b:[10,0,36,16],c:3,a:{idle:6,heavy:7,hurt:4,death:4}}, 'bone-archer':{w:36,h:22,b:[14,0,35,22],c:5,a:{idle:6,heavy:9,hurt:4,death:4}},
+  // the foes: the arena's orc, and the spellbook's two of each school's land
+  'orc':{w:38,h:33,b:[8,8,30,24],c:3,a:{idle:6,heavy:6,hurt:4,death:4}},
   'ice-lancer':{w:57,h:38,b:[22,0,57,38],c:4,a:{idle:6,heavy:9,hurt:4,death:4}}, 'ice-templar':{w:39,h:31,b:[7,7,34,25],c:5,a:{idle:6,heavy:11,hurt:4,death:4}},
-  'hellbat':{w:70,h:31,b:[28,0,54,23],c:3,a:{idle:6,heavy:7,hurt:4,death:4}}, 'gazer':{w:59,h:22,b:[42,5,57,19],c:3,a:{idle:6,heavy:6,hurt:4,death:4}},
   'lava-slime':{w:61,h:23,b:[36,6,60,21],c:4,a:{idle:6,heavy:9,hurt:4,death:4}}, 'hellhound':{w:69,h:23,b:[35,0,64,16],c:4,a:{idle:6,heavy:8,hurt:4,death:4}},
-  'dark-knight':{w:53,h:35,b:[31,3,47,34],c:8,a:{idle:6,heavy:16,hurt:4,death:4}}, 'warlock':{w:56,h:63,b:[34,28,55,53],c:6,a:{idle:6,heavy:14,hurt:4,death:11}},
   'ghostfire':{w:67,h:36,b:[41,5,54,32],c:3,a:{idle:6,heavy:7,hurt:4,death:6}}, 'reaper':{w:79,h:48,b:[28,7,62,34],c:8,a:{idle:6,heavy:16,hurt:4,death:4}},
-  // the bosses
-  'orc-warlord':{w:52,h:46,a:{idle:6,heavy:9}}, 'venom-wyrm':{w:70,h:73,a:{idle:6}},
-  'frost-guardian':{w:171,h:116,a:{idle:6,heavy:16}}, 'fallen-knight':{w:68,h:59,a:{idle:6,heavy:13}},
-  'demon-slime':{w:92,h:107,a:{idle:6}}, 'hulkz':{w:68,h:70,a:{idle:12}}, 'light-valkyrie':{w:56,h:54,a:{idle:12}}
+  // the bosses, with their heavy blows; s is their size in the game's battles
+  'orc-warlord':{w:52,h:46,b:[14,18,42,42],c:5,s:2,a:{idle:6,heavy:9,hurt:4}},
+  'venom-wyrm':{w:109,h:77,b:[27,4,97,77],c:5,s:1,a:{idle:6,heavy:15,hurt:5}},
+  'frost-guardian':{w:171,h:116,b:[52,16,133,108],c:9,s:1,a:{idle:6,heavy:16,hurt:7}},
+  'fallen-knight':{w:68,h:59,b:[25,29,64,57],c:7,s:2,a:{idle:6,heavy:13,hurt:4}},
+  'demon-slime':{w:193,h:147,b:[78,40,170,147],c:10,s:.5,a:{idle:6,heavy:21,hurt:5}},
+  'hulkz':{w:89,h:89,b:[12,19,80,89],c:12,s:1,a:{idle:12,heavy:24}},
+  'light-valkyrie':{w:209,h:76,b:[120,22,176,76],c:18,s:1,a:{idle:12,heavy:31,hurt:7}}
 };
 var sprites = [], sio = null;
 function Sprite(el){
@@ -105,9 +105,7 @@ function act(s, anim, o){
 
 /* an effect strip (assets/amg/fx) played at a point: once and removed, or looped until stop() (o.loop).
    The game's own: Gale's bolts, its hits, and the status effects it shows on a unit. */
-var FX = {'fire-hit':{w:32,h:32,n:8}, 'shatter-hit':{w:40,h:40,n:5}, 'freeze':{w:64,h:64,n:40},
-  'gale-fire':{w:27,h:22,n:7}, 'gale-frost':{w:61,h:73,n:10}, 'status-burn':{w:64,h:64,n:7}, 'status-chill':{w:64,h:64,n:6},
-  'status-heal':{w:64,h:64,n:6}, 'status-shield':{w:64,h:64,n:3}, 'status-quick':{w:64,h:64,n:11}};
+var FX = {'freeze':{w:64,h:64,n:40}, 'status-heal':{w:64,h:64,n:6}, 'status-shield':{w:64,h:64,n:3}, 'status-quick':{w:64,h:64,n:11}};
 function fxAt(layer, name, x, y, k, fps, o){
   o = o || {};
   var f = FX[name], el = document.createElement('i'), frame = 0, W = f.w * k, H = f.h * k;
@@ -148,6 +146,94 @@ function bodyOf(el, root){
   return {x:l + w / 2, y:t + h / 2, left:l, top:t, w:w, h:h, bottom:t + h};
 }
 
+/* ================================================================ the game's battle backgrounds (assets/amg/bg)
+   Each land is 192 x 108 pixel layers, back to front, drawn at a whole-pixel scale k so the scene fills its box; units
+   stand on the ground line, 25 of the 108 pixels up, as in the game. shift(x) slides the layers apart for parallax. */
+var BG = {meadow:6, forest:5, desert:5, winter:6, cavern:5, volcanic:5, city:5, space:6};
+// the colour at the top of each sky, which continues it above a scene drawn at a fixed scale
+var SKY = {meadow:'#2947b4', forest:'#1a2b24', desert:'#1966c5', winter:'#828fa3', cavern:'#9f7263', volcanic:'#641912', city:'#181e36', space:'#12091c'};
+var DEPTH = {meadow:[0, .08, .18, .34, .6, 1], forest:[0, .15, .35, .6, 1], desert:[0, .12, .3, .55, 1], winter:[0, .12, .26, .44, .66, 1],
+  cavern:[0, .15, .35, .6, 1], volcanic:[0, .15, .35, .6, 1], city:[0, .15, .35, .6, 1], space:[0, .06, .12, .3, .55, 1]};
+function Scene(host, land, o){
+  o = o || {};
+  this.host = host; this.el = document.createElement('div'); this.el.className = 'bgx'; this.el.setAttribute('aria-hidden', 'true');
+  this.layers = []; this.x = 0; this.min = o.min || 2; this.fixed = o.k || 0;
+  host.insertBefore(this.el, host.firstChild);
+  this.set(land);
+}
+Scene.prototype.set = function(land){
+  if (land === this.land) return;
+  this.land = land; this.el.style.backgroundColor = SKY[land];
+  var old = this.layers, self = this;
+  var wrap = document.createElement('div'); wrap.className = 'bgl';
+  this.layers = [];
+  for (var i = 0; i < BG[land]; i++){
+    var l = document.createElement('i');
+    l.style.backgroundImage = 'url("' + BASE + 'bg/' + land + '-' + i + '.png")';
+    l._d = DEPTH[land][i];
+    wrap.appendChild(l); this.layers.push(l);
+  }
+  this.el.appendChild(wrap);
+  if (old.length){
+    var ow = old[0].parentNode; wrap.style.opacity = '0';
+    setTimeout(function(){ wrap.style.opacity = '1'; }, 20);
+    setTimeout(function(){ ow.remove(); }, 700);
+  }
+  this.fit();
+};
+Scene.prototype.fit = function(){
+  var h = this.host.clientHeight || 300;
+  this.k = this.fixed || Math.max(this.min, Math.ceil(h / 108));
+  this.el.style.setProperty('--bk', this.k);
+  this.shift(this.x);
+};
+Scene.prototype.ground = function(){ return 25 * this.k; };
+Scene.prototype.shift = function(x){
+  this.x = x;
+  for (var i = 0; i < this.layers.length; i++) this.layers[i].style.backgroundPositionX = 'calc(50% + ' + Math.round(-x * this.layers[i]._d) + 'px)';
+};
+var scenes = [];
+addEventListener('resize', function(){ scenes.forEach(function(s){ s.fit(); }); });
+
+/* ================================================================ the spells' own effects (assets/amg/vfx), and a sprite that flies */
+var VFX = {'absolute-zero-burst':[64, 9], 'blizzard-spikes':[64, 11], 'combust-impact':[48, 10], 'deep-freeze-freeze':[64, 40], 'ember-volley-impact':[64, 8],
+  'fireball-impact':[32, 8], 'fireball-projectile':[64, 6], 'flame-vortex-vortex':[64, 5], 'frost-shard-shard':[64, 10], 'frostfire-bolt-impact':[64, 7],
+  'frostfire-bolt-projectile':[32, 12], 'frozen-orb-orb':[64, 11], 'ice-lance-impact':[48, 8], 'ice-lance-projectile':[64, 8], 'kindle-flare':[64, 10],
+  'meteor-impact':[64, 13], 'searing-brand-brand':[64, 12], 'searing-brand-ignite':[64, 10], 'shatter-impact':[40, 5], 'thermal-shock-impact':[64, 12],
+  'thermal-shock-projectile':[64, 6]};
+function vfxAt(layer, name, x, y, k, fps, o){
+  o = o || {};
+  var v = VFX[name], s = v[0], n = v[1], el = document.createElement('i'), frame = 0, W = s * k, loops = o.loops || 1;
+  el.className = 'fxs'; el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = 'left:' + (x - W / 2) + 'px;top:' + (o.bottom ? y - W : y - W / 2) + 'px;width:' + W + 'px;height:' + W + 'px;' +
+    'background-image:url("' + BASE + 'vfx/' + name + '.png");background-size:' + (W * n) + 'px ' + W + 'px';
+  layer.appendChild(el);
+  var iv = setInterval(function(){
+    if (++frame >= n){ if (--loops <= 0){ clearInterval(iv); el.remove(); if (o.done) o.done(); return; } frame = 0; }
+    el.style.backgroundPosition = (-frame * W) + 'px 0';
+  }, 1000 / (fps || 16));
+  return el;
+}
+/* a looping effect strip carried from a to b; done() runs on a timer, so it lands whether or not frames are drawn */
+function fly(layer, src, s, n, k, a, b, ms, done){
+  var el = document.createElement('i'), W = s * k, frame = 0;
+  el.className = 'fxs'; el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = 'left:' + (a.x - W / 2) + 'px;top:' + (a.y - W / 2) + 'px;width:' + W + 'px;height:' + W + 'px;' +
+    'background-image:url("' + src + '");background-size:' + (W * n) + 'px ' + W + 'px;transition:transform ' + ms + 'ms cubic-bezier(.45,0,.8,.5)';
+  layer.appendChild(el);
+  var iv = setInterval(function(){ frame = (frame + 1) % n; el.style.backgroundPosition = (-frame * W) + 'px 0'; }, 70);
+  void el.offsetWidth;
+  el.style.transform = 'translate(' + (b.x - a.x) + 'px,' + (b.y - a.y) + 'px)';
+  setTimeout(function(){ clearInterval(iv); el.remove(); if (done) done(); }, ms);
+}
+/* stand a sprite on a ground line: its feet at y px from the bottom of its box, the middle of its body at x */
+function stand(el, k, gy){
+  var m = META[el.dataset.u], b = m.b || [0, 0, m.w, m.h];
+  el.style.marginLeft = (-(b[0] + b[2]) / 2 * k) + 'px';
+  el.style.marginBottom = (-(m.h - b[3]) * k) + 'px';
+  if (gy != null) el.parentNode.style.bottom = gy + 'px';
+}
+
 /* ================================================================ lazy GIFs: <img data-gif="file.gif"> */
 var gio = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
   es.forEach(function(e){ if (e.isIntersecting){ loadGif(e.target); gio.unobserve(e.target); } });
@@ -185,7 +271,7 @@ $$('img[data-gif]').forEach(function(img){ if (gio) gio.observe(img); else loadG
   function hurtFoe(dmg, frost, crit){
     if (down) return;
     var c = bodyOf(foeSpr.el, arena);
-    fxAt(layer, frost ? 'shatter-hit' : 'fire-hit', c.x, c.y, 3, 20);
+    vfxAt(layer, frost ? 'ice-lance-impact' : 'fireball-impact', c.x, c.y, frost ? 3 : 4, 18);
     pop(layer, c.x, c.top - 6, (crit ? dmg + '<small>!</small>' : dmg), frost ? 'var(--frost)' : 'var(--fire-2)', crit, rnd(8, 22));
     foe.classList.remove('hit'); void foe.offsetWidth; foe.classList.add('hit');
     life -= dmg;
@@ -202,28 +288,37 @@ $$('img[data-gif]').forEach(function(img){ if (gio) gio.observe(img); else loadG
       var s = spr('gale'), from = bodyOf($('.spr', F.gale), arena), to = bodyOf(foeSpr.el, arena);
       var frost = (flip++ % 3) === 2, crit = Math.random() < .22, dmg = Math.round(rnd(14, 26) * (crit ? 1.9 : 1));
       act(s, 'cast', {fps:12});
+      // Gale's own Fireball, and every third cast an Ice Lance, as the game draws them
       setTimeout(function(){
-        var b = document.createElement('i');
-        b.className = 'bolt' + (frost ? ' frost' : '');
-        b.style.left = (from.x + from.w * .3) + 'px'; b.style.top = (from.y - 8) + 'px';
-        layer.appendChild(b);
-        var dx = to.x - from.x - from.w * .3, dy = to.y - from.y + 8;
-        b.animate([{transform:'translate(0,0) scale(.6)'},{transform:'translate(' + dx * .5 + 'px,' + (dy * .5 - 40) + 'px) scale(1)'},{transform:'translate(' + dx + 'px,' + dy + 'px) scale(.9)'}],
-          {duration:420, easing:'ease-in'}).onfinish = function(){ b.remove(); hurtFoe(dmg, frost, crit); };
+        var src = frost ? 'ice-lance-projectile' : 'fireball-projectile', v = VFX[src];
+        fly(layer, BASE + 'vfx/' + src + '.png', v[0], v[1], 2, {x:from.x + from.w * .5, y:from.top + from.h * .4}, {x:to.x, y:to.y}, 420,
+          function(){ hurtFoe(dmg, frost, crit); });
       }, 230);
     },
     priest:function(){
       act(spr('priest'), 'heal', {fps:10});
       var who = ['gale', 'knight', 'slime', 'priest'][Math.floor(Math.random() * 4)];
-      setTimeout(function(){ var c = centerOf($('.spr', F[who]), arena); pop(layer, c.x, c.top - 4, '+' + Math.round(rnd(10, 24)), 'var(--heal)'); }, 380);
+      setTimeout(function(){
+        var c = bodyOf($('.spr', F[who]), arena);
+        fxAt(layer, 'status-heal', c.x, c.bottom + 6, 2, 12, {bottom:true});
+        pop(layer, c.x, c.top - 4, '+' + Math.round(rnd(10, 24)), 'var(--heal)');
+      }, 380);
     },
     knight:function(){
       act(spr('knight'), 'block', {fps:8});
-      setTimeout(function(){ var c = centerOf($('.spr', F.knight), arena); pop(layer, c.x, c.top - 4, '+' + Math.round(rnd(6, 12)) + ' <small>SHIELD</small>', 'var(--shield)'); }, 300);
+      setTimeout(function(){
+        var c = bodyOf($('.spr', F.knight), arena);
+        fxAt(layer, 'status-shield', c.x, c.bottom + 6, 2, 10, {bottom:true});
+        pop(layer, c.x, c.top - 4, '+' + Math.round(rnd(6, 12)) + ' <small>SHIELD</small>', 'var(--shield)');
+      }, 300);
     },
     slime:function(){
       act(spr('slime'), 'attack', {fps:12});
-      setTimeout(function(){ var c = centerOf($('.spr', F.gale), arena); pop(layer, c.x, c.top - 4, 'QUICK!', 'var(--c-slime)', false, 0); }, 360);
+      setTimeout(function(){
+        var c = bodyOf($('.spr', F.gale), arena);
+        fxAt(layer, 'status-quick', c.x, c.bottom + 6, 2, 16, {bottom:true});
+        pop(layer, c.x, c.top - 4, 'QUICK!', 'var(--c-slime)', false, 0);
+      }, 360);
     }
   };
   function run(who){ if (busy[who]) return; busy[who] = true; nudge(who); DO[who](); setTimeout(function(){ busy[who] = false; }, 700); }
@@ -265,11 +360,91 @@ var SPELLS = [
 (function(){
   var book = $('.grimoire');
   if (!book) return;
-  var grid = $('.spell-grid', book), head = $('.spell-head', book), say = $('.spell-say', book), clip = $('.book-r .scr img', book), bar = $('.cycle i', book);
-  var GIF = BASE + 'gifs/';
-  var CLIP = {fire:'01_fire_spells.gif', frost:'02_frost_spells.gif', both:'14_spell_montage.gif',
-    'meteor':'14_spell_montage.gif', 'absolute-zero':'14_spell_montage.gif', 'ember-volley':'14_spell_montage.gif'};
+  var grid = $('.spell-grid', book), head = $('.spell-head', book), say = $('.spell-say', book), bar = $('.cycle i', book);
   var SCH = {fire:['fire','Fire'], frost:['frost','Frost'], both:['both','Fire + Frost']};
+  /* The stage: Gale casts the chosen spell with its own effects from the game, at two foes of a land in its school's
+     colours: Fire in the Ashen Peaks, Frost in the Frozen Pass, Fire and Frost in the Starfall. */
+  var stage = $('.book-r .stage', book), stg = null;
+  var LAND = {fire:['volcanic', 'lava-slime', 'hellhound'], frost:['winter', 'ice-lancer', 'ice-templar'], both:['space', 'ghostfire', 'reaper']};
+  // proj: what flies; hit: the effect on the target; both: on both foes; big: a larger hit and a shaken stage
+  var CAST = {
+    'fireball':{proj:'fireball-projectile', hit:'fireball-impact', hk:3, dmg:[22, 28], st:'burn'},
+    'combust':{hit:'combust-impact', hk:4, dmg:[60, 80], big:1},
+    'kindle':{hit:'kindle-flare', hk:2, both:1, dmg:[8, 12], st:'burn'},
+    'ember-volley':{hit:'ember-volley-impact', hk:2, both:1, dmg:[14, 20], st:'burn'},
+    'searing-brand':{hit:'searing-brand-brand', then:'searing-brand-ignite', hk:2, dmg:[16, 22], st:'brand'},
+    'flame-vortex':{hit:'flame-vortex-vortex', hk:3, loops:3, dmg:[30, 40], st:'burn'},
+    'meteor':{hit:'meteor-impact', hk:4, dmg:[120, 150], big:1, both:1},
+    'deep-freeze':{hit:'deep-freeze-freeze', hk:2, fps:32, dmg:[6, 8], freeze:1},
+    'shatter':{hit:'shatter-impact', hk:4, dmg:[70, 90], big:1},
+    'frost-shard':{proj:'frost-shard-shard', hit:'shatter-impact', hk:2, dmg:[10, 14], st:'chill'},
+    'blizzard':{hit:'blizzard-spikes', hk:2, loops:2, both:1, dmg:[6, 9], st:'chill'},
+    'ice-lance':{proj:'ice-lance-projectile', hit:'ice-lance-impact', hk:3, dmg:[30, 36]},
+    'frozen-orb':{hit:'frozen-orb-orb', hk:2, loops:2, above:1, dmg:[8, 12], st:'chill'},
+    'absolute-zero':{hit:'absolute-zero-burst', hk:3, both:1, dmg:[10, 14], freeze:1, big:1},
+    'thermal-shock':{proj:'thermal-shock-projectile', hit:'thermal-shock-impact', hk:3, dmg:[90, 110], big:1},
+    'frostfire-bolt':{proj:'frostfire-bolt-projectile', hit:'frostfire-bolt-impact', hk:3, dmg:[24, 30], st:'burn'}
+  };
+  function Stage(el){
+    this.el = el; this.sc = new Scene(el, 'volcanic', {min:2}); scenes.push(this.sc);
+    this.units = document.createElement('div'); this.units.className = 'stage-units'; el.appendChild(this.units);
+    this.fx = document.createElement('div'); this.fx.className = 'stage-fx'; el.appendChild(this.fx);
+    this.school = null; this.n = 0;
+  }
+  Stage.prototype.k = function(){ return this.el.clientHeight > 230 ? 3 : 2; };
+  Stage.prototype.unit = function(u, x){
+    var w = document.createElement('div'); w.className = 'su'; w.style.left = x + '%';
+    w.innerHTML = '<i class="spr" data-u="' + u + '" data-k="' + this.k() + '"></i>';
+    this.units.appendChild(w);
+    var s = spriteIn(w)[0]; stand(s.el, s.k, this.sc.ground());
+    return s;
+  };
+  Stage.prototype.setSchool = function(sch){
+    if (sch === this.school) return;
+    this.school = sch;
+    var L = LAND[sch];
+    this.sc.set(L[0]);
+    [this.gale].concat(this.foes || []).forEach(function(s){ if (s){ s.dispose(); s.el.parentNode.remove(); } });
+    this.gale = this.unit('gale', 18);
+    this.foes = [this.unit(L[1], 64), this.unit(L[2], 84)];
+  };
+  Stage.prototype.cast = function(id, sch){
+    this.setSchool(sch);
+    var self = this, c = CAST[id], n = ++this.n, g = this.gale;
+    act(g, 'cast', {fps:14});
+    var targets = c.both ? this.foes : [this.foes[0]];
+    function body(s){ return bodyOf(s.el, self.el); }
+    function hit(){
+      if (n !== self.n) return;
+      targets.forEach(function(t, i){
+        setTimeout(function(){
+          if (n !== self.n) return;
+          var b = body(t), x = b.x, y = c.above ? b.top : b.y;
+          vfxAt(self.fx, c.hit, x, y, c.hk, c.fps || 16, {loops:c.loops});
+          if (c.then) setTimeout(function(){ vfxAt(self.fx, c.then, x, b.y, c.hk, 16); }, 380);
+          var d = Math.round(rnd(c.dmg[0], c.dmg[1]));
+          pop(self.fx, x, b.top - 4, String(d), /frost|shard|lance|freeze|blizzard|orb|zero|shatter/.test(id) ? 'var(--frost)' : 'var(--fire-2)', !!c.big, rnd(-12, 12));
+          if (c.freeze){
+            t.paused = true; t.el.classList.add('frozen');
+            pop(self.fx, x, b.top - 30, 'FROZEN', 'var(--frost)', false, 0);
+            setTimeout(function(){ t.paused = false; t.el.classList.remove('frozen'); }, 1700);
+          } else if (!t.paused) act(t, 'hurt', {fps:12});
+          if (c.st) pop(self.fx, x + 26, b.top - 26, '<img src="' + BASE + 'icons/' + (c.st === 'brand' ? 'heavy' : c.st) + '.png" alt="">' +
+            (c.st === 'burn' ? 'BURN' : c.st === 'chill' ? 'CHILL' : 'BRAND'), c.st === 'chill' ? 'var(--frost)' : 'var(--fire)', false, 8);
+        }, i * 140);
+      });
+      if (c.big){ self.el.classList.remove('shake'); void self.el.offsetWidth; self.el.classList.add('shake'); }
+    }
+    setTimeout(function(){
+      if (n !== self.n) return;
+      if (c.proj){
+        var a = body(g), b = body(targets[0]), v = VFX[c.proj];
+        fly(self.fx, BASE + 'vfx/' + c.proj + '.png', v[0], v[1], v[0] > 40 ? 1 : 2, {x:a.x + a.w * .6, y:a.top + a.h * .45}, {x:b.x, y:b.y}, 460, hit);
+      } else hit();
+    }, 260);
+  };
+  if (stage && !reduce) stg = new Stage(stage);
+  addEventListener('resize', function(){ if (stg && stg.school){ var s = stg.school; stg.school = null; stg.setSchool(s); } });
   grid.innerHTML = SPELLS.map(function(s, i){
     return '<button type="button" role="tab" aria-selected="false" data-i="' + i + '" data-s="' + s[2] + '" title="' + s[1] + '">' +
       '<img src="' + BASE + 'spells/' + s[0] + '.png" alt="' + s[1] + '" width="32" height="32"></button>';
@@ -282,8 +457,7 @@ var SPELLS = [
     head.innerHTML = '<div class="big well"><img src="' + BASE + 'spells/' + s[0] + '.png" alt=""></div><div><h3>' + s[1] + '</h3>' +
       '<div class="chips"><span class="sch ' + sc[0] + '">' + sc[1] + '</span><span class="sch type">' + s[3] + '</span></div></div>';
     say.textContent = s[4]; say.classList.remove('swap'); void say.offsetWidth; say.classList.add('swap');
-    var want = GIF + (CLIP[s[0]] || CLIP[s[2]]);
-    if (clip && clip.dataset.gif !== want){ clip.classList.remove('ok'); clip.dataset.gif = want; if (clip.getAttribute('src')) loadGif(clip); }
+    if (stg && (user || vis)) stg.cast(s[0], s[2]);
     if (user) paused = performance.now() + 14000;
     t0 = performance.now();
   }
@@ -306,7 +480,11 @@ var SPELLS = [
   });
   pick(0, false);
   var vis = false;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }, {threshold:.25}).observe(book);
+  if (stg) stg.setSchool(SPELLS[at][2]);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+    var was = vis; vis = es[0].isIntersecting;
+    if (vis && !was && stg){ stg.cast(SPELLS[at][0], SPELLS[at][2]); t0 = performance.now(); }
+  }, {threshold:.25}).observe(book);
   var DUR = 3600;
   (function loop(now){
     if (!reduce && vis && now > paused){
@@ -330,24 +508,32 @@ var SPELLS = [
   var call = $('.callout', duel), callW = $('.callout .w', duel), callWho = $('.callout .who', duel), fill = $('.callout .bar i', duel);
   var verdict = $('.verdict', duel), flash = $('.flash', duel), msg = $('.controls .msg', duel), btn = $('.freeze-btn', duel), cd = $('.freeze-btn .cd', duel);
   var pips = $$('.hud .hpx i', duel), scoreEl = $('.hud .sc b', duel), bestEl = $('.hud .best', duel), cta = $('.duel-cta');
+  // each boss in its own land, on the game's battle background for it
   var BOSSES = [
-    {u:'orc-warlord', name:'The Orc Warlord', call:'CLEAVING!', contact:5, sky:'linear-gradient(180deg,#1c3324,#2f4a2a 60%,#3b5a2e)', ground:'#2b2016'},
-    {u:'frost-guardian', name:'The Frost Guardian', call:'SLAMMING!', contact:9, sky:'linear-gradient(180deg,#5a8ac8,#9fd4f0 70%,#cfeaf8)', ground:'#e2f4ff'},
-    {u:'fallen-knight', name:'The Fallen Knight', call:'CHANNELING!', contact:7, sky:'linear-gradient(180deg,#120c26,#21173f 60%,#2c1f4e)', ground:'#160f28'}
+    {u:'orc-warlord', name:'The Orc Warlord', call:'CLEAVING!', contact:5, land:'forest'},
+    {u:'frost-guardian', name:'The Frost Guardian', call:'SLAMMING!', contact:9, land:'winter'},
+    {u:'fallen-knight', name:'The Fallen Knight', call:'CHANNELING!', contact:7, land:'cavern'}
   ];
-  var bi = 0, boss, gale = galeEl._spr, bs = bossEl._spr;
+  var bi = 0, boss, gale = galeEl._spr, bs = bossEl._spr, scene = new Scene(field, 'forest');
+  scenes.push(scene);
   var state = 'idle', tState = 0, windT = 1.7, demo = true, score = 0, best = +(store('amg-duel-best') || 0), life = pips.length, cool = 0, wait = 1.2;
   var running = !reduce; // with reduced motion, nothing moves until the visitor presses Deep Freeze
   if (bestEl) bestEl.textContent = best;
+  function onGround(){
+    var gy = scene.ground(), gm = META.gale;
+    $('.gale-at', duel).style.bottom = (gy - (gm.h - gm.b[3]) * gale.k) + 'px';
+    bossAt.style.bottom = (gy - (bs.m.h - bs.m.b[3]) * bs.k) + 'px';
+  }
   function setBoss(i){
     boss = BOSSES[i]; bossEl.dataset.u = boss.u;
     bs.u = boss.u; bs.m = META[boss.u];
     var H = field.clientHeight || 340;
-    bs.k = clamp(Math.round(H * .56 / bs.m.h), 1, 6); bossEl.dataset.k = bs.k;
+    bs.k = clamp(Math.round((H - scene.ground()) * .66 / (bs.m.b[3] - bs.m.b[1])), 1, 6); bossEl.dataset.k = bs.k;
     bs.play('idle', {fps:8});
-    field.style.setProperty('--sky', boss.sky); field.style.setProperty('--ground', boss.ground);
+    scene.set(boss.land); onGround();
     callWho.textContent = boss.name + ' winds up';
   }
+  addEventListener('resize', function(){ scene.fit(); setTimeout(onGround, 0); });
   function say(t){ if (msg) msg.innerHTML = t; }
   function shout(t, cls){ verdict.className = 'verdict'; verdict.textContent = t; void verdict.offsetWidth; verdict.className = 'verdict on ' + cls; }
   function flashIt(c){ flash.className = 'flash'; void flash.offsetWidth; flash.className = 'flash ' + c; }
@@ -425,7 +611,7 @@ var SPELLS = [
       else if (state === 'wind'){
         var p = tState / windT;
         fill.style.width = clamp(p * 100, 0, 100) + '%';
-        bs.at(Math.floor(clamp(p, 0, .999) * boss.contact));
+        bs.at(Math.floor(clamp(p, 0, .999) * (boss.contact - 1)));   // the wind-up only, never the swing
         if (demo && p > .55) freeze('demo');
         else if (p >= 1) strike();
       } else if (state === 'frozen' && tState > 1.35){
@@ -444,30 +630,143 @@ var SPELLS = [
 (function(){
   var j = $('.journey');
   if (!j) return;
-  var pin = $('.journey-pin', j), track = $('.road-track', j), walker = $('.walker-gale .spr', j);
+  var pin = $('.journey-pin', j), track = $('.road-track', j), party = $$('.road-party .spr', j);
+  var pfx = document.createElement('div'); pfx.className = 'pins-fx'; pfx.setAttribute('aria-hidden', 'true'); pin.appendChild(pfx);
   var wide = matchMedia('(min-width:901px)');
-  var on = false, stopT = 0;
+  var on = false, stopT = 0, walking = false;
+  /* Each land: the game's battle background for it, its boss on the ground line, a small Gale for when there is no road
+     (narrow screens), and the blow the boss winds up. As the party walks the road below, each boss it reaches winds up
+     its greatest blow and Gale stops it with Deep Freeze, then Shatters the ice; in the Meadow she burns an orc. */
+  var lands = $$('.land', j).map(function(card){
+    var inn = $('.land-in', card), sc = new Scene(inn, card.dataset.bg, {k:3});
+    scenes.push(sc);
+    var fx = document.createElement('div'); fx.className = 'land-fx'; card.appendChild(fx);
+    var g = document.createElement('div'); g.className = 'boss mini-gale'; g.innerHTML = '<i class="spr" data-u="gale" data-k="3"></i>';
+    card.appendChild(g); spriteIn(g);
+    var el = $('.boss:not(.mini-gale) .spr', card);
+    return {card:card, sc:sc, fx:fx, el:el, s:el._spr, gale:$('.spr', g)._spr, call:card.dataset.call, busy:false, last:-1e9};
+  });
+  function ground(){
+    lands.forEach(function(L){
+      // the boss as large as its card allows under the title, never larger than the page asks for
+      var m = META[L.s.u], want = +(L.el.dataset.k0 || (L.el.dataset.k0 = L.el.dataset.k)), body = m.b[3] - m.b[1];
+      var k = clamp(Math.floor((L.card.clientHeight - L.sc.ground() - 120) / body), 1, want);
+      if (k !== L.s.k){ L.el.dataset.k = k; L.s.k = k; L.s.size(); L.s.draw(); }
+      stand(L.el, L.s.k, L.sc.ground()); stand(L.gale.el, L.gale.k, L.sc.ground());
+    });
+  }
   function layout(){
     on = wide.matches && !reduce;
     j.classList.toggle('pinned', on);
     track.style.transform = '';
-    if (!on){ j.style.removeProperty('--len'); return; }
+    scenes.forEach(function(s){ s.fit(); });
+    ground();
+    if (!on){ j.style.removeProperty('--len'); parallax(); return; }
     var travel = track.scrollWidth - innerWidth + 60;
     j.style.setProperty('--len', (travel + innerHeight * 1.15) + 'px');
     move();
   }
+  function parallax(){
+    lands.forEach(function(L){
+      var r = L.card.getBoundingClientRect();
+      L.sc.shift((r.left + r.width / 2 - innerWidth / 2) * .35);
+    });
+  }
   function move(){
-    if (!on) return;
+    if (!on){ parallax(); return; }
     var r = j.getBoundingClientRect(), len = j.offsetHeight - innerHeight;
     var p = clamp(-r.top / Math.max(1, len), 0, 1);
     var travel = track.scrollWidth - innerWidth + 60;
     track.style.transform = 'translate3d(' + (-p * travel) + 'px,0,0)';
-    if (walker && walker._spr){
-      var s = walker._spr;
-      if (p > 0 && p < 1){ if (s.anim !== 'walk') s.play('walk', {fps:12}); clearTimeout(stopT); stopT = setTimeout(function(){ s.play('idle'); }, 180); }
+    parallax();
+    if (p > 0 && p < 1){
+      if (!walking){ walking = true; party.forEach(function(e){ if (e._spr) e._spr.play('walk', {fps:12}); }); }
+      clearTimeout(stopT);
+      stopT = setTimeout(function(){ walking = false; party.forEach(function(e){ if (e._spr && e._spr.anim === 'walk') e._spr.play('idle'); }); }, 180);
     }
+    // the land the party has reached
+    var g = party[0] && party[0].getBoundingClientRect(), gx = g ? g.left + g.width * 2.4 : innerWidth * .3;
+    lands.forEach(function(L){
+      var c = L.card.getBoundingClientRect();
+      if (c.left < gx && c.right > gx) fight(L, true);
+    });
+  }
+  /* the fight in one land */
+  function fight(L, road){
+    var now = performance.now();
+    if (L.busy || now - L.last < 5000) return;
+    L.busy = true; L.last = now;
+    var caster = road ? party[0]._spr : L.gale, s = L.s, k = s.k, m = META[s.u];
+    function from(){ return road ? bodyOf(caster.el, pin) : bodyOf(caster.el, L.card); }
+    function at(){ return bodyOf(L.el, road ? pin : L.card); }
+    var layer = road ? pfx : L.fx;
+    function bolt(src, sz, n, done){
+      var a = from(), b = at();
+      act(caster, 'cast', {fps:14});
+      setTimeout(function(){ fly(layer, src, sz, n, 2, {x:a.x + a.w * .5, y:a.top + a.h * .35}, {x:b.x, y:b.y}, 420, done); }, 200);
+    }
+    function here(){ return bodyOf(L.el, L.card); }
+    if (!L.call){
+      // the Meadow: Fireball sets the orc burning, Combust detonates it
+      bolt(BASE + 'vfx/fireball-projectile.png', 64, 6, function(){
+        var b = here(); vfxAt(L.fx, 'fireball-impact', b.x, b.y, 3, 18);
+        pop(L.fx, b.x, b.top - 6, '27', 'var(--fire-2)', false, 10); act(s, 'hurt', {fps:12});
+        tag(L, '<img src="' + BASE + 'icons/burn.png" alt="">BURN 2', 'var(--fire)');
+        setTimeout(function(){
+          act(caster, 'cast', {fps:14});
+          var b2 = here(); vfxAt(L.fx, 'combust-impact', b2.x, b2.y, 4, 16);
+          pop(L.fx, b2.x, b2.top - 10, 'COMBUST!', 'var(--fire-2)', true, 0);
+          s.play('death', {loop:false, fps:9});
+          setTimeout(function(){ L.el.classList.add('gone'); }, 900);
+          setTimeout(function(){ s.play('idle'); L.el.classList.remove('gone'); L.busy = false; }, 2300);
+        }, 1100);
+      });
+      return;
+    }
+    // a boss: the wind-up, Deep Freeze, and Shatter
+    var c = document.createElement('div'); c.className = 'lcall'; c.innerHTML = '<b>' + L.call + '</b><span><i></i></span>';
+    var b0 = here(); c.style.left = b0.x + 'px'; c.style.top = Math.max(150, b0.top - 46) + 'px';
+    L.card.appendChild(c);
+    s.play('heavy', {fps:1, loop:false}); s.at(0); s.hold = 0;
+    var t0 = performance.now(), W = 1500;
+    var iv = setInterval(function(){
+      var p = clamp((performance.now() - t0) / W, 0, 1);
+      $('i', c).style.width = (p * 100) + '%';
+      s.at(Math.floor(Math.min(p, .999) * (m.c - 1)));   // the wind-up only: the frame before the blow is its swing
+    }, 50);
+    setTimeout(function(){
+      bolt(BASE + 'vfx/ice-lance-projectile.png', 64, 8, function(){
+        clearInterval(iv); c.remove();
+        var b = here();
+        vfxAt(L.fx, 'deep-freeze-freeze', b.x, b.y, Math.max(2, Math.round(b.h / 64 * 1.1)), 26);
+        L.el.classList.add('frozen'); s.paused = true;
+        pop(L.fx, b.x, b.top - 8, 'STOPPED!', 'var(--frost)', true, 0);
+        setTimeout(function(){
+          act(caster, 'cast', {fps:14});
+          var b2 = here();
+          vfxAt(L.fx, 'shatter-impact', b2.x, b2.y, Math.max(3, Math.round(b2.h / 40)), 14);
+          pop(L.fx, b2.x, b2.top - 10, 'SHATTER!', 'var(--frost)', true, 0);
+          L.el.classList.remove('frozen'); s.paused = false; s.hold = null;
+          if (m.a.hurt) act(s, 'hurt', {fps:11}); else s.play('idle');
+          L.card.classList.remove('shake'); void L.card.offsetWidth; L.card.classList.add('shake');
+          setTimeout(function(){ L.busy = false; }, 900);
+        }, 1500);
+      });
+    }, W * .5);
+  }
+  function tag(L, html, color){
+    var b = bodyOf(L.el, L.card);
+    pop(L.fx, b.x + 30, b.top - 30, html, color, false, 0);
+  }
+  // narrow screens: no road, so each land fights in place when it is in view
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (!on && !reduce && e.intersectionRatio >= .7) fight(lands.filter(function(L){ return L.card === e.target; })[0], false); });
+    }, {threshold:[.7]});
+    lands.forEach(function(L){ io.observe(L.card); });
   }
   addEventListener('scroll', function(){ requestAnimationFrame(move); }, {passive:true});
+  track.addEventListener('scroll', function(){ requestAnimationFrame(parallax); }, {passive:true});
   addEventListener('resize', layout);
   if (wide.addEventListener) wide.addEventListener('change', layout);
   addEventListener('load', layout);
@@ -612,7 +911,7 @@ $$('.clip .pv').forEach(function(pv){
   pv.addEventListener('click', play);
   pv.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
 });
-/* ================================================================ shared with living.js and keyform.js */
+/* ================================================================ shared with keyform.js */
 window.AMG = {META:META, FX:FX, Sprite:Sprite, spriteIn:spriteIn, act:act, fxAt:fxAt, pop:pop, centerOf:centerOf, bodyOf:bodyOf,
   BASE:BASE, reduce:reduce, fine:fine, store:store, sess:sess, clamp:clamp, rnd:rnd, $:$, $$:$$, copy:function(text){
     return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text).catch(function(){ fallback(text); }) : (fallback(text), Promise.resolve());
