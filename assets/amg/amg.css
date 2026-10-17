@@ -192,27 +192,6 @@ body.amg{background:var(--abyss)}
   padding:4px 12px;border-radius:99px;background:rgba(14,11,24,.6);text-shadow:0 1px 0 var(--ink);white-space:nowrap;transition:opacity .4s}
 .arena-hint.gone{opacity:0}
 
-.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
-.member{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease)}
-.member:hover{transform:translateY(-5px)}
-.member .who{display:flex;align-items:center;gap:12px}
-.member .who .face{width:56px;height:52px;flex:0 0 56px;display:grid;place-items:end center;overflow:hidden;--k:2}
-.member.slime .who .face{place-items:end start}
-.member h3{font-size:22px;line-height:1;color:var(--c)}
-.member .role{display:block;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.member p{margin:0;font-size:15px;line-height:1.55;color:#E6DDF5}
-.member .subs{display:flex;flex-direction:column;gap:6px;margin-top:4px}
-.member .subs span{font-size:13px;line-height:1.4;color:var(--dim)}
-.member .subs b{display:inline-block;margin-right:6px;font-family:var(--disp);font-weight:600;font-size:14px;color:var(--gold)}
-.member.gale{--c:var(--c-gale)} .member.priest{--c:var(--c-priest)} .member.knight{--c:var(--c-knight)} .member.slime{--c:var(--c-slime)}
-
-.amg .stats{margin-top:34px}
-.amg .stat{border:0;border-radius:0;padding:20px 14px;background:none;
-  border:9px solid transparent;border-width:9px 6px 6px 9px;border-image:url("ui/card.png") 3 2 2 3 fill / 9px 6px 6px 9px stretch;image-rendering:pixelated}
-.amg .stat:hover{border-color:transparent;box-shadow:none}
-.amg .stat .n{font-family:var(--disp);font-weight:700;color:var(--gold);text-shadow:0 3px 0 var(--plum)}
-.amg .stat .l{font-family:var(--disp);font-size:14px;letter-spacing:.08em;color:var(--lav)}
-
 /* ================================================================ FEATURES */
 .amg .feature{gap:52px}
 .feature .copy .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -278,8 +257,6 @@ body.amg{background:var(--abyss)}
 .amg .feature{gap:40px}
 .arena{margin-top:24px}
 .arena-in{height:clamp(260px,28vw,340px)}
-.amg .stats{margin-top:18px}
-.amg .stat{padding:10px 10px 12px}
 .grimoire{margin-top:22px}
 .combos{margin-top:16px}
 /* the spellbook in two columns: all 16 spells in two rows with the chosen one's words under them, its stage beside */
@@ -306,9 +283,6 @@ body.amg{background:var(--abyss)}
 .combo p{font-size:14px;line-height:1.4}
 .combo p b{font-size:15px}
 /* the numbers as one slim row */
-.amg .stat{display:flex;align-items:baseline;justify-content:center;gap:10px}
-.amg .stat .n{font-size:clamp(26px,3vw,34px)}
-.reel{margin-top:20px}
 .creators .grid3{margin:16px 0 18px}
 .closing .scr{margin:16px auto 20px}
 .closing .gbtns{justify-content:center;gap:12px}
@@ -317,6 +291,17 @@ body.amg{background:var(--abyss)}
 .amg .gallery{margin-top:20px}
 .gallery.folded .more-shot{display:none}
 
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{margin:0}
+.sec-head>p{margin:0;max-width:56ch;font-size:16px;line-height:1.55;color:#E4DAF5}
+.sec-head>p a{color:var(--gold)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;padding:10px 12px 10px 10px}
+.duo .scr{box-shadow:none}
+.duo .eyebrow{font-size:12px;margin:0 0 4px}
+.duo .eyebrow img{width:20px;height:20px}
+.duo h3{font-size:20px;line-height:1.1;margin:0 0 6px;color:#fff}
+.duo p{margin:0;font-size:14px;line-height:1.5;color:#E4DAF5}
 /* ================================================================ THE ROAD: eight lands */
 .journey{position:relative}
 .journey-pin{position:relative}
@@ -383,23 +368,27 @@ body.amg{background:var(--abyss)}
   .journey:not(.pinned) .swipe-hint,.journey:not(.pinned) .road{display:none}
 }
 
-/* ================================================================ CLIPS: the projector */
-.reel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;margin-top:34px;align-items:start}
+/* ================================================================ TRAILER AND CLIPS: side by side, the clip list a strip under them */
+.reel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin-top:0;align-items:start}
+.reel-trailer{margin:0}
+.reel-trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .reel-screen{position:relative}
 .reel-screen .scr img{transition:opacity .25s}
 .reel-screen .scr img.fade{opacity:.15}
-.reel-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
-.reel-nav .t{font-family:var(--disp);font-size:20px;color:#fff;flex:1 1 220px}
+.reel-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap;min-height:44px}
+.reel-nav .t{font-family:var(--disp);font-size:18px;color:#fff;flex:1 1 180px;margin:0;line-height:1.2}
 .reel-nav .t small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.reel-nav .ar{display:flex;gap:10px}
+.reel-nav .ar{display:flex;gap:8px}
 .reel-nav a.dlc{font-family:var(--mono);font-size:12px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,228,69,.35)}
-.reel-list{max-height:520px;overflow:auto;padding:8px;scrollbar-width:thin}
-.reel-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.reel-list{grid-column:1 / -1;display:flex;align-items:center;gap:12px;padding:8px 10px;min-width:0}
+.reel-filter{display:flex;gap:6px;flex:0 0 auto;margin:0}
 .reel-filter button{font-family:var(--disp);font-size:14px;color:var(--dim);background:rgba(14,11,24,.5);border:2px solid #3a2e5c;border-radius:4px;padding:4px 10px;cursor:pointer}
 .reel-filter button[aria-pressed="true"]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
-.reel-list ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.reel-list li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 10px;cursor:pointer;
-  font-family:var(--disp);font-size:16px;color:#E6DDF5;background:rgba(14,11,24,.45);border:2px solid transparent;border-radius:4px;transition:background .2s,border-color .2s}
+.reel-list ol{position:relative;list-style:none;margin:0;padding:2px 0 6px;display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;min-width:0;scrollbar-width:thin;scroll-behavior:smooth}
+.reel-list li{flex:0 0 auto}
+.reel-list li button{display:flex;align-items:center;gap:8px;max-width:260px;white-space:nowrap;padding:6px 10px;cursor:pointer;
+  font-family:var(--disp);font-size:14px;color:#E6DDF5;background:rgba(14,11,24,.45);border:2px solid transparent;border-radius:4px;transition:background .2s,border-color .2s}
+.reel-list li button span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .reel-list li button:hover{background:rgba(58,38,90,.6)}
 .reel-list li button[aria-current="true"]{border-color:var(--gold);background:rgba(58,38,90,.8);color:#fff}
 .reel-list li button i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink);background:var(--gold);border-radius:3px;padding:2px 6px}
@@ -564,7 +553,6 @@ html.dlg-open{overflow:hidden}
 .trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 
 /* ================================================================ smaller screens */
-@media (max-width:900px){.roster{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px) and (min-width:641px){.side,.foe{--k:4}}
 @media (max-width:900px){
   .grimoire .pnl{grid-template-columns:1fr}
@@ -587,7 +575,6 @@ html.dlg-open{overflow:hidden}
   .fighter .nm{font-size:12px;padding:4px 7px 5px}
   .fighter .act{display:none}
   .arena-hint{font-size:12px}
-  .roster{grid-template-columns:1fr}
   .pnl{border-width:16px;border-image-width:16px}
   .land{border-width:16px;border-image-width:16px;min-height:380px}
   .spell-grid{gap:3px}
@@ -601,7 +588,11 @@ html.dlg-open{overflow:hidden}
   .amg .facts li{gap:14px}
   .gbtn{font-size:19px;padding:8px 20px 10px}
   .gbtn.lg{font-size:21px;padding:10px 24px 12px}
-  .reel-list{max-height:340px}
+  .reel-list{flex-direction:column;align-items:stretch;gap:8px}
+  .reel-filter{overflow-x:auto;scrollbar-width:none}
+  .reel-filter button{flex:0 0 auto}
+  .pair,.duo{grid-template-columns:minmax(0,1fr)}
+  .sec-head{margin-bottom:12px}
   .dl.hero-dl{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){

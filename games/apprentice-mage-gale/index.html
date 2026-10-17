@@ -92,34 +92,6 @@
         </div>
       </div>
     </div>
-    <div class="roster">
-      <article class="member gale gcard rise">
-        <div class="who"><div class="face"><i class="spr" data-u="gale" data-k="2"></i></div><div><h3>Gale</h3><span class="role">The Mage</span></div></div>
-        <p>The party's only source of damage. Gale casts every spell you bring into the fight.</p>
-        <div class="subs"><span><b>Pyromancer</b>Burn that lasts and bites harder.</span><span><b>Frostbinder</b>Deep Freeze and Chill that last longer.</span></div>
-      </article>
-      <article class="member priest gcard rise d1">
-        <div class="who"><div class="face"><i class="spr" data-u="priest" data-k="2"></i></div><div><h3>Priest</h3><span class="role">The Healer</span></div></div>
-        <p>Keeps the party standing with heals and prayers, so Gale can keep casting.</p>
-        <div class="subs"><span><b>Saint</b>Divine Mend, Blessed Renewal and Grace.</span><span><b>Lightbringer</b>Smiting Mend, Radiance and Judgment.</span></div>
-      </article>
-      <article class="member knight gcard rise d2">
-        <div class="who"><div class="face"><i class="spr" data-u="knight" data-k="2"></i></div><div><h3>Knight</h3><span class="role">The Tank</span></div></div>
-        <p>Holds the line: takes the blows, Shields allies and steps in front of a strike with Intercept.</p>
-        <div class="subs"><span><b>Stalwart</b>A bigger body and the enemies' attention.</span><span><b>Defender</b>An Intercept that Shields the ally it saved.</span></div>
-      </article>
-      <article class="member slime gcard rise d3">
-        <div class="who"><div class="face"><i class="spr" data-u="slime" data-k="2"></i></div><div><h3>Slime</h3><span class="role">The Hero</span></div></div>
-        <p>Hands out Buffs like Quickness, and keeps Gale's Mana flowing.</p>
-        <div class="subs"><span><b>Honeypot</b>More Mana for Gale while Calm.</span><span><b>Sweetshop</b>The right Buff, stronger.</span></div>
-      </article>
-    </div>
-    <div class="stats rise d1">
-      <div class="stat"><span class="n" data-to="16">0</span><span class="l">Spells</span></div>
-      <div class="stat"><span class="n" data-to="100" data-suffix="+">0</span><span class="l">Skill nodes</span></div>
-      <div class="stat"><span class="n" data-to="17">0</span><span class="l">Encounters</span></div>
-      <div class="stat"><span class="n" data-to="8">0</span><span class="l">Lands</span></div>
-    </div>
   </div>
 </section>
 
@@ -151,10 +123,9 @@
 <!-- PLAN YOUR LOADOUT: the spellbook -->
 <section id="spells">
   <div class="wrap">
-    <div class="rise center">
-      <p class="eyebrow ic" style="justify-content:center"><img src="../../assets/amg/ui/tab-loadout.png" alt="">Plan your loadout</p>
-      <h2>Become a Powerful Mage</h2>
-      <p class="lead">Master 16 unique spells, each with its own strengths and uses. Set foes burning with Fireball, then Combust them. Freeze them solid with Deep Freeze, then Shatter the ice.</p>
+    <div class="sec-head rise">
+      <div><p class="eyebrow ic"><img src="../../assets/amg/ui/tab-loadout.png" alt="">Plan your loadout</p><h2>Become a Powerful Mage</h2></div>
+      <p>Master 16 unique spells, each with its own strengths and uses. Set foes burning with Fireball, then Combust them. Freeze them solid with Deep Freeze, then Shatter the ice.</p>
     </div>
     <div class="grimoire rise d1">
       <div class="pnl">
@@ -185,36 +156,26 @@
       <div class="combo gcard rise d2"><div class="ico"><img src="../../assets/amg/spells/frozen-orb.png" alt="Frozen Orb"><i>&rsaquo;</i><img src="../../assets/amg/spells/thermal-shock.png" alt="Thermal Shock"></div>
         <p><b>Fire meets frost</b>Thermal Shock ends a frozen enemy's Freeze and sets off its Burn.</p></div>
     </div>
-    <div class="feature flip" style="margin-top:36px">
-      <div class="copy rise">
-        <p class="eyebrow">The Loadout</p>
-        <h2 style="font-size:clamp(28px,3.6vw,42px)">Choose What You Bring</h2>
-        <p>Choose carefully which spells to bring and discover combinations that can turn an ordinary apprentice into a formidable mage. The Skill Tree opens more slots as Gale grows.</p>
-      </div>
-      <figure class="rise d1" style="margin:0">
+    <div class="pair">
+      <article class="duo gcard rise">
         <div class="scr"><img data-gif="../../assets/amg/gifs/19_loadout_montage.gif" alt="The Loadout: cards dealt in, a spell looked at, two dragged into slots" decoding="async"></div>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- STUDY YOUR ENEMIES -->
-<section id="ledger">
-  <div class="wrap">
-    <div class="feature">
-      <div class="copy rise">
-        <p class="eyebrow ic"><img src="../../assets/amg/ui/ledger.png" alt="">Study your enemies</p>
-        <h2>Fill the Ledger</h2>
-        <p>Fill the Ledger to study your enemies' strengths, weaknesses, and abilities. Plan your strategy, exploit their weaknesses, and turn the tide of battle!</p>
-        <p class="dim">Every enemy and spell has its own page, drawn in the look of the land you met it in.</p>
-      </div>
-      <figure class="rise d1" style="margin:0">
+        <div class="txt">
+          <p class="eyebrow ic"><img src="../../assets/amg/ui/tab-loadout.png" alt="">The Loadout</p>
+          <h3>Choose What You Bring</h3>
+          <p>Pick which spells Gale brings and find the combinations that turn an apprentice into a mage. The Skill Tree opens more slots as Gale grows.</p>
+        </div>
+      </article>
+      <article class="duo gcard rise d1" id="ledger">
         <div class="scr"><img data-gif="../../assets/amg/gifs/21_ledger_montage.gif" alt="The Ledger: each page arriving in its own land's look" decoding="async"></div>
-      </figure>
+        <div class="txt">
+          <p class="eyebrow ic"><img src="../../assets/amg/ui/ledger.png" alt="">Study your enemies</p>
+          <h3>Fill the Ledger</h3>
+          <p>Every enemy's strengths, weaknesses and abilities, each page drawn in the look of the land you met it in.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
-
 <!-- JOURNEY: the eight lands -->
 <section id="lands" class="journey" style="padding:0">
   <div class="journey-pin">
@@ -268,29 +229,19 @@
 
 <div class="crenel"></div>
 
-<!-- TRAILER -->
-<section id="trailer" class="trailer">
-  <div class="wrap">
-    <div class="rise center">
-      <p class="eyebrow" style="justify-content:center">Official trailer</p>
-      <h2 style="margin-bottom:18px">The Long Road</h2>
-    </div>
-    <div class="pnl rise d1" style="max-width:780px;margin:0 auto">
-      <video controls playsinline preload="none" poster="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" src="../../assets/amg/trailer.mp4"></video>
-    </div>
-  </div>
-</section>
-
-<!-- CLIPS -->
+<!-- TRAILER AND CLIPS -->
 <section id="clips">
   <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Gameplay clips</p>
-      <h2 style="margin-bottom:8px">Watch It Move</h2>
-      <p class="dim">22 clips straight from the game. Free to use in your videos and articles: <a href="press/#clips">download them all</a>.</p>
+    <div class="sec-head rise">
+      <div><p class="eyebrow">Trailer and gameplay clips</p><h2>Watch It Move</h2></div>
+      <p>The trailer and 22 clips straight from the game, free to use in your videos and articles: <a href="press/#clips">download them all</a>.</p>
     </div>
     <div class="reel">
-      <div class="reel-screen rise">
+      <figure class="reel-trailer rise" id="trailer">
+        <div class="scr"><video controls playsinline preload="none" poster="../../assets/amg/art/AMG_Main_Capsule_1232x706.png" src="../../assets/amg/trailer.mp4"></video></div>
+        <figcaption class="reel-nav"><p class="t"><small>Official trailer</small>The Long Road</p></figcaption>
+      </figure>
+      <div class="reel-screen rise d1">
         <div class="scr"><img alt="" decoding="async"></div>
         <div class="reel-nav">
           <p class="t"></p>
@@ -301,7 +252,7 @@
           <a class="dlc" href="#" download>Download this GIF</a>
         </div>
       </div>
-      <div class="gcard reel-list rise d1">
+      <div class="gcard reel-list rise">
         <div class="reel-filter" role="group" aria-label="Show clips">
           <button type="button" data-g="all" aria-pressed="true">All</button>
           <button type="button" data-g="battle" aria-pressed="false">Battle</button>
@@ -315,14 +266,12 @@
     </div>
   </div>
 </section>
-
 <!-- STILLS -->
 <section id="stills">
   <div class="wrap">
-    <div class="rise">
-      <p class="eyebrow">Screenshots</p>
-      <h2 style="margin-bottom:8px">Stills</h2>
-      <p class="dim">All eight lands, their bosses, the Skill Tree, the Loadout and the Ledger. Click any shot to see it full size.</p>
+    <div class="sec-head rise">
+      <div><p class="eyebrow">Screenshots</p><h2>Stills</h2></div>
+      <p>All eight lands, their bosses, the Skill Tree, the Loadout and the Ledger. Click any shot to see it full size.</p>
     </div>
     <div class="gallery four rise d1" id="shots">
       <a class="big" href="../../assets/amg/shots/08_starfall_light_valkyrie.png" data-lightbox="amg"><img src="../../assets/amg/shots/thumbs/08_starfall_light_valkyrie.jpg" alt="The Starfall: the Light Valkyrie" loading="lazy"></a>

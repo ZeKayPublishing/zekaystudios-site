@@ -667,16 +667,17 @@ var CLIPS = [
 (function(){
   var reel = $('.reel');
   if (!reel) return;
-  var img = $('.reel-screen img', reel), title = $('.reel-nav .t', reel), dl = $('.reel-nav a.dlc', reel), list = $('.reel-list ol', reel);
+  var img = $('.reel-screen img', reel), title = $('.reel-screen .reel-nav .t', reel), dl = $('.reel-screen .reel-nav a.dlc', reel), list = $('.reel-list ol', reel);
   var G = {map:'Map', battle:'Battle', spell:'Spells', boss:'Bosses', screen:'Screens'};
   list.innerHTML = CLIPS.map(function(c, i){
-    return '<li data-g="' + c[2] + '"><button type="button" data-i="' + i + '"><i>' + String(i + 1).padStart(2, '0') + '</i>' + c[1] + '</button></li>';
+    return '<li data-g="' + c[2] + '"><button type="button" data-i="' + i + '"><i>' + String(i + 1).padStart(2, '0') + '</i>' + '<span>' + c[1] + '</span></button></li>';
   }).join('');
   var items = $$('li', list), at = 0, ready = false;
   function show(i){
     at = (i + CLIPS.length) % CLIPS.length;
     var c = CLIPS[at], src = BASE + 'gifs/' + c[0] + '.gif';
     items.forEach(function(li, j){ $('button', li).setAttribute('aria-current', j === at ? 'true' : 'false'); });
+    var cur = items[at]; list.scrollLeft = cur.offsetLeft - list.clientWidth / 2 + cur.offsetWidth / 2;   // the strip keeps the clip in view
     title.innerHTML = '<small>' + String(at + 1).padStart(2, '0') + ' / ' + CLIPS.length + ' &middot; ' + G[c[2]] + '</small>' + c[1];
     dl.href = src; dl.setAttribute('download', c[0] + '.gif');
     img.alt = c[1];
