@@ -274,6 +274,64 @@ footer i{font-style:normal;opacity:.4;padding:0 8px}
 .kt-cue{animation:ktcue 1.8s var(--ease)}
 @keyframes ktcue{0%,100%{box-shadow:0 0 0 0 rgba(240,206,94,0)}25%,60%{box-shadow:0 0 0 5px rgba(240,206,94,.95),0 0 46px 6px rgba(240,206,94,.7)}}
 
+/* ---------- the key request window (assets/keyform.js) on every page but Apprentice Mage Gale's, which draws it in
+   the game's own frames (amg.css) ---------- */
+html.dlg-open{overflow:hidden}
+.keydlg{padding:0;border:0;background:none;max-width:min(860px,calc(100vw - 20px));width:100%;max-height:calc(100dvh - 20px);
+  overflow:visible;color:var(--text)}
+.keydlg::backdrop{background:rgba(3,10,22,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.keydlg[open]{animation:dlgin .45s var(--ease)}
+@keyframes dlgin{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.kd-site{position:relative;max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  padding:24px 28px 22px;border-radius:8px;border:2px solid var(--gold-2);
+  background:radial-gradient(120% 90% at 50% 0%,#123152,#081A31 62%,#050F1E);box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.kd-site .kd-x{position:absolute;right:8px;top:6px;z-index:2;width:40px;height:40px;border:0;background:none;color:var(--dim);
+  font-size:30px;line-height:1;cursor:pointer}
+.kd-site .kd-x:hover{color:#fff}
+.kd-site .kd-head{text-align:center;margin-bottom:16px}
+.kd-site .kd-head h2{font-size:clamp(28px,4vw,42px);margin:2px 0 6px}
+.kd-site .kd-head p{margin:0 auto;max-width:56ch;color:#C3D4E6}
+.kd-site .kd-head .eyebrow,.kd-site .kf-done .eyebrow{justify-content:center}
+.kd-site .kd-head .eyebrow::before{display:none}
+.kd-site .kd-head .eyebrow .kicon{width:18px;height:18px}
+.kd-site .kd-more{text-align:center;margin:14px auto 0;max-width:none;font-size:14px;color:var(--dim)}
+.kd-site .kd-more a{color:var(--gold)}
+.kd-site .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.kd-site .form-grid .full{grid-column:1/-1}
+.kd-site .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.kd-site .fld label,.kd-site .fld legend{font-weight:700;font-size:14.5px;color:#fff;padding:0}
+.kd-site .fld label i,.kd-site .fld legend i{font-style:normal;color:var(--gold)}
+.kd-site .fld input,.kd-site .fld select,.kd-site .fld textarea{font:16px/1.4 var(--body);color:#fff;padding:10px 12px;border-radius:5px;outline:none;min-width:0;
+  border:1px solid rgba(240,206,94,.32);background:rgba(4,14,28,.75);transition:border-color .2s,box-shadow .2s}
+.kd-site .fld select{appearance:none;padding-right:32px;
+  background:rgba(4,14,28,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23F0CE5E'/%3E%3C/svg%3E") right 12px center/12px 8px no-repeat}
+.kd-site .fld select option{background:#0B2038;color:#fff}
+.kd-site .fld input::placeholder,.kd-site .fld textarea::placeholder{color:rgba(143,169,194,.7)}
+.kd-site .fld input:focus,.kd-site .fld select:focus,.kd-site .fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,206,94,.18)}
+.kd-site .fld textarea{min-height:100px;resize:vertical}
+.kd-site .fld .hint{font-size:12.5px;color:var(--dim)}
+.kd-site .fld.bad input,.kd-site .fld.bad select{border-color:var(--red);box-shadow:0 0 0 3px rgba(212,67,60,.25)}
+.kd-site .fld.bad label,.kd-site .fld.bad legend{color:#FF8A84}
+.kd-site .fld.bad label[data-why]::after,.kd-site .fld.bad legend[data-why]::after{content:" (" attr(data-why) ")";font-weight:600;font-size:12.5px}
+.kd-site fieldset.fld{border:0;margin:0;padding:0}
+.kd-site .checks{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:4px}
+.kd-site .checks label{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:#D5E2F0;cursor:pointer}
+.kd-site .checks input{width:17px;height:17px;accent-color:var(--gold);padding:0}
+.kd-site .form-foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px;text-align:center}
+.kd-site .form-foot p{margin:0 auto;font-size:13.5px;color:var(--dim);max-width:60ch}
+.kd-site .kf .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kd-site .kf .send{display:inline-flex;align-items:center;gap:10px}
+.kd-site .kf .send[disabled]{opacity:.7;cursor:default;transform:none}
+.kd-site .kf-status{margin:8px 0 0;font-size:14px;color:var(--dim);min-height:1em;text-align:center}
+.kd-site .sending .kf{opacity:.85}
+.kd-site .kf-done{text-align:center;padding:8px 4px 2px}
+.kd-site .kf-done h3{font-size:clamp(26px,3.4vw,36px);margin:4px 0 8px;color:#fff;outline:none}
+.kd-site .kf-done p{margin:0 auto 10px;max-width:56ch;color:#D5E2F0;font-size:16px}
+.kd-site .kf-done .dim{color:var(--dim);font-size:15px}
+.kd-site .kf-done .btns{justify-content:center;margin-top:16px}
+.kd-site .kf-done pre{text-align:left;white-space:pre-wrap;font:13px/1.55 var(--mono);color:#D5E2F0;background:rgba(4,14,28,.7);
+  border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin:12px auto;max-width:640px;max-height:220px;overflow:auto}
+
 /* ---------- art and logos, one download each (both game pages) ---------- */
 .art-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin:28px 0 12px}
 .art-head .eyebrow{margin:0}
@@ -309,6 +367,8 @@ footer i{font-style:normal;opacity:.4;padding:0 8px}
   .lb{padding:50px 10px 64px}
   .lb .lb-p,.lb .lb-n{top:auto;bottom:4px;transform:none}
   .artrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .kd-site{padding:20px 16px 18px}
+  .kd-site .form-grid{grid-template-columns:1fr}
   .keytab{font-size:16px;padding:9px 14px calc(8px + env(safe-area-inset-bottom));right:10px}
 }
 @media (max-width:560px){

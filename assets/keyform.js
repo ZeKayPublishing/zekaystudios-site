@@ -11,6 +11,8 @@
      data-more        another page of media, data-more-label its button's words
      data-demo        the free demo on Steam
      data-tab         the section the small key tab at the bottom of the screen scrolls down to
+     data-games       instead of data-game, on a page for both games (the studio's home): JSON [{name, kit, demo}];
+                      the form then asks which game, and a link's data-key="Game name" chooses it already
    Loaded after site.js; on Apprentice Mage Gale's pages after amg.js too, whose party then cheers in the form. */
 (function(){
 'use strict';
@@ -29,15 +31,20 @@ function copy(text){
   return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text).catch(function(){ fallback(text); }) : (fallback(text), Promise.resolve());
 }
 
-var GAME = C.game || 'the game';
+/* a page for more than one game (the studio's home) lists them in data-games, as JSON [{name, kit, demo}]: the form then
+   asks which game, and a key link can name one in its data-key to choose it already */
+var GAMES = null;
+try { GAMES = !C.game && C.games ? JSON.parse(C.games) : null; } catch (e) { GAMES = null; }
+var BOTH = 'Both games';
+var GAME = C.game || (GAMES ? GAMES.map(function(g){ return g.name; }).join(' or ') : 'the game');
 var TO = 'zain@zekaystudios.com';
 var RELAY = 'https://formsubmit.co/ajax/' + TO;
-var DRAFT = 'key-draft-' + GAME.toLowerCase().replace(/[^a-z]+/g, '-');
+var DRAFT = 'key-draft-' + (GAMES ? 'studio' : GAME.toLowerCase().replace(/[^a-z]+/g, '-'));
 var mount = $('.keyform-mount'), onPage = !!mount;
 
 /* each game's own buttons: Apprentice Mage Gale's pixel buttons, or the site's gold ones */
 var B = A ? {main:'gbtn', alt:'gbtn purple', row:'gbtns', send:'gbtn lg glow-pulse send', panel:'kd pnl', eyebrow:'eyebrow ic'}
-          : {main:'btn', alt:'btn ghost', row:'btns', send:'btn send', panel:'kd', eyebrow:'eyebrow'};
+          : {main:'btn', alt:'btn ghost', row:'btns', send:'btn send', panel:'kd kd-site', eyebrow:'eyebrow'};
 var KEY_SVG = '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4"/>' +
   '<path d="M11.4 12H22M18.5 12v4.2M21.6 12v3.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 var ICON = A ? '<img src="' + A.BASE + 'ui/key.png" alt="">' : KEY_SVG;
@@ -61,6 +68,8 @@ function fld(p, n, label, req, input, hint, full){
 function formHTML(p){
   return '<form class="kf" novalidate>' +
     '<div class="form-grid">' +
+      (GAMES ? fld(p, 'game', 'Which game', true, '<select id="' + p + 'game" name="game" required><option value="">Choose one</option>' +
+        opts(GAMES.map(function(g){ return g.name; }).concat(GAMES.length > 1 ? [BOTH] : [])) + '</select>', '', true) : '') +
       fld(p, 'name', 'Your name', true, '<input id="' + p + 'name" name="name" autocomplete="name" required>') +
       fld(p, 'email', 'Email', true, '<input id="' + p + 'email" name="email" type="email" autocomplete="email" required>', 'Where the key should go.') +
       fld(p, 'outlet', 'Channel or outlet', true, '<input id="' + p + 'outlet" name="outlet" required>') +
@@ -86,17 +95,17 @@ function data(form){
   function all(n){ return $$('input[name="' + n + '"]:checked', form).map(function(c){ return c.value; }); }
   var link = v('link');
   if (link && !/^[a-z]+:\/\//i.test(link)) link = 'https://' + link;
-  return {name:v('name'), email:v('email'), outlet:v('outlet'), link:link, platform:v('platform'), audience:v('audience'), lang:v('lang'),
+  return {game:v('game') || GAME, name:v('name'), email:v('email'), outlet:v('outlet'), link:link, platform:v('platform'), audience:v('audience'), lang:v('lang'),
     plan:all('plan'), extra:all('extra'), note:v('note'), bot:form.elements.botcheck && form.elements.botcheck.checked};
 }
 function text(d){
-  return ['Steam key request: ' + GAME, '',
+  return ['Steam key request: ' + d.game, '',
     'Name: ' + d.name, 'Email: ' + d.email, 'Channel or outlet: ' + d.outlet, 'Link: ' + d.link, 'Platform: ' + d.platform,
     'Audience: ' + (d.audience || 'Not given'), 'Coverage language: ' + (d.lang || 'Not given'),
     'Planning: ' + (d.plan.join(', ') || 'Not sure yet'), 'Also wants: ' + (d.extra.join(', ') || 'None'), '',
     'Message:', d.note || '(none)'].join('\n');
 }
-function subject(d){ return 'Steam key request, ' + GAME + ': ' + d.outlet + ' (' + d.platform + ')'; }
+function subject(d){ return 'Steam key request, ' + d.game + ': ' + d.outlet + ' (' + d.platform + ')'; }
 
 function validate(form){
   var first = null;
@@ -158,7 +167,7 @@ function send(host, form){
     method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, signal:ctl ? ctl.signal : undefined,
     body:JSON.stringify({
       _subject:subject(d), _template:'table', _captcha:'false', _replyto:d.email,
-      Game:GAME, name:d.name, email:d.email, 'Channel or outlet':d.outlet, 'Link':d.link, 'Platform':d.platform, 'Audience':d.audience || 'Not given',
+      Game:d.game, name:d.name, email:d.email, 'Channel or outlet':d.outlet, 'Link':d.link, 'Platform':d.platform, 'Audience':d.audience || 'Not given',
       'Coverage language':d.lang || 'Not given', 'Planning':d.plan.join(', ') || 'Not sure yet', 'Also wants':d.extra.join(', ') || 'None',
       'Message':d.note || '(none)', 'Sent from':location.href.split('#')[0]
     })
@@ -178,15 +187,20 @@ function done(host, d, how, msg){
   if (how === 'sent'){
     sess(DRAFT, '');
     var zip = /\.zip(\?|$)/i.test(C.kit || '');
+    var links = GAMES
+      // the studio's home: each chosen game's press kit and demo
+      ? GAMES.filter(function(g){ return d.game === BOTH || g.name === d.game; }).map(function(g){
+          return (g.kit ? '<a class="' + B.main + ' sm" href="' + esc(g.kit) + '">' + esc(g.name) + ': press kit</a>' : '') +
+            (g.demo ? '<a class="' + B.alt + ' sm" href="' + esc(g.demo) + '">' + esc(g.name) + ': free demo</a>' : '');
+        }).join('')
+      : (C.kit ? '<a class="' + B.main + ' sm" href="' + esc(C.kit) + '"' + (zip ? ' download' : '') + '>The press kit' + (zip ? ' (ZIP)' : '') + '</a>' : '') +
+        (C.more ? '<a class="' + B.alt + ' sm" href="' + esc(C.more) + '">' + esc(C.moreLabel || 'Gameplay clips') + '</a>' : '') +
+        (C.demo ? '<a class="' + B.alt + ' sm" href="' + esc(C.demo) + '">Play the free demo</a>' : '');
     host.innerHTML = '<div class="kf-done">' + party(3, 'kf-party') +
       '<p class="eyebrow">Request sent</p><h3>Thank You, ' + esc(d.name.split(' ')[0]) + '!</h3>' +
       '<p>Your request is in the developer\'s inbox. The reply comes to <b>' + esc(d.email) + '</b>.</p>' +
       '<p class="dim">While you wait, everything is ready to use:</p>' +
-      '<div class="' + B.row + '">' +
-        (C.kit ? '<a class="' + B.main + ' sm" href="' + esc(C.kit) + '"' + (zip ? ' download' : '') + '>The press kit' + (zip ? ' (ZIP)' : '') + '</a>' : '') +
-        (C.more ? '<a class="' + B.alt + ' sm" href="' + esc(C.more) + '">' + esc(C.moreLabel || 'Gameplay clips') + '</a>' : '') +
-        (C.demo ? '<a class="' + B.alt + ' sm" href="' + esc(C.demo) + '">Play the free demo</a>' : '') +
-      '</div></div>';
+      '<div class="' + B.row + '">' + links + '</div></div>';
     cheer(host);
   } else {
     host.innerHTML = '<div class="kf-done mail">' + party(3, 'kf-party') +
@@ -213,7 +227,7 @@ if (mount){ mount.dataset.p = 'k-'; build(mount, 'k-'); }
 
 /* any other page: the form in a window, opened by every key link */
 var dlg = null;
-function open(){
+function open(game){
   if (!dlg){
     dlg = document.createElement('dialog');
     dlg.className = 'keydlg';
@@ -238,6 +252,9 @@ function open(){
     });
     dlg.addEventListener('close', function(){ document.documentElement.classList.remove('dlg-open'); });
   }
+  // a link that names its game chooses it already
+  var pick = $('select[name="game"]', dlg);
+  if (pick && game && [].some.call(pick.options, function(o){ return o.value === game; })){ pick.value = game; keep(pick.form); }
   document.documentElement.classList.add('dlg-open');
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   var first = $('input:not([type=checkbox])', dlg); if (first && fine) first.focus();
@@ -246,7 +263,7 @@ if (!onPage){
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[data-key], a[href="press/#key"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); open();
+    e.preventDefault(); open(a.getAttribute('data-key'));
   });
   if (location.hash === '#key') setTimeout(open, 400);
 }
