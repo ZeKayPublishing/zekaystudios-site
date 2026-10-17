@@ -170,9 +170,10 @@ if (!reduce && fine){
   });
 }
 
-/* ---------------- lightbox: <a data-lightbox="group" href="full.png"><img></a> ---------------- */
+/* ---------------- lightbox: <a data-lightbox="group" href="full.png"><img></a>
+   the arrows page through the links of the group that was clicked ---------------- */
 (function(){
-  var links = [].slice.call(document.querySelectorAll('a[data-lightbox]'));
+  var links = [].slice.call(document.querySelectorAll('a[data-lightbox]')), group = links;
   if (!links.length) return;
   var box = document.createElement('div');
   box.className = 'lb'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
@@ -184,15 +185,20 @@ if (!reduce && fine){
   document.body.appendChild(box);
   var img = box.querySelector('img'), cnt = box.querySelector('.lb-c'), dl = box.querySelector('.lb-d'), at = 0;
   function show(k){
-    at = (k + links.length) % links.length;
-    var a = links[at];
+    at = (k + group.length) % group.length;
+    var a = group[at];
     img.src = a.href; img.alt = (a.querySelector('img') || {}).alt || '';
-    dl.href = a.href; cnt.textContent = (at + 1) + ' / ' + links.length;
+    dl.href = a.href; cnt.textContent = (at + 1) + ' / ' + group.length;
   }
   function open(k){ show(k); box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; box.querySelector('.lb-x').focus(); }
-  function close(){ box.classList.remove('on'); document.documentElement.style.overflow = ''; links[at].focus(); }
-  links.forEach(function(a, k){
-    a.addEventListener('click', function(e){ e.preventDefault(); open(k); });
+  function close(){ box.classList.remove('on'); document.documentElement.style.overflow = ''; group[at].focus(); }
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var name = a.getAttribute('data-lightbox');
+      group = links.filter(function(l){ return l.getAttribute('data-lightbox') === name; });
+      open(group.indexOf(a));
+    });
   });
   box.addEventListener('click', function(e){ if (e.target === box || e.target.classList.contains('lb-x')) close(); });
   box.querySelector('.lb-p').addEventListener('click', function(){ show(at - 1); });
