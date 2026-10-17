@@ -536,11 +536,11 @@ fieldset.fld{border:0;margin:0;padding:0}
 .checks{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:4px}
 .checks label{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:600;font-size:15px;color:#E6DDF5;cursor:pointer}
 .checks input{width:18px;height:18px;accent-color:var(--gold);border:0;padding:0;filter:none}
-.form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px}
-.form-foot p{margin:0;font-size:14px;color:var(--dim);max-width:52ch}
+.form-foot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-top:22px;text-align:center}
+.form-foot p{margin:0 auto;font-size:14px;color:var(--dim);max-width:60ch}
 /* the key request (keyform.js): its trap for bots, its sending, sent and not-sent states, and its window on the game page */
 .kf .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.kf-status{margin:8px 0 0;font-size:14px;color:var(--dim);min-height:1em}
+.kf-status{margin:8px 0 0;font-size:14px;color:var(--dim);min-height:1em;text-align:center}
 .kf .send .spr{display:inline-block;margin:-6px 2px -6px 0}
 .gbtn img[src$="ui/key.png"],.eyebrow img[src$="ui/key.png"]{width:36px;height:16px;image-rendering:pixelated}
 .sending .kf{opacity:.85}
@@ -568,7 +568,7 @@ html.dlg-open{overflow:hidden}
 .kd-head h2{font-size:clamp(28px,4vw,42px);margin:4px 0 6px}
 .kd-head p{margin:0 auto;max-width:52ch;color:#EDE4FA}
 .kd-head .eyebrow{justify-content:center}
-.kd-more{text-align:center;margin:14px 0 0;font-size:14px;color:var(--dim)}
+.kd-more{text-align:center;margin:14px auto 0;max-width:none;font-size:14px;color:var(--dim)}
 .kd-more a{color:var(--gold)}
 .policy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 .policy .gcard{padding:12px 14px}
