@@ -13,15 +13,27 @@ function store(k, v){ try { if (v === undefined) return localStorage.getItem(k);
 function sess(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
 /* ================================================================ sprites
-   Strips in assets/amg/sprites, trimmed so every animation of a unit lines up (w x h a frame). */
+   Strips in assets/amg/sprites, trimmed so every animation of a unit lines up (w x h a frame). b is the idle body's box
+   in the frame (left, top, right, bottom: its feet stand on b[3]), c the frame a heavy attack lands on. Foes are
+   mirrored to face left, toward the party. */
 var META = {
-  'gale':{w:21,h:23,a:{idle:6,walk:8,cast:6}}, 'priest':{w:18,h:22,a:{idle:6,walk:8,heal:6}},
-  'knight':{w:26,h:19,a:{idle:6,walk:8,block:4}}, 'slime':{w:49,h:17,a:{idle:6,walk:6,attack:6}},
-  'orc':{w:22,h:16,a:{idle:6}}, 'orc-warlord':{w:52,h:46,a:{idle:6,heavy:9}}, 'venom-wyrm':{w:70,h:73,a:{idle:6}},
+  'gale':{w:22,h:23,b:[1,2,18,22],a:{idle:6,walk:8,cast:6,hurt:4}}, 'priest':{w:19,h:22,b:[1,0,17,21],a:{idle:6,walk:8,heal:6,hurt:4}},
+  'knight':{w:28,h:20,b:[2,1,28,20],a:{idle:6,walk:8,block:4,hurt:4}}, 'slime':{w:49,h:17,b:[1,0,26,17],a:{idle:6,walk:6,attack:6,hurt:4}},
+  // two foes of each land, as the game's encounters field them
+  'orc':{w:38,h:33,b:[8,8,30,24],c:3,a:{idle:6,heavy:6,hurt:4,death:4}}, 'werewolf':{w:55,h:37,b:[18,12,45,29],c:6,a:{idle:6,heavy:13,hurt:4,death:4}},
+  'orc-rider':{w:85,h:41,b:[25,11,57,40],c:5,a:{idle:6,heavy:11,hurt:4,death:4}}, 'werebear':{w:39,h:29,b:[19,3,38,21],c:6,a:{idle:6,heavy:13,hurt:4,death:4}},
+  'skeleton':{w:40,h:19,b:[10,0,36,16],c:3,a:{idle:6,heavy:7,hurt:4,death:4}}, 'bone-archer':{w:36,h:22,b:[14,0,35,22],c:5,a:{idle:6,heavy:9,hurt:4,death:4}},
+  'ice-lancer':{w:57,h:38,b:[22,0,57,38],c:4,a:{idle:6,heavy:9,hurt:4,death:4}}, 'ice-templar':{w:39,h:31,b:[7,7,34,25],c:5,a:{idle:6,heavy:11,hurt:4,death:4}},
+  'hellbat':{w:70,h:31,b:[28,0,54,23],c:3,a:{idle:6,heavy:7,hurt:4,death:4}}, 'gazer':{w:59,h:22,b:[42,5,57,19],c:3,a:{idle:6,heavy:6,hurt:4,death:4}},
+  'lava-slime':{w:61,h:23,b:[36,6,60,21],c:4,a:{idle:6,heavy:9,hurt:4,death:4}}, 'hellhound':{w:69,h:23,b:[35,0,64,16],c:4,a:{idle:6,heavy:8,hurt:4,death:4}},
+  'dark-knight':{w:53,h:35,b:[31,3,47,34],c:8,a:{idle:6,heavy:16,hurt:4,death:4}}, 'warlock':{w:56,h:63,b:[34,28,55,53],c:6,a:{idle:6,heavy:14,hurt:4,death:11}},
+  'ghostfire':{w:67,h:36,b:[41,5,54,32],c:3,a:{idle:6,heavy:7,hurt:4,death:6}}, 'reaper':{w:79,h:48,b:[28,7,62,34],c:8,a:{idle:6,heavy:16,hurt:4,death:4}},
+  // the bosses
+  'orc-warlord':{w:52,h:46,a:{idle:6,heavy:9}}, 'venom-wyrm':{w:70,h:73,a:{idle:6}},
   'frost-guardian':{w:171,h:116,a:{idle:6,heavy:16}}, 'fallen-knight':{w:68,h:59,a:{idle:6,heavy:13}},
   'demon-slime':{w:92,h:107,a:{idle:6}}, 'hulkz':{w:68,h:70,a:{idle:12}}, 'light-valkyrie':{w:56,h:54,a:{idle:12}}
 };
-var sprites = [];
+var sprites = [], sio = null;
 function Sprite(el){
   this.el = el; this.u = el.dataset.u; this.m = META[this.u];
   this.vis = true; this.t = 0; this.frame = 0;
@@ -29,7 +41,13 @@ function Sprite(el){
   this.k = this.readK();
   this.play(el.dataset.a || 'idle');
   sprites.push(this);
+  if (sio) sio.observe(el);
 }
+Sprite.prototype.dispose = function(){
+  var i = sprites.indexOf(this); if (i >= 0) sprites.splice(i, 1);
+  if (sio) sio.unobserve(this.el);
+  this.el._spr = null;
+};
 Sprite.prototype.readK = function(){
   var k = parseFloat(this.el.dataset.k || getComputedStyle(this.el).getPropertyValue('--k'));
   return k > 0 ? k : 4;
@@ -49,7 +67,7 @@ Sprite.prototype.size = function(){
 Sprite.prototype.draw = function(){ this.el.style.backgroundPosition = (-this.frame * this.m.w * this.k) + 'px 0'; };
 Sprite.prototype.at = function(f){ this.frame = clamp(f, 0, this.n - 1); this.draw(); };
 Sprite.prototype.step = function(dt){
-  if (this.hold != null && this.frame >= this.hold) return;
+  if (this.paused || (this.hold != null && this.frame >= this.hold)) return;
   this.t += dt;
   var span = 1 / this.fps;
   while (this.t >= span){
@@ -60,12 +78,16 @@ Sprite.prototype.step = function(dt){
   }
   this.draw();
 };
-function spriteIn(root){ $$('.spr[data-u]', root).forEach(function(el){ if (!el._spr && META[el.dataset.u]) new Sprite(el); }); }
-spriteIn(document);
-var sio = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+sio = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
   es.forEach(function(e){ if (e.target._spr) e.target._spr.vis = e.isIntersecting; });
 }, {rootMargin:'120px'}) : null;
-sprites.forEach(function(s){ if (sio) sio.observe(s.el); });
+function spriteIn(root){
+  var made = [];
+  $$('.spr[data-u]', root).forEach(function(el){ if (!el._spr && META[el.dataset.u]) made.push(new Sprite(el)); });
+  if (root && root.classList && root.classList.contains('spr') && !root._spr && META[root.dataset.u]) made.push(new Sprite(root));
+  return made;
+}
+spriteIn(document);
 var last = performance.now();
 (function tick(now){
   var dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -81,18 +103,27 @@ function act(s, anim, o){
   s.play(anim, {loop:false, fps:o.fps || 12, done:function(){ s.play('idle'); if (o.done) o.done(); }});
 }
 
-/* an effect strip (assets/amg/fx) played once at a point, then removed */
-var FX = {'fire-hit':{w:32,n:8}, 'shatter-hit':{w:40,n:5}, 'freeze':{w:64,n:40}};
-function fxAt(layer, name, x, y, k, fps){
-  var f = FX[name], el = document.createElement('i'), frame = 0;
-  el.className = 'fxs';
-  el.style.cssText = 'left:' + (x - f.w * k / 2) + 'px;top:' + (y - f.w * k / 2) + 'px;width:' + (f.w * k) + 'px;height:' + (f.w * k) + 'px;' +
-    'background-image:url("' + BASE + 'fx/' + name + '.png");background-size:' + (f.w * f.n * k) + 'px ' + (f.w * k) + 'px';
+/* an effect strip (assets/amg/fx) played at a point: once and removed, or looped until stop() (o.loop).
+   The game's own: Gale's bolts, its hits, and the status effects it shows on a unit. */
+var FX = {'fire-hit':{w:32,h:32,n:8}, 'shatter-hit':{w:40,h:40,n:5}, 'freeze':{w:64,h:64,n:40},
+  'gale-fire':{w:27,h:22,n:7}, 'gale-frost':{w:61,h:73,n:10}, 'status-burn':{w:64,h:64,n:7}, 'status-chill':{w:64,h:64,n:6},
+  'status-heal':{w:64,h:64,n:6}, 'status-shield':{w:64,h:64,n:3}, 'status-quick':{w:64,h:64,n:11}};
+function fxAt(layer, name, x, y, k, fps, o){
+  o = o || {};
+  var f = FX[name], el = document.createElement('i'), frame = 0, W = f.w * k, H = f.h * k;
+  el.className = 'fxs' + (o.cls ? ' ' + o.cls : '');
+  el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = 'left:' + (x - W / 2) + 'px;top:' + (o.bottom ? y - H : y - H / 2) + 'px;width:' + W + 'px;height:' + H + 'px;' +
+    'background-image:url("' + BASE + 'fx/' + name + '.png");background-size:' + (W * f.n) + 'px ' + H + 'px';
   layer.appendChild(el);
   var iv = setInterval(function(){
-    if (++frame >= f.n){ clearInterval(iv); el.remove(); return; }
-    el.style.backgroundPosition = (-frame * f.w * k) + 'px 0';
+    if (++frame >= f.n){
+      if (!o.loop){ clearInterval(iv); el.remove(); if (o.done) o.done(); return; }
+      frame = 0;
+    }
+    el.style.backgroundPosition = (-frame * W) + 'px 0';
   }, 1000 / (fps || 18));
+  el.stop = function(){ clearInterval(iv); el.remove(); };
   return el;
 }
 function pop(layer, x, y, text, color, big, dx){
@@ -106,6 +137,15 @@ function pop(layer, x, y, text, color, big, dx){
 function centerOf(el, root){
   var a = el.getBoundingClientRect(), b = root.getBoundingClientRect();
   return {x:a.left - b.left + a.width / 2, y:a.top - b.top + a.height / 2, top:a.top - b.top, w:a.width, h:a.height};
+}
+/* A sprite's body (its idle frames' box, not the whole strip's), relative to root, or to the page without one. */
+function bodyOf(el, root){
+  var s = el._spr, m = s ? s.m : META[el.dataset.u], k = s ? s.k : 1, r = el.getBoundingClientRect();
+  var o = root ? root.getBoundingClientRect() : {left:-scrollX, top:-scrollY};
+  var b = (m && m.b) || [0, 0, m ? m.w : r.width / k, m ? m.h : r.height / k];
+  var fx = r.width / ((m ? m.w : 1) * k) || 1; // a transform may draw it larger or smaller
+  var l = r.left - o.left + b[0] * k * fx, t = r.top - o.top + b[1] * k * fx, w = (b[2] - b[0]) * k * fx, h = (b[3] - b[1]) * k * fx;
+  return {x:l + w / 2, y:t + h / 2, left:l, top:t, w:w, h:h, bottom:t + h};
 }
 
 /* ================================================================ lazy GIFs: <img data-gif="file.gif"> */
@@ -141,21 +181,25 @@ $$('img[data-gif]').forEach(function(img){ if (gio) gio.observe(img); else loadG
   var foe = $('.foe', arena), hp = $('.foe .hp i', arena), life = 100, flip = 0, busy = {};
   function spr(who){ return $('.spr', F[who])._spr; }
   function nudge(who){ F[who].classList.add('on'); setTimeout(function(){ F[who].classList.remove('on'); }, 900); }
+  var foeSpr = $('.spr', foe)._spr, down = false;
   function hurtFoe(dmg, frost, crit){
-    var c = centerOf($('.spr', foe), arena);
+    if (down) return;
+    var c = bodyOf(foeSpr.el, arena);
     fxAt(layer, frost ? 'shatter-hit' : 'fire-hit', c.x, c.y, 3, 20);
     pop(layer, c.x, c.top - 6, (crit ? dmg + '<small>!</small>' : dmg), frost ? 'var(--frost)' : 'var(--fire-2)', crit, rnd(8, 22));
     foe.classList.remove('hit'); void foe.offsetWidth; foe.classList.add('hit');
     life -= dmg;
     if (life <= 0){
-      hp.style.width = '0%';
+      down = true; hp.style.width = '0%';
       pop(layer, c.x, c.top - 40, 'DEFEATED', 'var(--gold)', false, 0);
-      setTimeout(function(){ life = 100; hp.style.width = '100%'; }, 900);
-    } else hp.style.width = life + '%';
+      foeSpr.play('death', {loop:false, fps:9});
+      setTimeout(function(){ foe.classList.add('gone'); }, 700);
+      setTimeout(function(){ life = 100; hp.style.width = '100%'; foeSpr.play('idle'); foe.classList.remove('gone'); down = false; }, 1500);
+    } else { hp.style.width = life + '%'; act(foeSpr, 'hurt', {fps:12}); }
   }
   var DO = {
     gale:function(){
-      var s = spr('gale'), from = centerOf($('.spr', F.gale), arena), to = centerOf($('.spr', foe), arena);
+      var s = spr('gale'), from = bodyOf($('.spr', F.gale), arena), to = bodyOf(foeSpr.el, arena);
       var frost = (flip++ % 3) === 2, crit = Math.random() < .22, dmg = Math.round(rnd(14, 26) * (crit ? 1.9 : 1));
       act(s, 'cast', {fps:12});
       setTimeout(function(){
@@ -539,22 +583,7 @@ var CLIPS = [
   })(0);
 })();
 
-/* ================================================================ the floating key ticket */
-(function(){
-  var t = $('.ticket');
-  if (!t) return;
-  if (sess('amg-ticket-x')){ t.remove(); return; }
-  var stop = $('#press');
-  function check(){
-    var past = scrollY > innerHeight * .8, r = stop ? stop.getBoundingClientRect() : null;
-    var near = r && r.top < innerHeight && r.bottom > 0;
-    t.classList.toggle('on', past && !near);
-  }
-  addEventListener('scroll', check, {passive:true}); check();
-  $('.x', t).addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); sess('amg-ticket-x', '1'); t.remove(); });
-})();
-
-/* ================================================================ press page: copy buttons, clip previews, the key request */
+/* ================================================================ press page: copy buttons, clip previews */
 $$('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var src = $(b.dataset.copy), text = src ? (src.value != null && src.tagName === 'TEXTAREA' ? src.value : src.innerText.trim()) : '';
@@ -583,34 +612,10 @@ $$('.clip .pv').forEach(function(pv){
   pv.addEventListener('click', play);
   pv.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
 });
-(function(){
-  var form = $('#keyform');
-  if (!form) return;
-  var TO = 'zain@zekaystudios.com', out = $('.sent'), pre = $('.sent pre');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var bad = false;
-    $$('[required]', form).forEach(function(f){
-      var ok = f.value.trim() !== '' && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
-      f.closest('.fld').classList.toggle('bad', !ok);
-      if (!ok && !bad){ bad = true; f.focus(); }
-    });
-    if (bad) return;
-    function v(n){ var f = form.elements[n]; return f ? f.value.trim() : ''; }
-    var plans = $$('input[name="plan"]:checked', form).map(function(c){ return c.value; }).join(', ') || 'Not sure yet';
-    var extras = $$('input[name="extra"]:checked', form).map(function(c){ return c.value; }).join(', ') || 'None';
-    var body = [
-      'Steam key request: Apprentice Mage Gale', '',
-      'Name: ' + v('name'), 'Email: ' + v('email'), 'Channel or outlet: ' + v('outlet'), 'Link: ' + v('link'),
-      'Platform: ' + v('platform'), 'Audience: ' + (v('audience') || 'Not given'), 'Coverage language: ' + (v('lang') || 'Not given'),
-      'Planning: ' + plans, 'Also wants: ' + extras, '', 'Message:', v('note') || '(none)', '', 'Sent from zekaystudios.com'
-    ].join('\n');
-    pre.textContent = 'To: ' + TO + '\n\n' + body;
-    out.classList.add('on');
-    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Steam key request: ' + v('outlet') + ' (' + v('platform') + ')') + '&body=' + encodeURIComponent(body);
-    out.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'center'});
-  });
-  $$('input,select,textarea', form).forEach(function(f){ f.addEventListener('input', function(){ var fl = f.closest('.fld'); if (fl) fl.classList.remove('bad'); }); });
-})();
+/* ================================================================ shared with living.js and keyform.js */
+window.AMG = {META:META, FX:FX, Sprite:Sprite, spriteIn:spriteIn, act:act, fxAt:fxAt, pop:pop, centerOf:centerOf, bodyOf:bodyOf,
+  BASE:BASE, reduce:reduce, fine:fine, store:store, sess:sess, clamp:clamp, rnd:rnd, $:$, $$:$$, copy:function(text){
+    return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text).catch(function(){ fallback(text); }) : (fallback(text), Promise.resolve());
+  }};
 
 })();

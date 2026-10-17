@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Pixelify+Sans:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/site.css">
 <link rel="stylesheet" href="../../../assets/amg/amg.css">
+<link rel="stylesheet" href="../../../assets/amg/living.css">
 </head>
 <body class="amg" data-motes="stars">
 
@@ -96,51 +97,9 @@
     <div class="pnl rise">
       <p class="eyebrow ic"><img src="../../../assets/amg/ui/gem.png" alt="">Steam keys</p>
       <h2>Request a Steam Key</h2>
-      <p class="lead" style="max-width:66ch">For streamers, YouTubers, writers and press. Tell us a little about where your coverage goes. The form writes the email for you, so all you do is press send.</p>
-      <form id="keyform" novalidate>
-        <div class="form-grid">
-          <div class="fld"><label for="f-name">Your name <i>*</i></label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="fld"><label for="f-email">Email <i>*</i></label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="hint">Where the key should go.</span></div>
-          <div class="fld"><label for="f-outlet">Channel or outlet <i>*</i></label><input id="f-outlet" name="outlet" required></div>
-          <div class="fld"><label for="f-link">Link to it <i>*</i></label><input id="f-link" name="link" type="url" inputmode="url" placeholder="https://" required></div>
-          <div class="fld"><label for="f-platform">Where you publish <i>*</i></label>
-            <select id="f-platform" name="platform" required>
-              <option value="">Choose one</option>
-              <option>YouTube</option><option>Twitch</option><option>TikTok</option><option>Kick</option><option>Instagram</option>
-              <option>Website or magazine</option><option>Podcast</option><option>Other</option>
-            </select></div>
-          <div class="fld"><label for="f-audience">Audience</label>
-            <select id="f-audience" name="audience">
-              <option value="">Prefer not to say</option>
-              <option>Under 1,000</option><option>1,000 to 10,000</option><option>10,000 to 100,000</option><option>100,000 to 1 million</option><option>Over 1 million</option>
-            </select></div>
-          <div class="fld"><label for="f-lang">Language of your coverage</label><input id="f-lang" name="lang" placeholder="English"></div>
-          <fieldset class="fld"><legend>What are you planning?</legend>
-            <div class="checks">
-              <label><input type="checkbox" name="plan" value="Let's Play">Let's Play</label>
-              <label><input type="checkbox" name="plan" value="Stream">Stream</label>
-              <label><input type="checkbox" name="plan" value="Review">Review</label>
-              <label><input type="checkbox" name="plan" value="Short videos">Short videos</label>
-              <label><input type="checkbox" name="plan" value="Article">Article</label>
-            </div></fieldset>
-          <fieldset class="fld full"><legend>Would you also like</legend>
-            <div class="checks">
-              <label><input type="checkbox" name="extra" value="Raw 1080p gameplay footage">Raw 1080p gameplay footage</label>
-              <label><input type="checkbox" name="extra" value="An interview with the developer">An interview with the developer</label>
-              <label><input type="checkbox" name="extra" value="A key for a giveaway">A key for a giveaway</label>
-            </div></fieldset>
-          <div class="fld full"><label for="f-note">Anything else</label><textarea id="f-note" name="note" placeholder="A link to a video you're proud of, a date you'd like to cover it by, or anything we should know."></textarea></div>
-        </div>
-        <div class="form-foot">
-          <p>Your details only go into the email your own mail app opens. Nothing is stored on this site.</p>
-          <button class="gbtn lg glow-pulse" type="submit">Write my request</button>
-        </div>
-      </form>
-      <div class="sent gcard" role="status">
-        <h3>Almost done</h3>
-        <p>Your email app should have opened with your request written out. Send it, and you're set. If nothing opened, copy the request below and email it to <a href="mailto:zain@zekaystudios.com">zain@zekaystudios.com</a>.</p>
-        <pre></pre>
-        <div class="gbtns"><button class="gbtn sm purple" type="button" data-copy=".sent pre">Copy the request</button></div>
+      <p class="lead" style="max-width:66ch">For streamers, YouTubers, writers and press. Tell us a little about where your coverage goes, press Send, and your request goes straight to the developer.</p>
+      <div class="keyform-mount">
+        <noscript><p>Email your request to <a href="mailto:zain@zekaystudios.com?subject=Steam%20key%20request">zain@zekaystudios.com</a>: your name, your channel or outlet with a link, and where you publish.</p></noscript>
       </div>
       <div class="policy">
         <div class="gcard"><b>Stream and monetize</b><span>You're welcome to stream Apprentice Mage Gale and to monetize your videos of it.</span></div>
@@ -384,5 +343,7 @@
 
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/amg/amg.js"></script>
+<script src="../../../assets/amg/living.js"></script>
+<script src="../../../assets/amg/keyform.js"></script>
 </body>
 </html>
