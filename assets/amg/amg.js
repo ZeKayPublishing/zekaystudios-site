@@ -374,14 +374,14 @@ var SPELLS = [
   ['ember-volley','Ember Volley','fire','Damage','Spreads the target\'s Burn to every other enemy.'],
   ['searing-brand','Searing Brand','fire','Payoff','Brands an enemy: the next heavy attack it lands sets it ablaze.'],
   ['flame-vortex','Flame Vortex','fire','Payoff','Gathers every enemy\'s Burn onto one target.'],
-  ['meteor','Meteor','fire','Grand spell','Crushes the target and sets every enemy burning. Never free, never instant.'],
-  ['deep-freeze','Deep Freeze','frost','Control','Freezes one enemy for 3 seconds and stops a heavy attack mid wind-up.'],
+  ['meteor','Solar Furnace','fire','Grand spell','Crushes the target and sets every enemy burning. Never free, never instant.'],
+  ['deep-freeze','Glacial Lock','frost','Control','Freezes one enemy for 3 seconds and stops a heavy attack mid wind-up.'],
   ['shatter','Shatter','frost','Payoff','Breaks Chill and Freeze for damage, and gives Gale Mana back.'],
   ['frost-shard','Frost Shard','frost','Damage','A quick, cheap hit that Chills the target.'],
   ['blizzard','Blizzard','frost','Control','Chills every enemy, again and again, but never freezes them.'],
   ['ice-lance','Ice Lance','frost','Payoff','Three times the damage on a frozen enemy, then the Freeze ends.'],
   ['frozen-orb','Frozen Orb','frost','Control','An orb hovers over an enemy, chilling it and its neighbours for 6 seconds.'],
-  ['absolute-zero','Absolute Zero','frost','Grand spell','Once a battle: freezes every enemy but a boss, cancelling their wind-ups.'],
+  ['absolute-zero','Zero Hour','frost','Grand spell','Once a battle: freezes every enemy but a boss, cancelling their wind-ups.'],
   ['thermal-shock','Thermal Shock','both','Payoff','Ends a frozen enemy\'s Freeze and sets off its Burn for a huge hit.'],
   ['frostfire-bolt','Frostfire Bolt','both','Damage','Burn and Chill in one bolt, always the element Gale is not attuned to.']
 ];
@@ -540,7 +540,7 @@ var SPELLS = [
   var on = false, stopT = 0, walking = false;
   /* Each land: the game's battle background for it, its boss on the ground line, a small Gale for when there is no road
      (narrow screens), and the blow the boss winds up. As the party walks the road below, each boss it reaches winds up
-     its greatest blow and Gale stops it with Deep Freeze, then Shatters the ice; in the Meadow she burns an orc. */
+     its greatest blow and Gale stops it with Glacial Lock, then Shatters the ice; in the Meadow she burns an orc. */
   var lands = $$('.land', j).map(function(card){
     var inn = $('.land-in', card), sc = new Scene(inn, card.dataset.bg, {min:3, per:130});
     scenes.push(sc);
@@ -629,7 +629,7 @@ var SPELLS = [
       });
       return;
     }
-    // a boss: the wind-up, Deep Freeze, and Shatter
+    // a boss: the wind-up, Glacial Lock, and Shatter
     var c = document.createElement('div'); c.className = 'lcall'; c.innerHTML = '<b>' + L.call + '</b><span><i></i></span>';
     var b0 = here(); c.style.left = b0.x + 'px'; c.style.top = Math.max(150, b0.top - 46) + 'px';
     L.card.appendChild(c);
@@ -682,10 +682,10 @@ var SPELLS = [
 /* ================================================================ the clip projector */
 var CLIPS = [
   ['07_eight_lands','A fight in each of the eight lands','battle'], ['13_damage_numbers','Hits landing in four lands','battle'],
-  ['14_spell_montage','Six spells: Burn, Absolute Zero, Combust, Ember Volley, Deep Freeze, Shatter','spell'],
+  ['14_spell_montage','Six spells: Burn, Zero Hour, Combust, Ember Volley, Glacial Lock, Shatter','spell'],
   ['15_stop_the_blow','Four bosses\' greatest blows, each frozen','boss'], ['17_bosses','Six bosses\' biggest moves','boss'],
   ['16_boss_falls','Five bosses fall','boss'], ['18_the_party','Slime, Knight, Priest and Gale at work','battle'],
-  ['01_fire_spells','Fireball, then Combust','spell'], ['02_frost_spells','Deep Freeze, then Shatter','spell'],
+  ['01_fire_spells','Fireball, then Combust','spell'], ['02_frost_spells','Glacial Lock, then Shatter','spell'],
   ['03_freeze_the_blow','The Orc Warlord\'s Cleave, frozen','boss'], ['04_shatter_the_guardian','The Frost Guardian, frozen and shattered','boss'],
   ['10_light_valkyrie_falls','The Light Valkyrie falls','boss'], ['06_the_party','The Knight shields, the Slime buffs, the Priest heals','battle'],
   ['20_skill_tree_montage','The Skill Tree','screen'], ['05_skill_tree_subclass','Subclasses revealed','screen'],
