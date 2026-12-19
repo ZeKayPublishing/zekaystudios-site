@@ -1,29 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Made by tools/feature.py from games/luck-of-the-drop/index.html. Change that page, not this one. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZeKay Studios</title>
-<meta name="description" content="ZeKay Studios makes For Our King and Apprentice Mage Gale, both coming to Steam.">
-<meta property="og:title" content="ZeKay Studios">
-<meta property="og:description" content="For Our King and Apprentice Mage Gale, coming to Steam.">
-<meta property="og:image" content="https://zekaystudios.com/assets/Store_Main_Capsule.png">
+<title>ZeKay Studios | Luck of the Drop</title>
+<meta name="description" content="Drop a ball into an old fairground machine and see who climbs out. A plinko hero roguelite, coming to Steam.">
+<meta property="og:title" content="Luck of the Drop">
+<meta property="og:description" content="Drop a ball into an old fairground machine and see who climbs out. A plinko hero roguelite, coming to Steam.">
+<meta property="og:image" content="https://zekaystudios.com/assets/lotd/art/LotD_Main_Capsule_1232x706.png">
 <meta property="og:url" content="https://zekaystudios.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#08192E">
-<link rel="icon" href="assets/Shortcut.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120D22">
+<link rel="canonical" href="https://zekaystudios.com/games/luck-of-the-drop/">
+<link rel="icon" href="./assets/lotd/art/LotD_Icon_512x512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7de69b1f">
-<link rel="stylesheet" href="assets/home/home.css?v=05c636c4">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site.css?v=7de69b1f">
+<link rel="stylesheet" href="./assets/lotd/lotd.css?v=4cfccc56">
 </head>
-<body class="home">
+<body class="home lotd">
 
-<div id="veil"></div>
-<canvas id="sky"></canvas>
-<canvas id="motes"></canvas>
-<div id="grain"></div>
 <div id="bar"></div>
 
 <nav class="nav" aria-label="Main">
@@ -32,104 +31,168 @@
     <details class="menu">
       <summary>Games</summary>
       <div class="menu-list">
-        <a href="./games/for-our-king/"><img src="./assets/thumbs/fok.jpg" alt=""><span>For Our King<small>Out November 27</small></span></a>
-        <a href="./games/apprentice-mage-gale/"><img src="./assets/thumbs/amg.jpg" alt=""><span>Apprentice Mage Gale<small>Coming December 4</small></span></a>
+        <a href="./games/luck-of-the-drop/" aria-current="page"><img src="./assets/thumbs/lotd.jpg" alt=""><span>Luck of the Drop<small>Coming soon</small></span></a>
+        <a href="./games/apprentice-mage-gale/"><img src="./assets/thumbs/amg.jpg" alt=""><span>Apprentice Mage Gale<small>Out now</small></span></a>
+        <a href="./games/for-our-king/"><img src="./assets/thumbs/fok.jpg" alt=""><span>For Our King<small>Out now</small></span></a>
       </div>
     </details>
-    <a href="#creators">Press</a>
+    <a href="#press">Press Kit</a>
     <a class="wide-only" href="mailto:zain@zekaystudios.com">Contact</a>
   </div>
 </nav>
 
-<!-- 1. THE TWO WORLDS: one game each, in its own look -->
-<header class="worlds" aria-label="Our games">
-  <p class="choose">Two games <i>&middot;</i> choose yours</p>
-
-  <div class="world fok">
-    <div class="w-art" aria-hidden="true"><i></i></div>
-    <img class="w-play" alt="" data-src="assets/fok/gifs/14_defend_the_keep.gif">
-    <div class="w-fx" aria-hidden="true"></div>
-    <div class="w-shade" aria-hidden="true"></div>
-    <a class="w-link" href="games/for-our-king/" aria-label="For Our King" tabindex="-1"></a>
-    <div class="w-in">
-      <div class="w-top"><img class="w-logo" src="assets/Library_Logo.png" alt="For Our King"></div>
-      <div class="w-low">
-        <p class="w-genre">Tower Defense &times; Autobattler &times; Roguelite</p>
-        <p class="w-tag">Defend the keep against waves of enemies. For OUR King.</p>
-        <p class="w-date"><span>Out November 27, 2026</span><em data-days="2026-11-27"><b>0</b> days to go</em></p>
-        <div class="w-cta">
-          <a class="btn pulse" href="games/for-our-king/">Explore the game</a>
-          <a class="btn ghost" href="https://store.steampowered.com/app/4993890/">Wishlist on Steam</a>
-        </div>
-        <p class="w-sub"><a href="https://store.steampowered.com/app/5152770/">Play the free demo</a><a href="#creators" data-key="For Our King">Creator? Get a review key</a></p>
-      </div>
-    </div>
+<header class="front">
+  <div class="show">
+    <div class="art" role="img" aria-label="Five heroes and a slime on the brass shelf of a fairground machine, in front of a giant grinning red demon"></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <h1 class="sign"><img src="./assets/lotd/logo.png" alt="Luck of the Drop" width="1280" height="720"></h1>
   </div>
-
-  <div class="world amg">
-    <div class="w-art" aria-hidden="true"><i></i></div>
-    <img class="w-play" alt="" data-src="assets/amg/gifs/14_spell_montage.gif">
-    <div class="w-fx" aria-hidden="true"></div>
-    <div class="w-shade" aria-hidden="true"></div>
-    <a class="w-link" href="games/apprentice-mage-gale/" aria-label="Apprentice Mage Gale" tabindex="-1"></a>
-    <div class="w-in">
-      <div class="w-top">
-        <img class="w-glow" src="assets/amg/ui/title-glow.png" alt="" aria-hidden="true">
-        <img class="w-wisp" src="assets/amg/ui/title-wisp-a.png" alt="" aria-hidden="true" style="left:-4%;top:6%">
-        <img class="w-wisp b" src="assets/amg/ui/title-wisp-b.png" alt="" aria-hidden="true" style="left:52%;top:78%">
-        <img class="w-logo" src="assets/amg/art/AMG_Library_Logo_1280x405.png" alt="Apprentice Mage Gale">
-      </div>
-      <div class="w-low">
-        <p class="w-genre">Autobattler RPG</p>
-        <p class="w-tag">Your entire party depends on you.</p>
-        <p class="w-date"><span>Out December 4, 2026</span><em data-days="2026-12-04"><b>0</b> days to go</em></p>
-        <div class="w-cta">
-          <a class="gbtn pulse" href="games/apprentice-mage-gale/">Explore the game</a>
-          <a class="gbtn purple" href="https://store.steampowered.com/app/5153730/">Wishlist on Steam</a>
-        </div>
-        <p class="w-sub"><a href="https://store.steampowered.com/app/5221600/">Play the free demo</a><a href="#creators" data-key="Apprentice Mage Gale">Creator? Get a Steam key</a></p>
-      </div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="counter">
+    <p class="featured">Featured Game</p>
+    <p class="tag">Drop a ball into an old fairground machine and see who climbs out.</p>
+    <div class="row">
+      <a class="pb red" href="https://store.steampowered.com/app/5914230/"><span>Wishlist on Steam</span></a>
+      <a class="pb" href="#machine"><span>Drop a Ball</span></a>
     </div>
+    <p class="when">Coming to Steam. Free demo coming soon.</p>
   </div>
 </header>
 
-<!-- 2. CREATORS AND PRESS: a key for either game, and each game's press kit -->
-<section id="creators">
-  <div class="wrap">
-    <div class="cr">
-      <div class="cr-copy rise">
-        <p class="eyebrow">For creators and press</p>
-        <h2>Cover our games</h2>
-        <p>Free Steam keys for streamers, YouTubers, writers and press, and a full press kit for each game: fact sheet, logos, capsules, screenshots, trailer and gameplay clips. One short form, straight to the developer.</p>
-        <div class="btns">
-          <a class="btn" href="mailto:zain@zekaystudios.com?subject=Steam%20key%20request" data-key>Request a key</a>
-        </div>
-        <span class="cr-mail">Or write to <a href="mailto:zain@zekaystudios.com">zain@zekaystudios.com</a></span>
+<section id="machine">
+  <div class="wrap play">
+    <div class="mach" id="mach" role="button" tabindex="0" aria-label="The machine. Left and right arrows aim, Space drops a ball and kicks it.">
+      <canvas width="161" height="270"></canvas>
+      <div class="offer pnl" hidden>
+        <div class="who"><canvas width="34" height="34" aria-hidden="true"></canvas><div aria-live="polite"><b class="nm"></b><i class="ra"></i><i class="nx"></i></div></div>
+        <div class="signs" aria-hidden="true"></div>
+        <div class="row"><button class="pb take" type="button"><span>Take</span></button><button class="pb red dbl" type="button"><span>Double</span></button></div>
       </div>
-      <a class="kitc fok rise d1" href="games/for-our-king/#kit">
-        <img src="assets/Library_Logo.png" alt="For Our King">
-        <b>Press kit</b>
-        <span>Fact sheet, every logo and capsule, 19 screenshots, the trailer and 15 gameplay clips.</span>
-        <em>Open the press kit</em>
-      </a>
-      <a class="kitc amg rise d2" href="games/apprentice-mage-gale/press/">
-        <img src="assets/amg/art/AMG_Library_Logo_1280x405.png" alt="Apprentice Mage Gale">
-        <b>Press kit</b>
-        <span>Fact sheet, every logo and capsule, 26 screenshots, the trailer and 22 gameplay clips.</span>
-        <em>Open the press kit</em>
-      </a>
+    </div>
+    <div class="side">
+      <div class="top">
+        <h2 class="ttl">See Who Climbs Out</h2>
+        <p class="say">Aim for the pockets and hit a star to make the ball better. Then take the hero you won, or double it and maybe lose everything.</p>
+        <p class="hint" id="hint">Click to drop a ball. Click again to kick it.</p>
+      </div>
+      <div class="field" id="field"><canvas aria-hidden="true"></canvas></div>
     </div>
   </div>
 </section>
 
+<div class="beam" aria-hidden="true"></div>
+
+<section id="game">
+  <div class="wrap">
+    <div class="film">
+      <div class="frame rise"><video controls playsinline preload="none" poster="./assets/lotd/trailer_poster.jpg" src="./assets/lotd/trailer.mp4" aria-label="Luck of the Drop, trailer"></video></div>
+      <div class="rise d1">
+        <h2 class="ttl">A Plinko Hero Roguelite</h2>
+        <p class="say">Place your heroes in four lanes and walk twenty-four days to the King.</p>
+        <ul class="nums">
+          <li><b>21</b><span>Heroes</span></li>
+          <li><b>8</b><span>Bosses</span></li>
+          <li><b>70</b><span>Skills</span></li>
+          <li><b>14</b><span>Miracles</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="feats">
+      <article class="ft rise"><a class="frame" href="./assets/lotd/gifs/01_hold_four_lanes.gif" data-lightbox="clips"><img src="./assets/lotd/gifs/01_hold_four_lanes.gif" alt="Heroes hold four lanes in the quarry while balls fall through the machine" loading="lazy" fetchpriority="low"></a>
+        <h3>Hold Four Lanes</h3><p>Build a team of twelve. Every hero has a skill and something to give the neighbours, and two of the same kind become one better hero.</p></article>
+      <article class="ft rise d1"><a class="frame" href="./assets/lotd/gifs/02_kick_the_ball.gif" data-lightbox="clips"><img src="./assets/lotd/gifs/02_kick_the_ball.gif" alt="A ball is kicked back up through the pegs in the middle of a battle" loading="lazy" fetchpriority="low"></a>
+        <h3>The Machine Fights Too</h3><p>While your heroes hold the lanes, every ball you land is a hammer, a shield, a bolt of frost or a second chance.</p></article>
+      <article class="ft rise d2"><a class="frame" href="./assets/lotd/gifs/03_frost_dragon.gif" data-lightbox="clips"><img src="./assets/lotd/gifs/03_frost_dragon.gif" alt="The Frost Dragon freezes the heroes on the Frozen Pass" loading="lazy" fetchpriority="low"></a>
+        <h3>Beat Eight Bosses</h3><p>Eight bosses stand in your way, and none of them is patient.</p></article>
+      <article class="ft rise"><a class="frame" href="./assets/lotd/gifs/06_choose_your_road.gif" data-lightbox="clips"><img src="./assets/lotd/gifs/06_choose_your_road.gif" alt="Choosing the next stop on the branching map" loading="lazy" fetchpriority="low"></a>
+        <h3>Choose Your Road</h3><p>The map branches at every stop, with fights, elites, strangers with odd offers, shops and camps.</p></article>
+      <article class="ft rise d1"><a class="frame" href="./assets/lotd/gifs/05_workshop.gif" data-lightbox="clips"><img src="./assets/lotd/gifs/05_workshop.gif" alt="Building a machine in the workshop and changing its cabinet" loading="lazy" fetchpriority="low"></a>
+        <h3>Build Your Own Machine</h3><p>Six machines play differently. Put your own parts on all of them, or build a seventh from nothing.</p></article>
+      <article class="ft rise d2"><a class="frame" href="./assets/lotd/gifs/07_skill_tree.gif" data-lightbox="clips"><img src="./assets/lotd/gifs/07_skill_tree.gif" alt="Moving through the skill tree" loading="lazy" fetchpriority="low"></a>
+        <h3>Come Back Stronger</h3><p>Buy skills between runs. Then melt the machine down for Clovers and start again stronger.</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="beam" aria-hidden="true"></div>
+
+<section id="press">
+  <div class="wrap">
+    <h2 class="ttl">Press Kit</h2>
+    <div class="kit2">
+      <ul class="facts">
+        <li><span class="k">Title</span><span>Luck of the Drop</span></li>
+        <li><span class="k">Developer</span><span>ZeKay Studios</span></li>
+        <li><span class="k">Genre</span><span>Plinko, Auto Battler, Roguelite</span></li>
+        <li><span class="k">Platform</span><span>PC via Steam</span></li>
+        <li><span class="k">Release</span><span>To be announced</span></li>
+        <li><span class="k">Free demo</span><span>Coming soon</span></li>
+        <li><span class="k">Languages</span><span>English, German, French, Spanish, Portuguese (Brazil), Russian, Japanese, Simplified Chinese</span></li>
+        <li><span class="k">Steam</span><span><a href="https://store.steampowered.com/app/5914230/">store.steampowered.com/app/5914230</a></span></li>
+        <li><span class="k">Contact</span><span><a href="mailto:zain@zekaystudios.com">zain@zekaystudios.com</a></span></li>
+      </ul>
+      <div>
+        <div class="dls">
+          <a class="pnl" href="./assets/lotd/dl/Luck_of_the_Drop_Press_Kit.zip" download><b>The Whole Kit</b><span>Fact sheet, every logo and capsule, and ten screenshots.</span><em>ZIP, 12 MB</em></a>
+          <a class="pnl" href="./assets/lotd/trailer.mp4" download="Luck_of_the_Drop_Trailer.mp4"><b>Trailer</b><span>54 seconds, 1920 &times; 1080 at 60 fps.</span><em>MP4, 23 MB</em></a>
+          <a class="pnl" href="./assets/lotd/dl/Luck_of_the_Drop_Clips.zip" download><b>Gameplay Clips</b><span>Battles, bosses, the map, the workshop and the skill tree.</span><em>8 GIFs, ZIP, 11 MB</em></a>
+          <a class="pnl" href="./assets/lotd/dl/Luck_of_the_Drop_Fact_Sheet.txt" download><b>Fact Sheet</b><span>Facts, descriptions and features as plain text.</span><em>TXT</em></a>
+        </div>
+        <div class="short pnl"><p id="short">Drop a ball into an old fairground machine and see who climbs out. Aim for the pockets, double your luck or keep what you have, place your heroes in four lanes and walk twenty-four days to the King. A plinko hero roguelite.</p><button class="pb sm" type="button" id="copy"><span>Copy</span></button></div>
+        <div class="row" style="margin-top:22px"><a class="pb red" href="mailto:zain@zekaystudios.com?subject=Review%20key%20request%20-%20Luck%20of%20the%20Drop" data-key><span>Request a Key</span></a></div>
+      </div>
+    </div>
+    <span class="sub">Screenshots</span>
+    <div class="shots">
+      <a href="./assets/lotd/shots/01_frost_dragon.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/01_frost_dragon.jpg" alt="Twelve heroes fight the Frost Dragon" loading="lazy"></a>
+      <a href="./assets/lotd/shots/02_wyrm.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/02_wyrm.jpg" alt="Lightning strikes the Wyrm in the meadow" loading="lazy"></a>
+      <a href="./assets/lotd/shots/03_take_or_double.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/03_take_or_double.jpg" alt="Take the Stag Warlock or double it" loading="lazy"></a>
+      <a href="./assets/lotd/shots/04_miracle.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/04_miracle.jpg" alt="The Miracle Triple Seven" loading="lazy"></a>
+      <a href="./assets/lotd/shots/05_dark_forest.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/05_dark_forest.jpg" alt="A team waits for the fight in the Dark Forest" loading="lazy"></a>
+      <a href="./assets/lotd/shots/06_map.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/06_map.jpg" alt="The map of the meadow with the Wyrm at its end" loading="lazy"></a>
+      <a href="./assets/lotd/shots/07_shop.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/07_shop.jpg" alt="The owl's shop at night" loading="lazy"></a>
+      <a href="./assets/lotd/shots/08_workshop.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/08_workshop.jpg" alt="The workshop with a homemade machine" loading="lazy"></a>
+      <a href="./assets/lotd/shots/09_skill_tree.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/09_skill_tree.jpg" alt="The skill tree" loading="lazy"></a>
+      <a href="./assets/lotd/shots/10_melting_pot.png" data-lightbox="shots"><img src="./assets/lotd/shots/thumbs/10_melting_pot.jpg" alt="The Melting Pot, where the machine is recast for Clovers" loading="lazy"></a>
+    </div>
+    <span class="sub">Art and Logos</span>
+    <div class="artrow">
+      <a class="art" href="./assets/lotd/art/LotD_Library_Logo_1280x720.png" download><span class="th checker"><img src="./assets/lotd/logo.png" alt="The Luck of the Drop logo on transparent" loading="lazy"></span><b>Logo</b><small>1280 &times; 720</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Library_Hero_3840x1240.png" download><span class="th cover"><img src="./assets/lotd/hero.jpg" alt="Hero art without the logo" loading="lazy"></span><b>Hero Art</b><small>3840 &times; 1240</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Page_Background_1438x810.png" download><span class="th cover"><img src="./assets/lotd/king.jpg" alt="Page background" loading="lazy"></span><b>Background</b><small>1438 &times; 810</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Main_Capsule_1232x706.png" download><span class="th"><img src="./assets/lotd/art/LotD_Main_Capsule_1232x706.png" alt="Main capsule" loading="lazy"></span><b>Main Capsule</b><small>1232 &times; 706</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Header_Capsule_920x430.png" download><span class="th"><img src="./assets/lotd/art/LotD_Header_Capsule_920x430.png" alt="Header capsule" loading="lazy"></span><b>Header</b><small>920 &times; 430</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Vertical_Capsule_748x896.png" download><span class="th"><img src="./assets/lotd/art/LotD_Vertical_Capsule_748x896.png" alt="Vertical capsule" loading="lazy"></span><b>Vertical</b><small>748 &times; 896</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Library_Capsule_600x900.png" download><span class="th"><img src="./assets/lotd/art/LotD_Library_Capsule_600x900.png" alt="Library capsule" loading="lazy"></span><b>Library</b><small>600 &times; 900</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Small_Capsule_462x174.png" download><span class="th"><img src="./assets/lotd/art/LotD_Small_Capsule_462x174.png" alt="Small capsule" loading="lazy"></span><b>Small</b><small>462 &times; 174</small></a>
+      <a class="art" href="./assets/lotd/art/LotD_Icon_512x512.png" download><span class="th"><img src="./assets/lotd/art/LotD_Icon_512x512.png" alt="The game's icon" loading="lazy"></span><b>Icon</b><small>512 &times; 512</small></a>
+    </div>
+  </div>
+</section>
+
+<div class="beam" aria-hidden="true"></div>
+
+<section id="wishlist">
+  <div class="wrap">
+    <h2 class="ttl">Wishlist It on Steam</h2>
+    <p class="say">Steam will tell you the day it comes out.</p>
+    <div class="row">
+      <a class="pb red" href="https://store.steampowered.com/app/5914230/"><span>Wishlist on Steam</span></a>
+      <a class="pb" href="https://discord.gg/rjqkjXMZt9"><span>Join the Discord</span></a>
+    </div>
+  </div>
+  <div class="party" id="party" aria-hidden="true"><canvas></canvas></div>
+</section>
+
 <footer>
-  <p><a href="./">ZeKay Studios</a> <i>&middot;</i> <a href="./games/for-our-king/">For Our King</a> <i>&middot;</i> <a href="./games/apprentice-mage-gale/">Apprentice Mage Gale</a></p>
+  <p><a href="./">ZeKay Studios</a> <i>&middot;</i> <a href="./games/luck-of-the-drop/">Luck of the Drop</a> <i>&middot;</i> <a href="./games/apprentice-mage-gale/">Apprentice Mage Gale</a> <i>&middot;</i> <a href="./games/for-our-king/">For Our King</a></p>
   <p>&copy; 2026 ZeKay Studios <i>&middot;</i> <a href="mailto:zain@zekaystudios.com">zain@zekaystudios.com</a></p>
 </footer>
 
-<script src="assets/site.js?v=0478e519"></script>
-<script src="assets/home/home.js?v=726c0d0d"></script>
-<script src="assets/keyform.js?v=abdc483d" data-tab="#creators"
-  data-games='[{"name":"For Our King","kit":"games/for-our-king/#kit","demo":"https://store.steampowered.com/app/5152770/"},{"name":"Apprentice Mage Gale","kit":"games/apprentice-mage-gale/press/","demo":"https://store.steampowered.com/app/5221600/"}]'></script>
+<script src="./assets/site.js?v=0478e519"></script>
+<script src="./assets/lotd/cast.js?v=3dc06ea8"></script>
+<script src="./assets/lotd/letters.js?v=c0adcd9f"></script>
+<script src="./assets/lotd/lotd.js?v=980395d8"></script>
+<script src="./assets/keyform.js?v=abdc483d" data-game="Luck of the Drop" data-kit="#press" data-kit-page="#press"></script>
 </body>
 </html>

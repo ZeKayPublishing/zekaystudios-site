@@ -1,0 +1,2 @@
+/* Written by Tools/website.py in the game's project: where each letter of ui/letters.png is. */
+window.LOTD_LETTERS = {"chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:/+-%!?'()*>< ", "w": [5, 5, 5, 5, 5, 5, 5, 5, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 5, 5, 4, 5, 5, 1, 3, 4, 3, 5, 4, 5, 5, 5, 4, 4, 4, 4, 5, 5, 4, 4, 4, 5, 3, 5, 5, 5, 5, 5, 5, 5, 5, 1, 2, 1, 5, 5, 4, 5, 1, 5, 1, 2, 2, 5, 4, 4, 3], "cell": [7, 11], "base": 8, "cols": 78};
