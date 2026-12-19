@@ -164,6 +164,7 @@ body.lotd{background:var(--deep);color:var(--cream)}
   .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
+  .lotd #machine{scroll-margin-top:22px}
   .play{grid-template-columns:minmax(0,1fr);justify-items:center}
   .side{display:contents}
   .side .top{order:-1;width:100%;text-align:center}
